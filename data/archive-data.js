@@ -204,25 +204,25 @@ const ARCHIVE_DATA = [
       {
         title: '2026 송년회 정규 카드 컬렉션',
         category: '카드',
-        badge: '24 CARDS',
-        code: 'SET-2026',
+        badge: '65 CARDS',
+        code: 'ABN1',
         ratio: 'card',
         src: './assets/2026/cards/001.webp',
         description: '송년회 메인 카드 팩에 수록된 전체 정규 카드 컬렉션입니다. 클릭하면 정규 세트 바인더가 열립니다.',
-        specs: ['63 × 88mm', '5mm 라운드 커팅', '총 24종', '바인더 · 슬라이드 · 300% 줌'],
+        specs: ['63 × 88mm', '5mm 라운드 커팅', '총 65종', '바인더 · 슬라이드 · 300% 줌'],
         cardSet: {
           folder: './assets/2026/cards',
-          count: 24,                               // 실제 정규 카드 총 장수로 변경
+          count: 65,                               // 실제 정규 카드 총 장수로 변경
           start: 1,
-          pad: 3,                                  // 001.webp ~ 024.webp
+          pad: 3,                                  // 001.webp ~ 065.webp
           prefix: '',
           ext: 'webp',
           commonBackSrc: './assets/2026/cards/back.webp',
           metaByNumber: {
-            1: { code: 'COL-001', name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
-            2: { code: 'COL-002', name: '메인 컬렉션 카드 A',   rarity: 'SR' },
-            3: { code: 'COL-003', name: '메인 컬렉션 카드 B',   rarity: 'SR' },
-            4: { code: 'COL-004', name: '이벤트 일러스트 카드', rarity: 'AR' }
+//            1: { code: 'COL-001', name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
+//            2: { code: 'COL-002', name: '메인 컬렉션 카드 A',   rarity: 'SR' },
+//            3: { code: 'COL-003', name: '메인 컬렉션 카드 B',   rarity: 'SR' },
+//            4: { code: 'COL-004', name: '이벤트 일러스트 카드', rarity: 'AR' }
           }
         }
       },
@@ -232,30 +232,30 @@ const ARCHIVE_DATA = [
       {
         title: '2026 스페셜 프로모션 카드 세트',
         category: '프로모 카드',
-        badge: '8 CARDS',
-        code: 'PROMO-2026',
+        badge: '9 CARDS',
+        code: 'PROMO',
         ratio: 'card',
         src: './assets/2026/promos/001.webp',
         description: '별도 프로모 팩 및 스페셜 에디션으로 제작된 프로모션 카드 모음입니다. 클릭하면 프로모 전용 바인더가 열립니다.',
         specs: ['63 × 88mm', '5mm 라운드 커팅', '전용 뒷면 적용', '바인더 · 슬라이드 · 300% 줌'],
         cardSet: {
           folder: './assets/2026/promos',          // 프로모 카드 전용 폴더 분리
-          count: 8,                                // 실제 스페셜 프로모 카드 총 장수로 변경
+          count: 9,                                // 실제 스페셜 프로모 카드 총 장수로 변경
           start: 1,
-          pad: 3,                                  // 001.webp ~ 008.webp
+          pad: 3,                                  // 001.webp ~ 009.webp
           prefix: '',
           ext: 'webp',
           commonBackSrc: './assets/2026/promos/back.webp', // 프로모 세트 공통 뒷면
           metaByNumber: {
-            1: { code: 'PR-001', name: '스페셜 프로모 카드 01', rarity: 'PROMO' },
-            2: {
-              code: 'PR-002',
-              name: '스페셜 에디션 프로모 02',
-              rarity: 'SAR'
+//            1: { code: 'PR-001', name: '스페셜 프로모 카드 01', rarity: 'PROMO' },
+//            2: {
+//              code: 'PR-002',
+//              name: '스페셜 에디션 프로모 02',
+//              rarity: 'SAR'
               // 특정 스페셜 에디션 카드만 고유 뒷면을 따로 쓸 경우 주석 해제 후 경로 지정:
               // ,backSrc: './assets/2026/promos/002-back.webp'
             },
-            3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
+//            3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
           }
         }
       },

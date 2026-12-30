@@ -316,7 +316,7 @@
       justify-content: center;
       gap: 6px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       background: repeating-linear-gradient(
         -45deg,
@@ -329,7 +329,7 @@
     }
 
     .media-placeholder strong {
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.85);
       font-weight: 600;
       letter-spacing: 0.06em;
     }
@@ -626,8 +626,42 @@
       cursor: pointer;
     }
 
-    .artifact-stage.is-stage-missing {
+    .artifact-stage.is-stage-missing:not(.is-cardset-stage) {
       cursor: default;
+    }
+
+    /* 다량 카드 세트(덱) 겹침 연출 */
+    .artifact-card.is-cardset .artifact-frame {
+      box-shadow:
+        6px -6px 0 -1px #191923,
+        6px -6px 0 0 rgba(255, 255, 255, 0.18),
+        12px -12px 0 -1px #12121a,
+        12px -12px 0 0 rgba(255, 255, 255, 0.1),
+        0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .artifact-card.is-cardset:hover .artifact-frame {
+      transform: translate(-3px, 3px);
+    }
+
+    .deck-open-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
     }
 
     .artifact-frame {
@@ -855,7 +889,490 @@
       border-color: var(--border-strong);
     }
 
-    /* 이미지 확대 라이트박스 모달 */
+    /* =========================================================
+       다량 카드 전용 컬렉션 모달 (바인더 그리드 + 슬라이드 + 줌)
+       ========================================================= */
+    .deck-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(7, 7, 10, 0.96);
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+    }
+
+    .deck-modal.is-open {
+      display: flex;
+    }
+
+    .deck-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(15, 15, 20, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .deck-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .deck-modal-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .deck-modal-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deck-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-main);
+    }
+
+    .mode-btn.is-active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+    }
+
+    .deck-close-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .deck-close-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* 모드 1: 한번에 보기 (바인더 그리드) */
+    .deck-grid-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 48px;
+    }
+
+    .deck-grid-view[hidden] {
+      display: none;
+    }
+
+    .binder-toolbar {
+      max-width: 1240px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .binder-left-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .binder-search {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      min-width: 200px;
+      outline: none;
+    }
+
+    .binder-search:focus {
+      border-color: var(--accent);
+    }
+
+    .density-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+    }
+
+    .density-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .density-btn.is-active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .binder-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    }
+
+    .binder-grid.density-compact {
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .binder-grid.density-large {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .binder-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .binder-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .binder-item[hidden] {
+      display: none;
+    }
+
+    .binder-card-thumb {
+      width: 100%;
+      aspect-ratio: 63 / 88;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #16161e;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .binder-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .binder-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+
+    .binder-item-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text-muted);
+    }
+
+    .binder-item-rarity {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+    }
+
+    .binder-item-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 모드 2: 넘겨보기 & 확대해서 보기 (슬라이드 + 줌/팬 뷰어) */
+    .deck-slide-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .deck-slide-view[hidden] {
+      display: none;
+    }
+
+    .slide-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 22px;
+      background: rgba(18, 18, 24, 0.75);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .slide-card-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+    }
+
+    .slide-zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .zoom-readout {
+      min-width: 52px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .slide-stage-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .slide-stage-wrap.is-dragging {
+      cursor: grabbing;
+    }
+
+    .slide-card-mover {
+      height: min(64vh, 560px);
+      aspect-ratio: 63 / 88;
+      max-width: 84vw;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+    }
+
+    .slide-stage-wrap.is-dragging .slide-card-mover {
+      transition: none;
+    }
+
+    .slide-card-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #15151d;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .slide-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      appearance: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(15, 15, 20, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slide-nav-arrow:hover:not(:disabled) {
+      background: rgba(32, 32, 42, 0.95);
+      border-color: var(--accent);
+    }
+
+    .slide-nav-arrow:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .slide-nav-prev {
+      left: 18px;
+    }
+
+    .slide-nav-next {
+      right: 18px;
+    }
+
+    .slide-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.42);
+      background: rgba(10, 10, 12, 0.65);
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* 하단 빠른 이동 필름스트립 */
+    .slide-filmstrip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 22px 14px;
+      background: rgba(12, 12, 16, 0.95);
+      border-top: 1px solid var(--border);
+    }
+
+    .film-thumb {
+      flex: 0 0 auto;
+      width: 46px;
+      aspect-ratio: 63 / 88;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #191922;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      opacity: 0.52;
+      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      position: relative;
+    }
+
+    .film-thumb:hover {
+      opacity: 0.85;
+    }
+
+    .film-thumb.is-current {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .film-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 일반 단일 이미지 확대 라이트박스 모달 */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -914,7 +1431,6 @@
   </header>
 
   <main class="content-wrap">
-    <!-- 외부 데이터 파일 오류 시 원인을 알려주는 진단 배너 -->
     <div class="diagnostic-banner" id="diagnosticBanner" role="status">
       <div id="diagnosticText"></div>
       <button type="button" class="diagnostic-close" id="diagnosticClose">닫기</button>
@@ -922,7 +1438,75 @@
     <div id="panelContainer"></div>
   </main>
 
-  <!-- 이미지 클릭 확대 모달 -->
+  <!-- 다량 카드 컬렉션 전용 뷰어 모달 (한번에 보기 + 넘겨보기 + 확대 보기) -->
+  <div class="deck-modal" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
+    <div class="deck-topbar">
+      <div class="deck-title-group">
+        <h2 class="deck-modal-title" id="deckModalTitle">Card Collection</h2>
+        <span class="deck-modal-count" id="deckModalCount"></span>
+      </div>
+      <div class="deck-top-controls">
+        <div class="mode-switch" role="tablist" aria-label="카드 보기 방식 전환">
+          <button type="button" class="mode-btn is-active" id="modeGridBtn">⊞ 한번에 보기</button>
+          <button type="button" class="mode-btn" id="modeSlideBtn">↔ 넘겨보기 · 확대</button>
+        </div>
+        <button type="button" class="deck-close-btn" id="deckCloseBtn">닫기 (ESC)</button>
+      </div>
+    </div>
+
+    <!-- [모드 1] 한번에 보기 (바인더 그리드) -->
+    <div class="deck-grid-view" id="deckGridView">
+      <div class="binder-toolbar">
+        <div class="binder-left-tools">
+          <input type="search" class="binder-search" id="binderSearchInput" placeholder="번호 또는 카드명 검색...">
+          <div class="filter-bar" id="binderRarityBar"></div>
+        </div>
+        <div class="density-group" aria-label="카드 썸네일 크기 조절">
+          <button type="button" class="density-btn" data-density="compact">작게</button>
+          <button type="button" class="density-btn is-active" data-density="normal">보통</button>
+          <button type="button" class="density-btn" data-density="large">크게</button>
+        </div>
+      </div>
+      <div class="binder-grid" id="binderGrid"></div>
+    </div>
+
+    <!-- [모드 2] 넘겨보기 및 확대해서 보기 (슬라이드 + 줌) -->
+    <div class="deck-slide-view" id="deckSlideView" hidden>
+      <div class="slide-subbar">
+        <div class="slide-card-info">
+          <span class="slide-counter" id="slideCounter">1 / 1</span>
+          <strong id="slideCardName">Card</strong>
+          <span class="binder-item-rarity" id="slideCardRarity" hidden></span>
+        </div>
+        <div class="slide-zoom-controls">
+          <button type="button" class="tool-btn" id="slideFlipBtn" hidden>뒷면 보기 ⇄</button>
+          <button type="button" class="tool-btn" id="zoomOutBtn" aria-label="축소">－</button>
+          <span class="zoom-readout" id="zoomReadout">100%</span>
+          <button type="button" class="tool-btn" id="zoomInBtn" aria-label="확대">＋</button>
+          <button type="button" class="tool-btn" id="zoomResetBtn">100% 초기화</button>
+        </div>
+      </div>
+
+      <div class="slide-stage-wrap" id="slideStageWrap">
+        <button type="button" class="slide-nav-arrow slide-nav-prev" id="slidePrevBtn" aria-label="이전 카드">◀</button>
+        <div class="slide-card-mover" id="slideCardMover">
+          <div class="slide-card-frame" id="slideCardFrame">
+            <img id="slideCardImg" src="" alt="">
+            <div class="media-placeholder">
+              <strong id="slidePhTitle">CARD</strong>
+              <span id="slidePhPath"></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="slide-nav-arrow slide-nav-next" id="slideNextBtn" aria-label="다음 카드">▶</button>
+        <div class="slide-hint">마우스 휠·더블클릭으로 확대 / 확대 상태에서 드래그하여 이동 / 방향키(←·→)로 넘기기</div>
+      </div>
+
+      <div class="slide-filmstrip" id="slideFilmstrip"></div>
+    </div>
+  </div>
+
+  <!-- 단일 이미지 클릭 확대 모달 -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <button type="button" class="lightbox-close" id="lightboxClose">닫기 (ESC)</button>
     <img id="lightboxImg" src="" alt="">
@@ -954,10 +1538,9 @@
   ></script>
 
   <script>
-    // 별도 data/archive-data.js 파일 없이 이 HTML 파일 하나로만 운영하려면 true로 변경하세요.
+    // 별도 data/archive-data.js 없이 이 HTML 파일 하나로만 운영하려면 true로 변경하세요.
     const USE_INLINE_DATA_ONLY = false;
 
-    // 외부 파일을 불러오지 못했을 때 빈 화면 대신 표시할 내장 기본 데이터
     const FALLBACK_DEFAULT_TAB = 'latest';
     const FALLBACK_ARCHIVE_DATA = [
       {
@@ -1027,7 +1610,7 @@
         summary: '두 번째 송년회 모임 요약 및 기록을 작성하는 영역입니다.',
         highlights: [
           { label: '진행 프로그램', value: '팀 대항전 및 경품 추첨 이벤트' },
-          { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 및 기념 제작물 배포' }
+          { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 세트 및 기념 제작물 배포' }
         ],
         gameResults: [
           {
@@ -1043,15 +1626,21 @@
         ],
         artifacts: [
           {
-            title: '2025 기념 프로모션 카드',
+            title: '2025 기념 카드 미니 세트',
             category: '카드',
-            badge: 'SR',
-            code: 'PR-2025',
+            badge: '12 CARDS',
+            code: 'SET-2025',
             ratio: 'card',
-            src: './assets/2025/artifacts/promo-front.webp',
-            backSrc: './assets/2025/artifacts/promo-back.webp',
-            description: '2025 송년회 테마 아트워크가 적용된 기념 카드입니다.',
-            specs: ['63 × 88mm', '양면 디자인']
+            src: './assets/2025/cards/001.webp',
+            description: '2025 송년회 테마 아트워크가 적용된 12종 기념 카드 세트입니다.',
+            specs: ['63 × 88mm', '총 12종', '바인더 뷰어 지원'],
+            cardSet: {
+              folder: './assets/2025/cards',
+              count: 12,
+              pad: 3,
+              ext: 'webp',
+              commonBackSrc: './assets/2025/cards/back.webp'
+            }
           }
         ],
         photos: [
@@ -1074,10 +1663,10 @@
         title: '3rd Year-End Gathering',
         date: '2026. 12.',
         location: '장소 정보 입력',
-        summary: '세 번째 송년회 모임의 게임 스코어 기록과 현장 배포 제작물을 아카이빙하는 영역입니다.',
+        summary: '세 번째 송년회 모임의 게임 스코어 기록과 다량 카드 컬렉션, 패키지 제작물을 아카이빙하는 영역입니다.',
         highlights: [
           { label: '메인 이벤트', value: '포인트 스코어 매치 및 카드 교환전' },
-          { label: '배포 제작물', value: '스페셜 카드 팩 · 타워 패키지 · 멤버십 ID 카드' }
+          { label: '배포 제작물', value: '스페셜 카드 컬렉션 · 타워 패키지 · 멤버십 ID 카드' }
         ],
         gameResults: [
           {
@@ -1094,15 +1683,27 @@
         ],
         artifacts: [
           {
-            title: '2026 스페셜 에디션 카드',
+            title: '2026 송년회 스페셜 카드 컬렉션',
             category: '카드',
-            badge: 'SAR',
-            code: 'COL-001',
+            badge: '24 CARDS',
+            code: 'SET-2026',
             ratio: 'card',
-            src: './assets/2026/artifacts/card-01-front.webp',
-            backSrc: './assets/2026/artifacts/card-01-back.webp',
-            description: '송년회 기념으로 제작된 스페셜 에디션 전면 일러스트 카드와 전용 뒷면 디자인입니다.',
-            specs: ['63 × 88mm', '5mm 라운드 커팅', '양면 인쇄']
+            src: './assets/2026/cards/001.webp',
+            description: '클릭하면 전체 카드를 한눈에 모아 보거나, 한 장씩 넘기고 확대해서 텍스트까지 확인할 수 있는 바인더 뷰어가 열립니다.',
+            specs: ['63 × 88mm', '총 24종', '바인더 · 슬라이드 · 300% 줌'],
+            cardSet: {
+              folder: './assets/2026/cards',
+              count: 24,
+              pad: 3,
+              ext: 'webp',
+              commonBackSrc: './assets/2026/cards/back.webp',
+              metaByNumber: {
+                1: { name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
+                2: { name: '스페셜 기념 카드 A', rarity: 'SR' },
+                3: { name: '스페셜 기념 카드 B', rarity: 'SR' },
+                4: { name: '이벤트 일러스트 카드', rarity: 'AR' }
+              }
+            }
           },
           {
             title: '부스터 타워 패키지 박스',
@@ -1131,8 +1732,58 @@
     const lightboxImgEl = document.getElementById('lightboxImg');
     const lightboxCaptionEl = document.getElementById('lightboxCaption');
 
+    // 다량 카드 모달 관련 DOM
+    const deckModalEl = document.getElementById('deckModal');
+    const deckModalTitleEl = document.getElementById('deckModalTitle');
+    const deckModalCountEl = document.getElementById('deckModalCount');
+    const modeGridBtn = document.getElementById('modeGridBtn');
+    const modeSlideBtn = document.getElementById('modeSlideBtn');
+    const deckGridView = document.getElementById('deckGridView');
+    const deckSlideView = document.getElementById('deckSlideView');
+    const binderSearchInput = document.getElementById('binderSearchInput');
+    const binderRarityBar = document.getElementById('binderRarityBar');
+    const binderGrid = document.getElementById('binderGrid');
+
+    const slideCounterEl = document.getElementById('slideCounter');
+    const slideCardNameEl = document.getElementById('slideCardName');
+    const slideCardRarityEl = document.getElementById('slideCardRarity');
+    const slideFlipBtn = document.getElementById('slideFlipBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    const zoomReadoutEl = document.getElementById('zoomReadout');
+    const slideStageWrap = document.getElementById('slideStageWrap');
+    const slideCardMover = document.getElementById('slideCardMover');
+    const slideCardFrame = document.getElementById('slideCardFrame');
+    const slideCardImg = document.getElementById('slideCardImg');
+    const slidePhTitle = document.getElementById('slidePhTitle');
+    const slidePhPath = document.getElementById('slidePhPath');
+    const slidePrevBtn = document.getElementById('slidePrevBtn');
+    const slideNextBtn = document.getElementById('slideNextBtn');
+    const slideFilmstrip = document.getElementById('slideFilmstrip');
+
     let activeDataset = [];
     let activeDefaultTab = 'latest';
+
+    // 카드 뷰어 상태
+    const deckState = {
+      isOpen: false,
+      mode: 'grid', // 'grid' | 'slide'
+      title: '',
+      cards: [],
+      currentIndex: 0,
+      isBack: false,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      rarityFilter: 'ALL',
+      searchQuery: '',
+      dragging: false,
+      startX: 0,
+      startY: 0,
+      originPanX: 0,
+      originPanY: 0
+    };
 
     function escapeHtml(str = '') {
       return String(str)
@@ -1173,6 +1824,54 @@
       return valid.includes(ratio) ? ratio : 'square';
     }
 
+    // cardSet 설정으로부터 전체 카드 배열 생성 (자동 번호 매핑 + 개별 배열 모두 지원)
+    function resolveCardSet(cardSet) {
+      if (!cardSet) return [];
+      const commonBack = cardSet.commonBackSrc || '';
+
+      if (Array.isArray(cardSet.cards) && cardSet.cards.length > 0) {
+        return cardSet.cards.map((c, i) => {
+          const numStr = String(i + 1).padStart(3, '0');
+          return {
+            index: i,
+            numLabel: numStr,
+            code: c.code || `NO. ${numStr}`,
+            name: c.name || `Card #${numStr}`,
+            rarity: c.rarity || '',
+            src: c.src || '',
+            backSrc: c.backSrc !== undefined ? c.backSrc : commonBack
+          };
+        });
+      }
+
+      const count = Number(cardSet.count) || 0;
+      if (count <= 0) return [];
+
+      const pad = cardSet.pad !== undefined ? Number(cardSet.pad) : 3;
+      const start = cardSet.start !== undefined ? Number(cardSet.start) : 1;
+      const folder = String(cardSet.folder || '').replace(/\/$/, '');
+      const prefix = cardSet.prefix || '';
+      const ext = String(cardSet.ext || 'webp').replace(/^\./, '');
+      const metaMap = cardSet.metaByNumber || {};
+
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const num = start + i;
+        const numStr = pad > 0 ? String(num).padStart(pad, '0') : String(num);
+        const meta = metaMap[num] || metaMap[numStr] || {};
+        list.push({
+          index: i,
+          numLabel: numStr,
+          code: meta.code || `NO. ${numStr}`,
+          name: meta.name || `Card #${numStr}`,
+          rarity: meta.rarity || '',
+          src: meta.src || `${folder}/${prefix}${numStr}.${ext}`,
+          backSrc: meta.backSrc !== undefined ? meta.backSrc : commonBack
+        });
+      }
+      return list;
+    }
+
     function getInitialTabId() {
       const hashId = window.location.hash.replace('#', '');
       if (activeDataset.some(item => item.id === hashId)) return hashId;
@@ -1191,7 +1890,7 @@
     }
 
     function bindManagedImage(img) {
-      const wrapper = img.closest('.theme-media, .photo-thumb, .artifact-frame');
+      const wrapper = img.closest('.theme-media, .photo-thumb, .artifact-frame, .binder-card-thumb');
       const stage = img.closest('.artifact-stage');
 
       const markLoaded = () => {
@@ -1215,6 +1914,327 @@
       }
     }
 
+    /* =========================================================
+       다량 카드 바인더 / 슬라이드 / 확대 모달 로직
+       ========================================================= */
+    function openDeckModal(artifactItem) {
+      const cards = resolveCardSet(artifactItem.cardSet);
+      if (!cards.length) return;
+
+      deckState.isOpen = true;
+      deckState.title = artifactItem.title || 'Card Collection';
+      deckState.cards = cards;
+      deckState.currentIndex = 0;
+      deckState.isBack = false;
+      deckState.rarityFilter = 'ALL';
+      deckState.searchQuery = '';
+      binderSearchInput.value = '';
+
+      deckModalTitleEl.textContent = deckState.title;
+      deckModalCountEl.textContent = `총 ${cards.length}장`;
+
+      renderBinderRarityChips();
+      renderBinderGrid();
+      renderFilmstrip();
+      setDeckMode('grid');
+
+      deckModalEl.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDeckModal() {
+      deckState.isOpen = false;
+      deckModalEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    function setDeckMode(mode) {
+      deckState.mode = mode;
+      const isGrid = mode === 'grid';
+      modeGridBtn.classList.toggle('is-active', isGrid);
+      modeSlideBtn.classList.toggle('is-active', !isGrid);
+      deckGridView.hidden = !isGrid;
+      deckSlideView.hidden = isGrid;
+
+      if (!isGrid) {
+        resetSlideZoom();
+        updateSlideView();
+      }
+    }
+
+    function renderBinderRarityChips() {
+      const rarities = [...new Set(deckState.cards.map(c => c.rarity).filter(Boolean))];
+      if (!rarities.length) {
+        binderRarityBar.innerHTML = '';
+        return;
+      }
+
+      binderRarityBar.innerHTML = `
+        <button type="button" class="filter-chip" data-rarity="ALL" aria-pressed="true">전체 등급</button>
+        ${rarities.map(r => `
+          <button type="button" class="filter-chip" data-rarity="${escapeHtml(r)}" aria-pressed="false">${escapeHtml(r)}</button>
+        `).join('')}
+      `;
+    }
+
+    function renderBinderGrid() {
+      binderGrid.innerHTML = deckState.cards.map((c, idx) => `
+        <div
+          class="binder-item"
+          data-card-idx="${idx}"
+          data-rarity="${escapeHtml(c.rarity)}"
+          data-search="${escapeHtml((c.code + ' ' + c.name + ' ' + c.rarity).toLowerCase())}"
+        >
+          <div class="binder-card-thumb">
+            <img class="managed-img" src="${escapeHtml(c.src)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
+            <div class="media-placeholder">
+              <strong>${escapeHtml(c.code)}</strong>
+              <span>${escapeHtml(c.src)}</span>
+            </div>
+          </div>
+          <div class="binder-item-meta">
+            <span class="binder-item-code">${escapeHtml(c.code)}</span>
+            ${c.rarity ? `<span class="binder-item-rarity">${escapeHtml(c.rarity)}</span>` : ''}
+          </div>
+          <div class="binder-item-name">${escapeHtml(c.name)}</div>
+        </div>
+      `).join('');
+
+      binderGrid.querySelectorAll('.managed-img').forEach(bindManagedImage);
+      applyBinderFilter();
+    }
+
+    function applyBinderFilter() {
+      const q = deckState.searchQuery.trim().toLowerCase();
+      const r = deckState.rarityFilter;
+      let visibleCount = 0;
+
+      binderGrid.querySelectorAll('.binder-item').forEach(el => {
+        const matchRarity = r === 'ALL' || el.dataset.rarity === r;
+        const matchSearch = !q || el.dataset.search.indexOf(q) !== -1;
+        const show = matchRarity && matchSearch;
+        el.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      deckModalCountEl.textContent = visibleCount === deckState.cards.length
+        ? `총 ${deckState.cards.length}장`
+        : `${visibleCount} / ${deckState.cards.length}장 표시 중`;
+    }
+
+    function renderFilmstrip() {
+      slideFilmstrip.innerHTML = deckState.cards.map((c, idx) => `
+        <button type="button" class="film-thumb" data-film-idx="${idx}" title="${escapeHtml(c.code + ' ' + c.name)}">
+          <span>${escapeHtml(c.numLabel)}</span>
+          <img src="${escapeHtml(c.src)}" alt="" loading="lazy" onerror="this.remove()">
+        </button>
+      `).join('');
+    }
+
+    function applySlideTransform() {
+      slideCardMover.style.transform = `translate(${deckState.panX}px, ${deckState.panY}px) scale(${deckState.zoom})`;
+      zoomReadoutEl.textContent = `${Math.round(deckState.zoom * 100)}%`;
+      zoomOutBtn.disabled = deckState.zoom <= 1;
+      zoomInBtn.disabled = deckState.zoom >= 3;
+    }
+
+    function setSlideZoom(nextZoom) {
+      const clamped = Math.min(3, Math.max(1, Math.round(nextZoom * 100) / 100));
+      deckState.zoom = clamped;
+      if (clamped === 1) {
+        deckState.panX = 0;
+        deckState.panY = 0;
+      }
+      applySlideTransform();
+    }
+
+    function resetSlideZoom() {
+      deckState.zoom = 1;
+      deckState.panX = 0;
+      deckState.panY = 0;
+      applySlideTransform();
+    }
+
+    function updateSlideView() {
+      const card = deckState.cards[deckState.currentIndex];
+      if (!card) return;
+
+      const total = deckState.cards.length;
+      slideCounterEl.textContent = `${deckState.currentIndex + 1} / ${total}`;
+      slideCardNameEl.textContent = `${card.code} · ${card.name}`;
+
+      if (card.rarity) {
+        slideCardRarityEl.textContent = card.rarity;
+        slideCardRarityEl.hidden = false;
+      } else {
+        slideCardRarityEl.hidden = true;
+      }
+
+      if (card.backSrc) {
+        slideFlipBtn.hidden = false;
+        slideFlipBtn.textContent = deckState.isBack ? '앞면 보기 ⇄' : '뒷면 보기 ⇄';
+      } else {
+        slideFlipBtn.hidden = true;
+        deckState.isBack = false;
+      }
+
+      const targetSrc = deckState.isBack && card.backSrc ? card.backSrc : card.src;
+      const sideLabel = deckState.isBack ? 'BACK' : 'FRONT';
+
+      slidePhTitle.textContent = `${card.code} (${sideLabel})`;
+      slidePhPath.textContent = targetSrc;
+      slideCardFrame.classList.remove('is-missing');
+      slideCardImg.style.display = 'block';
+      slideCardImg.src = targetSrc;
+      slideCardImg.alt = card.name;
+
+      slidePrevBtn.disabled = deckState.currentIndex <= 0;
+      slideNextBtn.disabled = deckState.currentIndex >= total - 1;
+
+      slideFilmstrip.querySelectorAll('.film-thumb').forEach((btn, idx) => {
+        const active = idx === deckState.currentIndex;
+        btn.classList.toggle('is-current', active);
+        if (active) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+
+    slideCardImg.addEventListener('load', () => {
+      slideCardImg.style.display = 'block';
+      slideCardFrame.classList.remove('is-missing');
+    });
+
+    slideCardImg.addEventListener('error', () => {
+      slideCardImg.style.display = 'none';
+      slideCardFrame.classList.add('is-missing');
+    });
+
+    function goSlideAt(nextIdx) {
+      if (nextIdx < 0 || nextIdx >= deckState.cards.length) return;
+      deckState.currentIndex = nextIdx;
+      deckState.isBack = false;
+      resetSlideZoom();
+      updateSlideView();
+    }
+
+    // 모달 상단·툴바 이벤트
+    modeGridBtn.addEventListener('click', () => setDeckMode('grid'));
+    modeSlideBtn.addEventListener('click', () => setDeckMode('slide'));
+    document.getElementById('deckCloseBtn').addEventListener('click', closeDeckModal);
+
+    binderSearchInput.addEventListener('input', () => {
+      deckState.searchQuery = binderSearchInput.value;
+      applyBinderFilter();
+    });
+
+    binderRarityBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-chip');
+      if (!btn) return;
+      deckState.rarityFilter = btn.dataset.rarity;
+      binderRarityBar.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.setAttribute('aria-pressed', String(chip === btn));
+      });
+      applyBinderFilter();
+    });
+
+    document.querySelector('.density-group').addEventListener('click', (e) => {
+      const btn = e.target.closest('.density-btn');
+      if (!btn) return;
+      document.querySelectorAll('.density-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+      binderGrid.classList.remove('density-compact', 'density-large');
+      if (btn.dataset.density === 'compact') binderGrid.classList.add('density-compact');
+      if (btn.dataset.density === 'large') binderGrid.classList.add('density-large');
+    });
+
+    binderGrid.addEventListener('click', (e) => {
+      const item = e.target.closest('.binder-item');
+      if (!item) return;
+      deckState.currentIndex = Number(item.dataset.cardIdx);
+      deckState.isBack = false;
+      setDeckMode('slide');
+    });
+
+    // 슬라이드 컨트롤 이벤트
+    slidePrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goSlideAt(deckState.currentIndex - 1);
+    });
+
+    slideNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goSlideAt(deckState.currentIndex + 1);
+    });
+
+    slideFlipBtn.addEventListener('click', () => {
+      deckState.isBack = !deckState.isBack;
+      updateSlideView();
+    });
+
+    zoomInBtn.addEventListener('click', () => setSlideZoom(deckState.zoom + 0.5));
+    zoomOutBtn.addEventListener('click', () => setSlideZoom(deckState.zoom - 0.5));
+    zoomResetBtn.addEventListener('click', resetSlideZoom);
+
+    slideFilmstrip.addEventListener('click', (e) => {
+      const thumb = e.target.closest('.film-thumb');
+      if (!thumb) return;
+      goSlideAt(Number(thumb.dataset.filmIdx));
+    });
+
+    // 마우스 휠 확대/축소 및 더블클릭 토글
+    slideStageWrap.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      setSlideZoom(deckState.zoom + delta);
+    }, { passive: false });
+
+    slideStageWrap.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.slide-nav-arrow')) return;
+      setSlideZoom(deckState.zoom > 1 ? 1 : 2);
+    });
+
+    // 확대 상태 드래그 이동(Pan) 및 1배율 좌우 스와이프 넘기기
+    slideStageWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.slide-nav-arrow')) return;
+      deckState.dragging = true;
+      deckState.startX = e.clientX;
+      deckState.startY = e.clientY;
+      deckState.originPanX = deckState.panX;
+      deckState.originPanY = deckState.panY;
+      slideStageWrap.classList.add('is-dragging');
+      slideStageWrap.setPointerCapture(e.pointerId);
+    });
+
+    slideStageWrap.addEventListener('pointermove', (e) => {
+      if (!deckState.dragging) return;
+      if (deckState.zoom > 1) {
+        deckState.panX = deckState.originPanX + (e.clientX - deckState.startX);
+        deckState.panY = deckState.originPanY + (e.clientY - deckState.startY);
+        applySlideTransform();
+      }
+    });
+
+    function finishSlidePointer(e) {
+      if (!deckState.dragging) return;
+      deckState.dragging = false;
+      slideStageWrap.classList.remove('is-dragging');
+
+      if (deckState.zoom === 1 && e) {
+        const dx = e.clientX - deckState.startX;
+        const dy = Math.abs(e.clientY - deckState.startY);
+        if (Math.abs(dx) > 55 && Math.abs(dx) > dy) {
+          if (dx < 0) goSlideAt(deckState.currentIndex + 1);
+          else goSlideAt(deckState.currentIndex - 1);
+        }
+      }
+    }
+
+    slideStageWrap.addEventListener('pointerup', finishSlidePointer);
+    slideStageWrap.addEventListener('pointercancel', finishSlidePointer);
+
+    /* =========================================================
+       기존 연도별 페이지 렌더링
+       ========================================================= */
     function renderTabs(activeId) {
       tabListEl.innerHTML = activeDataset.map(item => {
         const isSelected = item.id === activeId;
@@ -1321,23 +2341,30 @@
           ? item.specs
           : (item.specs ? [item.specs] : []);
 
+        const resolvedSet = item.cardSet ? resolveCardSet(item.cardSet) : [];
+        const isCardSet = resolvedSet.length > 0;
+        const coverSrc = item.src || (isCardSet ? resolvedSet[0].src : '');
+
         return `
-          <article class="artifact-card" data-artifact-idx="${idx}" data-category="${escapeHtml(item.category || '')}">
-            <div class="artifact-stage" data-side="front">
+          <article class="artifact-card ${isCardSet ? 'is-cardset' : ''}" data-artifact-idx="${idx}" data-category="${escapeHtml(item.category || '')}">
+            <div class="artifact-stage ${isCardSet ? 'is-cardset-stage' : ''}" data-side="front">
               <div class="artifact-frame ratio-${ratio}">
                 <img
                   class="managed-img"
-                  src="${escapeHtml(item.src || '')}"
+                  src="${escapeHtml(coverSrc)}"
                   alt="${escapeHtml(item.title || '')}"
                   loading="lazy"
                   style="object-fit: ${fit};"
                 >
                 <div class="media-placeholder">
-                  <strong class="ph-label">${escapeHtml(ratio.toUpperCase())} (FRONT)</strong>
-                  <span class="ph-path">${escapeHtml(item.src || '경로 미지정')}</span>
+                  <strong class="ph-label">${isCardSet ? `CARD SET (${resolvedSet.length}장)` : `${escapeHtml(ratio.toUpperCase())} (FRONT)`}</strong>
+                  <span class="ph-path">${escapeHtml(coverSrc || '경로 미지정')}</span>
                 </div>
               </div>
-              ${item.backSrc ? `<button type="button" class="flip-btn" data-flip-btn>뒷면 보기 ⇄</button>` : ''}
+              ${isCardSet
+                ? `<span class="deck-open-pill">⊞ 바인더 열기 (${resolvedSet.length}장)</span>`
+                : (item.backSrc ? `<button type="button" class="flip-btn" data-flip-btn>뒷면 보기 ⇄</button>` : '')
+              }
             </div>
             <div class="artifact-body">
               <div class="artifact-meta-top">
@@ -1529,6 +2556,12 @@
         const flipBtn = card.querySelector('[data-flip-btn]');
         const ratio = normalizeRatio(item.ratio).toUpperCase();
 
+        // 다량 카드 세트일 경우 클릭 시 전용 바인더 모달 열기
+        if (item.cardSet && resolveCardSet(item.cardSet).length > 0) {
+          stage.addEventListener('click', () => openDeckModal(item));
+          return;
+        }
+
         if (flipBtn && item.backSrc) {
           flipBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1589,14 +2622,12 @@
         return;
       }
 
-      // 1차(./data/archive-data.js) 로드 성공 시
       if (typeof ARCHIVE_DATA !== 'undefined' && Array.isArray(ARCHIVE_DATA) && ARCHIVE_DATA.length > 0) {
         const defTab = typeof DEFAULT_TAB !== 'undefined' ? DEFAULT_TAB : 'latest';
         startApp(ARCHIVE_DATA, defTab);
         return;
       }
 
-      // 파일은 찾았으나 ARCHIVE_DATA가 정의되지 않은 경우 (내부 문법 오류)
       if (window.__dataDiag.primaryLoaded) {
         const errMsg = window.__dataDiag.errors.length
           ? '오류 내역: ' + window.__dataDiag.errors.join(' / ')
@@ -1610,7 +2641,6 @@
         return;
       }
 
-      // 2차 시도: 같은 폴더의 ./archive-data.js 자동 탐색
       const altScript = document.createElement('script');
       altScript.src = './archive-data.js';
       altScript.onload = () => {
@@ -1632,7 +2662,7 @@
       altScript.onerror = () => {
         showDiagnostic(
           '외부 데이터 파일(./data/archive-data.js)을 찾지 못해 내장 기본 데이터를 표시 중입니다.',
-          'data 폴더 위치와 파일 확장자(.js.txt 여부)를 확인하거나, HTML 내부의 USE_INLINE_DATA_ONLY를 true로 바꾸어 단일 파일로 사용할 수 있습니다.',
+          'data 폴더 위치와 파일 확장자를 확인하거나 HTML 내부의 USE_INLINE_DATA_ONLY를 true로 바꾸어 단일 파일로 운영할 수 있습니다.',
           false
         );
         startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB);
@@ -1662,9 +2692,28 @@
     lightboxEl.addEventListener('click', (e) => {
       if (e.target === lightboxEl) closeLightbox();
     });
+
+    // 전역 키보드 단축키 (ESC 닫기 및 슬라이드 좌우 방향키 이동)
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightboxEl.classList.contains('is-open')) {
-        closeLightbox();
+      if (lightboxEl.classList.contains('is-open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+
+      if (deckState.isOpen) {
+        if (e.key === 'Escape') {
+          closeDeckModal();
+          return;
+        }
+        if (deckState.mode === 'slide' && document.activeElement !== binderSearchInput) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goSlideAt(deckState.currentIndex - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goSlideAt(deckState.currentIndex + 1);
+          }
+        }
       }
     });
 

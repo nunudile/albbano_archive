@@ -1,1 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEAM ARCHIVE — Year-End Records</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    :root {
+      --bg: #0a0a0c;
+      --surface: #131318;
+      --surface-hover: #1b1b22;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text-main: #f4f4f6;
+      --text-muted: rgba(255, 255, 255, 0.52);
+      --accent: #ffffff;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    body {
+      animation: pageEnter 0.4s ease forwards;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 상단 고정 헤더 및 확장형 탭 바 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px 0;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand-home:hover {
+      opacity: 1;
+    }
+
+    .brand-home img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    /* 탭 목록: 탭이 늘어나도 줄바꿈 없이 가로 스크롤 지원 */
+    .tab-list {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none; /* Firefox 스크롤바 숨김 */
+      -ms-overflow-style: none;
+    }
+
+    .tab-list::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Edge 스크롤바 숨김 */
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* 본문 컨테이너 */
+    .content-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .year-panel {
+      animation: panelFade 0.28s ease;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 모임 헤더 요약 */
+    .hero-box {
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-summary {
+      color: rgba(255, 255, 255, 0.76);
+      max-width: 740px;
+    }
+
+    /* 섹션 공통 */
+    .section-block {
+      margin-bottom: 40px;
+    }
+
+    .section-heading {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* 하이라이트 / 기록 카드 */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .highlight-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .highlight-value {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    /* 사진 갤러리 */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .photo-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #18181f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      padding: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* 관련 링크 / 첨부파일 */
+    .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .resource-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* 이미지 확대 라이트박스 모달 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(960px, 92vw);
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="top-bar">
+        <a href="./index.html" class="brand-home" aria-label="인트로 화면으로 돌아가기">
+          <img src="./assets/logo.svg" alt="" onerror="this.style.display='none'">
+          <span>TEAM ARCHIVE</span>
+        </a>
+      </div>
+      <nav class="tab-list" id="tabList" role="tablist" aria-label="연도별 송년회 탭"></nav>
+    </div>
+  </header>
+
+  <main class="content-wrap" id="panelContainer"></main>
+
+  <!-- 이미지 클릭 확대 모달 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose">닫기 (ESC)</button>
+    <img id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- 분리된 연도별 데이터 로드 -->
+  <script src="./data/archive-data.js"></script>
+  <script>
+    const tabListEl = document.getElementById('tabList');
+    const panelContainerEl = document.getElementById('panelContainer');
+    const lightboxEl = document.getElementById('lightbox');
+    const lightboxImgEl = document.getElementById('lightboxImg');
+    const lightboxCaptionEl = document.getElementById('lightboxCaption');
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getInitialTabId() {
+      const hashId = window.location.hash.replace('#', '');
+      if (ARCHIVE_DATA.some(item => item.id === hashId)) return hashId;
+      if (DEFAULT_TAB === 'first') return ARCHIVE_DATA[0].id;
+      if (DEFAULT_TAB === 'latest') return ARCHIVE_DATA[ARCHIVE_DATA.length - 1].id;
+      return ARCHIVE_DATA.some(item => item.id === DEFAULT_TAB)
+        ? DEFAULT_TAB
+        : ARCHIVE_DATA[ARCHIVE_DATA.length - 1].id;
+    }
+
+    function renderTabs(activeId) {
+      tabListEl.innerHTML = ARCHIVE_DATA.map(item => {
+        const isSelected = item.id === activeId;
+        return `
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            data-id="${escapeHtml(item.id)}"
+            aria-selected="${isSelected}"
+          >${escapeHtml(item.tabLabel)}</button>
+        `;
+      }).join('');
+
+      // 선택된 탭이 스크롤 영역 밖에 있을 경우 화면 안으로 정렬
+      const activeBtn = tabListEl.querySelector('[aria-selected="true"]');
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+    }
+
+    function renderPanel(activeId) {
+      const data = ARCHIVE_DATA.find(item => item.id === activeId);
+      if (!data) return;
+
+      const highlightsHtml = (data.highlights && data.highlights.length) ? `
+        <section class="section-block">
+          <h2 class="section-heading">Highlights &amp; Records</h2>
+          <div class="highlight-grid">
+            ${data.highlights.map(h => `
+              <div class="highlight-card">
+                <div class="highlight-label">${escapeHtml(h.label)}</div>
+                <div class="highlight-value">${escapeHtml(h.value)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const photosHtml = (data.photos && data.photos.length) ? `
+        <section class="section-block">
+          <h2 class="section-heading">Gallery</h2>
+          <div class="photo-grid">
+            ${data.photos.map((p, idx) => `
+              <figure class="photo-card" data-photo-idx="${idx}">
+                <div class="photo-thumb">
+                  <img
+                    src="${escapeHtml(p.src)}"
+                    alt="${escapeHtml(p.caption || '')}"
+                    loading="lazy"
+                    onerror="this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'>이미지 준비 중<br>${escapeHtml(p.src)}</div>'"
+                  >
+                </div>
+                ${p.caption ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>` : ''}
+              </figure>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const linksHtml = (data.links && data.links.length) ? `
+        <section class="section-block">
+          <h2 class="section-heading">Files &amp; Links</h2>
+          <div class="link-list">
+            ${data.links.map(l => `
+              <a class="resource-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
+                <span>${escapeHtml(l.label)}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      panelContainerEl.innerHTML = `
+        <article class="year-panel" role="tabpanel">
+          <div class="hero-box">
+            <div class="meta-row">
+              ${data.date ? `<span>${escapeHtml(data.date)}</span>` : ''}
+              ${data.date && data.location ? `<span>·</span>` : ''}
+              ${data.location ? `<span>${escapeHtml(data.location)}</span>` : ''}
+            </div>
+            <h1 class="hero-title">${escapeHtml(data.title || data.tabLabel)}</h1>
+            ${data.summary ? `<p class="hero-summary">${escapeHtml(data.summary)}</p>` : ''}
+          </div>
+          ${highlightsHtml}
+          ${photosHtml}
+          ${linksHtml}
+        </article>
+      `;
+
+      // 이미지 클릭 시 라이트박스 열기 연결
+      panelContainerEl.querySelectorAll('.photo-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const img = card.querySelector('img');
+          if (!img) return; // 아직 파일이 없는 자리 표시자는 확대 생략
+          const photo = data.photos[Number(card.dataset.photoIdx)];
+          lightboxImgEl.src = photo.src;
+          lightboxImgEl.alt = photo.caption || '';
+          lightboxCaptionEl.textContent = photo.caption || '';
+          lightboxEl.classList.add('is-open');
+        });
+      });
+    }
+
+    function selectTab(id, updateHash = true) {
+      if (!ARCHIVE_DATA.some(item => item.id === id)) return;
+      renderTabs(id);
+      renderPanel(id);
+      if (updateHash) {
+        history.replaceState(null, '', `#${id}`);
+      }
+    }
+
+    tabListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      selectTab(btn.dataset.id);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashId = window.location.hash.replace('#', '');
+      if (ARCHIVE_DATA.some(item => item.id === hashId)) {
+        selectTab(hashId, false);
+      }
+    });
+
+    // 라이트박스 닫기 처리
+    function closeLightbox() {
+      lightboxEl.classList.remove('is-open');
+      lightboxImgEl.src = '';
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxEl.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+
+    // 초기 실행
+    if (typeof ARCHIVE_DATA !== 'undefined' && ARCHIVE_DATA.length > 0) {
+      selectTab(getInitialTabId(), false);
+    }
+  </script>
+</body>
+</html>

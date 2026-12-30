@@ -11,14 +11,12 @@
  *   - highlights, gameResults, artifacts, photos, links: 빈 배열([])로 두면
  *     해당 섹션 제목과 영역 전체가 화면에서 자동으로 생략됩니다.
  *
- * [주요 설정값 요약]
- *   - DEFAULT_TAB       : 'latest'(최신 연도) | 'first'(첫 연도) | 특정 id('2026' 등)
- *   - themeImage.layout : 'banner'(상단 와이드 분리) | 'overlay'(배경 위 텍스트 중첩) | 'poster'(좌측 세로형 분할)
- *   - themeImage.fit    : 'cover'(프레임 채움) | 'contain'(잘림 없이 원본 비율 전체 표시)
- *   - artifacts.ratio   : 'card'(63:88 표준 카드) | 'square'(1:1) | 'landscape'(16:10) | 'portrait'(3:4)
- *   - artifacts.cardSet : 다량 카드 바인더 · 슬라이드 · 300% 확대 모달 활성화
- *       · 방식 A (폴더 번호 자동 매핑): folder + count (+ start, pad, prefix, ext, commonBackSrc, metaByNumber)
- *       · 방식 B (개별 파일 직접 나열): cards 배열 (+ commonBackSrc)
+ * [다량 카드 세트(cardSet) 복수 운영 안내]
+ *   - 한 연도의 artifacts 배열 안에 cardSet 항목을 여러 개(예: 정규 카드 세트 + 스페셜 프로모 세트)
+ *     등록할 수 있으며, 각 항목을 클릭할 때마다 해당 세트의 전용 바인더 모달이 개별 실행됩니다.
+ *   - 세트별로 폴더(cards/, promos/)와 공통 뒷면(commonBackSrc)을 분리해 관리할 수 있고,
+ *     특정 프로모 카드만 뒷면 디자인이 다를 경우 metaByNumber(또는 cards 배열) 안의
+ *     개별 backSrc 속성으로 해당 카드의 뒷면만 따로 지정할 수 있습니다.
  * ============================================================================
  */
 
@@ -54,10 +52,9 @@ const ARCHIVE_DATA = [
         title: '연말 종합 미니게임 결과',
         subtitle: '라운드 합산 점수 기준',
         winner: 'Player A',
-        actionLink: null, // 관련 웹 도구가 있을 때만 { label: '...', url: '...' } 입력
+        actionLink: null,
         columns: ['순위', '참가자', '합산 점수', '비고'],
         rows: [
-          // 첫 번째 칸이 '1위' 또는 'WINNER'이면 별도 설정 없이도 자동 강조됩니다.
           ['1위', 'Player A', '28 pt', '초대 우승'],
           ['2위', 'Player B', '24 pt', '-'],
           ['3위', 'Player C', '21 pt', '-']
@@ -66,6 +63,7 @@ const ARCHIVE_DATA = [
     ],
 
     artifacts: [
+      // [단품 양면 제작물 예시]
       {
         title: '1st 송년회 기념 티켓',
         category: '기념 굿즈',
@@ -74,10 +72,10 @@ const ARCHIVE_DATA = [
         ratio: 'landscape', // 'card' | 'square' | 'landscape' | 'portrait'
         fit: 'contain',
         src: './assets/2024/artifacts/ticket-front.webp',
-        backSrc: './assets/2024/artifacts/ticket-back.webp', // 단품 뒷면이 없으면 '' 또는 생략
+        backSrc: './assets/2024/artifacts/ticket-back.webp',
         description: '첫 연말 모임 참석자에게 배부된 양면 기념 티켓 그래픽입니다.',
         specs: ['가로형 티켓', '양면 인쇄', '참석자 전원 배포'],
-        downloadUrl: '' // 배포용 원본 PDF/ZIP 등이 있을 때 경로 입력
+        downloadUrl: ''
       }
     ],
 
@@ -86,10 +84,7 @@ const ARCHIVE_DATA = [
       { src: './assets/2024/photo-02.webp', caption: '2024 모임 스냅샷 2' }
     ],
 
-    links: [
-      // 필요한 외부 링크나 문서가 있을 때 주석 해제 후 사용 (비워두면 섹션 숨김)
-      // { label: '2024 행사 안내문 PDF 보기', url: './assets/2024/guide.pdf' }
-    ]
+    links: []
   },
 
   // ==========================================================================
@@ -113,7 +108,7 @@ const ARCHIVE_DATA = [
 
     highlights: [
       { label: '진행 프로그램', value: '팀 대항전 및 경품 추첨 이벤트' },
-      { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 세트 및 기념 프로모션 카드 배포' }
+      { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 세트 및 스페셜 프로모 카드 배포' }
     ],
 
     gameResults: [
@@ -124,7 +119,6 @@ const ARCHIVE_DATA = [
         actionLink: null,
         columns: ['순위', '팀명', '1R', '2R', '3R', '총점'],
         rows: [
-          // { highlight: true, cells: [...] } 형식으로 원하는 행을 직접 강조할 수도 있습니다.
           { highlight: true, cells: ['1위', 'TEAM GOLD', '10', '15', '20', '45 pt'] },
           ['2위', 'TEAM BLACK', '15', '10', '12', '37 pt']
         ]
@@ -132,37 +126,25 @@ const ARCHIVE_DATA = [
     ],
 
     artifacts: [
-      // [다량 카드 예시 - 방식 B] 파일명이 자유로운 카드를 cards 배열에 직접 나열하는 방식
+      // [다량 카드 방식 B 예시] 파일명이 번호순이 아닐 때 cards 배열로 직접 나열하는 프로모 세트
       {
-        title: '2025 스페셜 미니 카드 세트',
-        category: '카드',
+        title: '2025 스페셜 프로모 카드 세트',
+        category: '프로모 카드',
         badge: '4 CARDS',
-        code: 'SET-2025',
+        code: 'PROMO-2025',
         ratio: 'card',
-        src: './assets/2025/cards/card-gold.webp', // 메인 목록에 보일 대표 표지 이미지
-        description: '파일명이 일련번호가 아닌 카드들을 개별 지정해 바인더 뷰어로 묶은 예시입니다.',
+        src: './assets/2025/promos/promo-gold.webp',
+        description: '파일명이 일련번호가 아닌 여러 장의 프로모 카드를 개별 지정해 바인더로 묶은 예시입니다.',
         specs: ['63 × 88mm', '총 4종', '바인더 · 슬라이드 · 줌 지원'],
         cardSet: {
-          commonBackSrc: './assets/2025/cards/back.webp',
+          commonBackSrc: './assets/2025/promos/back.webp',
           cards: [
-            { src: './assets/2025/cards/card-gold.webp',     code: 'PR-01', name: '골드 엠블럼 카드',    rarity: 'SAR' },
-            { src: './assets/2025/cards/card-crimson.webp',  code: 'PR-02', name: '크림슨 크레스트 카드', rarity: 'SR' },
-            { src: './assets/2025/cards/card-obsidian.webp', code: 'PR-03', name: '옵시디언 아트워크 카드', rarity: 'AR' },
-            { src: './assets/2025/cards/card-silver.webp',   code: 'PR-04', name: '실버 아카이브 카드',  rarity: 'R' }
+            { src: './assets/2025/promos/promo-gold.webp',     code: 'PR-01', name: '골드 엠블럼 프로모',      rarity: 'PROMO' },
+            { src: './assets/2025/promos/promo-crimson.webp',  code: 'PR-02', name: '크림슨 크레스트 프로모',   rarity: 'SAR' },
+            { src: './assets/2025/promos/promo-obsidian.webp', code: 'PR-03', name: '옵시디언 아트워크 프로모', rarity: 'SR' },
+            { src: './assets/2025/promos/promo-silver.webp',   code: 'PR-04', name: '실버 아카이브 프로모',    rarity: 'AR' }
           ]
         }
-      },
-      // [단품 양면 카드 예시] 메인 카드 목록에서 바로 앞·뒷면 전환 버튼 사용
-      {
-        title: '2025 우승팀 기념 프로모션 카드',
-        category: '기념 굿즈',
-        badge: 'PROMO',
-        code: 'WIN-2025',
-        ratio: 'card',
-        src: './assets/2025/artifacts/promo-front.webp',
-        backSrc: './assets/2025/artifacts/promo-back.webp',
-        description: '팀 대항전 우승 멤버에게 별도 증정된 단품 양면 기념 카드입니다.',
-        specs: ['63 × 88mm', '양면 디자인', '우승팀 한정']
       }
     ],
 
@@ -191,11 +173,11 @@ const ARCHIVE_DATA = [
     title: '3rd Year-End Gathering',
     date: '2026. 12.',
     location: '장소 정보 입력',
-    summary: '세 번째 송년회 모임의 게임 스코어 기록과 전체 카드 컬렉션, 패키지·ID 카드 제작물을 아카이빙하는 영역입니다.',
+    summary: '세 번째 송년회 모임의 게임 스코어 기록과 정규 카드 컬렉션, 스페셜 프로모 카드 세트, 패키지 제작물을 아카이빙하는 영역입니다.',
 
     highlights: [
       { label: '메인 이벤트', value: '포인트 스코어 매치 및 카드 교환전' },
-      { label: '배포 제작물', value: '스페셜 카드 컬렉션 · 부스터 타워 패키지 · 멤버십 ID 카드' }
+      { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트 · 타워 패키지 · ID 카드' }
     ],
 
     gameResults: [
@@ -203,7 +185,6 @@ const ARCHIVE_DATA = [
         title: '메인 포인트 매치 최종 결과',
         subtitle: '일반 카드(3점) · 특별 카드(5점) 교환 내역 및 최종 획득 점수 기준',
         winner: 'Player 01',
-        // 현장에서 사용한 독립 실행형 HTML 도구가 있다면 연결 (없으면 null)
         actionLink: {
           label: '스코어보드 웹 툴 열기',
           url: './assets/2026/scoreboard.html'
@@ -219,46 +200,67 @@ const ARCHIVE_DATA = [
     ],
 
     artifacts: [
-      // [다량 카드 예시 - 방식 A] 폴더 내 일련번호(001.webp ~ 024.webp) 자동 매핑 방식
+      // [바인더 1] 정규 카드 컬렉션 (./assets/2026/cards/001.webp ~ 024.webp)
       {
-        title: '2026 송년회 스페셜 카드 컬렉션',
+        title: '2026 송년회 정규 카드 컬렉션',
         category: '카드',
         badge: '24 CARDS',
         code: 'SET-2026',
         ratio: 'card',
-        src: './assets/2026/cards/001.webp', // 메인 화면 대표 표지 (생략 시 1번 카드 자동 사용)
-        description: '클릭하면 전체 카드를 한눈에 모아 보거나(바인더), 방향키로 넘겨보고 최대 300%까지 확대해 볼 수 있습니다.',
+        src: './assets/2026/cards/001.webp',
+        description: '송년회 메인 카드 팩에 수록된 전체 정규 카드 컬렉션입니다. 클릭하면 정규 세트 바인더가 열립니다.',
         specs: ['63 × 88mm', '5mm 라운드 커팅', '총 24종', '바인더 · 슬라이드 · 300% 줌'],
         cardSet: {
-          folder: './assets/2026/cards',           // 카드 이미지 폴더 경로
-          count: 24,                               // 총 카드 장수 (001 ~ 024 자동 연결)
-          start: 1,                                // 시작 번호 (기본값 1)
-          pad: 3,                                  // 숫자 자릿수 (3 -> 001, 2 -> 01, 0 -> 1)
-          prefix: '',                              // 파일명 접두사 (예: 'card-' 입력 시 card-001.webp)
-          ext: 'webp',                             // 확장자 ('webp', 'png', 'jpg')
-          commonBackSrc: './assets/2026/cards/back.webp', // 모든 카드 공통 뒷면 (없으면 '')
-          // 특정 번호 카드에만 이름·레어도·개별 뒷면 등을 부여하고 싶을 때 선택 입력 (나머지는 NO. 005 형태로 자동 생성)
+          folder: './assets/2026/cards',
+          count: 24,                               // 실제 정규 카드 총 장수로 변경
+          start: 1,
+          pad: 3,                                  // 001.webp ~ 024.webp
+          prefix: '',
+          ext: 'webp',
+          commonBackSrc: './assets/2026/cards/back.webp',
           metaByNumber: {
             1: { code: 'COL-001', name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
-            2: { code: 'COL-002', name: '스페셜 기념 카드 A',   rarity: 'SR' },
-            3: { code: 'COL-003', name: '스페셜 기념 카드 B',   rarity: 'SR' },
+            2: { code: 'COL-002', name: '메인 컬렉션 카드 A',   rarity: 'SR' },
+            3: { code: 'COL-003', name: '메인 컬렉션 카드 B',   rarity: 'SR' },
             4: { code: 'COL-004', name: '이벤트 일러스트 카드', rarity: 'AR' }
           }
         }
       },
-      // [단품 양면 카드 예시]
+
+      // [바인더 2] 스페셜 프로모 카드 세트 (./assets/2026/promos/001.webp ~ 008.webp)
+      // ※ 정규 카드와 같은 필터 탭에 묶고 싶다면 category 를 '카드'로 맞추세요.
       {
-        title: '2026 스페셜 프로모션 카드 (단품)',
-        category: '카드',
-        badge: 'SAR',
-        code: 'PR-2026',
+        title: '2026 스페셜 프로모션 카드 세트',
+        category: '프로모 카드',
+        badge: '8 CARDS',
+        code: 'PROMO-2026',
         ratio: 'card',
-        src: './assets/2026/artifacts/promo-01-front.webp',
-        backSrc: './assets/2026/artifacts/promo-01-back.webp',
-        description: '전용 뒷면 아트워크가 별도로 적용된 단품 스페셜 카드입니다.',
-        specs: ['63 × 88mm', '5mm 라운드 커팅', '전용 뒷면 인쇄']
+        src: './assets/2026/promos/001.webp',
+        description: '별도 프로모 팩 및 스페셜 에디션으로 제작된 프로모션 카드 모음입니다. 클릭하면 프로모 전용 바인더가 열립니다.',
+        specs: ['63 × 88mm', '5mm 라운드 커팅', '전용 뒷면 적용', '바인더 · 슬라이드 · 300% 줌'],
+        cardSet: {
+          folder: './assets/2026/promos',          // 프로모 카드 전용 폴더 분리
+          count: 8,                                // 실제 스페셜 프로모 카드 총 장수로 변경
+          start: 1,
+          pad: 3,                                  // 001.webp ~ 008.webp
+          prefix: '',
+          ext: 'webp',
+          commonBackSrc: './assets/2026/promos/back.webp', // 프로모 세트 공통 뒷면
+          metaByNumber: {
+            1: { code: 'PR-001', name: '스페셜 프로모 카드 01', rarity: 'PROMO' },
+            2: {
+              code: 'PR-002',
+              name: '스페셜 에디션 프로모 02',
+              rarity: 'SAR'
+              // 특정 스페셜 에디션 카드만 고유 뒷면을 따로 쓸 경우 주석 해제 후 경로 지정:
+              // ,backSrc: './assets/2026/promos/002-back.webp'
+            },
+            3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
+          }
+        }
       },
-      // [패키지 굿즈 예시]
+
+      // [패키지 굿즈]
       {
         title: '부스터 타워 패키지 박스',
         category: '패키지',
@@ -268,9 +270,10 @@ const ARCHIVE_DATA = [
         src: './assets/2026/artifacts/package-box.webp',
         description: '카드 팩 수납 및 현장 개봉 이벤트를 위해 설계한 전용 박스 패키지입니다.',
         specs: ['커스텀 전개도', '상단 지퍼 개봉형'],
-        downloadUrl: '' // 예: './assets/2026/artifacts/package-dieline.pdf'
+        downloadUrl: ''
       },
-      // [가로형 ID 카드 예시]
+
+      // [가로형 ID 카드]
       {
         title: '팀 멤버십 ID 카드',
         category: 'ID 카드',

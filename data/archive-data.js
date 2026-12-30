@@ -171,13 +171,13 @@ const ARCHIVE_DATA = [
       position: 'center'
     },
     title: '3rd Year-End Gathering',
-    date: '2026. 12.',
-    location: '장소 정보 입력',
+    date: '2026. 12. 26 ~ 27',
+    location: '게임파티룸 저스트컴 그랜드사당점',
     summary: '세 번째 송년회 모임의 게임 스코어 기록과 정규 카드 컬렉션, 스페셜 프로모 카드 세트, 패키지 제작물을 아카이빙하는 영역입니다.',
 
     highlights: [
       { label: '메인 이벤트', value: '포인트 스코어 매치 및 카드 교환전' },
-      { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트 · 타워 패키지 · ID 카드' }
+      { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트' }
     ],
 
     gameResults: [

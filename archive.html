@@ -14,6 +14,7 @@
     :root {
       --bg: #0a0a0c;
       --surface: #131318;
+      --surface-alt: #0e0e13;
       --surface-hover: #1b1b22;
       --border: rgba(255, 255, 255, 0.1);
       --border-strong: rgba(255, 255, 255, 0.28);
@@ -128,7 +129,7 @@
     .content-wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 36px 24px 80px;
+      padding: 36px 24px 88px;
     }
 
     .year-panel {
@@ -140,10 +141,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 히어로 영역 및 테마 이미지 슬롯 공통 */
+    /* 히어로 영역 및 테마 이미지 슬롯 */
     .hero-box {
       padding-bottom: 32px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -194,13 +195,11 @@
       opacity: 1;
     }
 
-    /* 레이아웃 1: banner (상단 와이드 배너 + 하단 텍스트 분리) */
     .hero-box.layout-banner .theme-media {
       aspect-ratio: 21 / 9;
       margin-bottom: 24px;
     }
 
-    /* 레이아웃 2: overlay (와이드 배너 위 텍스트 중첩) */
     .hero-box.layout-overlay {
       display: grid;
       padding-bottom: 0;
@@ -241,7 +240,6 @@
       pointer-events: none;
     }
 
-    /* 레이아웃 3: poster (좌측 세로형 포스터 + 우측 텍스트) */
     .hero-box.layout-poster {
       display: grid;
       grid-template-columns: minmax(200px, 260px) 1fr;
@@ -277,13 +275,13 @@
       display: none;
       width: 100%;
       height: 100%;
-      padding: 20px;
+      padding: 14px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       background: repeating-linear-gradient(
         -45deg,
@@ -296,7 +294,7 @@
     }
 
     .media-placeholder strong {
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
       font-weight: 600;
       letter-spacing: 0.06em;
     }
@@ -305,7 +303,7 @@
       cursor: default;
     }
 
-    .is-missing .media-placeholder {
+    .is-missing > .media-placeholder {
       display: flex;
     }
 
@@ -345,9 +343,18 @@
       max-width: 740px;
     }
 
-    /* 섹션 공통 */
+    /* 섹션 헤더 공통 */
     .section-block {
-      margin-bottom: 40px;
+      margin-bottom: 48px;
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .section-heading {
@@ -355,10 +362,9 @@
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--text-muted);
-      margin-bottom: 16px;
     }
 
-    /* 하이라이트 / 기록 카드 */
+    /* 1. 하이라이트 요약 카드 */
     .highlight-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -383,7 +389,374 @@
       font-weight: 500;
     }
 
-    /* 사진 갤러리 */
+    /* 2. 게임 · 이벤트 결과표 섹션 */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .result-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .result-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .result-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .winner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .winner-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .mini-tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mini-tool-link:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .result-table th {
+      text-align: left;
+      padding: 12px 18px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .result-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .result-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .result-table tbody tr.is-highlight td {
+      background: rgba(255, 255, 255, 0.045);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .result-table tbody tr.is-highlight td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+      color: var(--accent);
+    }
+
+    /* 3. 배포 제작물 아카이브 섹션 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent);
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .artifact-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .artifact-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .artifact-card[hidden] {
+      display: none;
+    }
+
+    /* 제작물 쇼케이스 스테이지 (모든 카드 높이 통일 + 내부 비율 유지) */
+    .artifact-stage {
+      position: relative;
+      height: 270px;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 45%, #1a1a23 0%, #0d0d12 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .artifact-stage.is-stage-missing {
+      cursor: default;
+    }
+
+    /* 실물 비율별 내부 프레임 */
+    .artifact-frame {
+      position: relative;
+      overflow: hidden;
+      background: #14141b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 63x88mm 표준 카드 비율 및 귀도리 라운드 반영 */
+    .artifact-frame.ratio-card {
+      aspect-ratio: 63 / 88;
+      height: 100%;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .artifact-frame.ratio-square {
+      aspect-ratio: 1 / 1;
+      height: 100%;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .artifact-frame.ratio-portrait {
+      aspect-ratio: 3 / 4;
+      height: 100%;
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .artifact-frame.ratio-landscape {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+    }
+
+    .artifact-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 앞면/뒷면 전환 스위치 */
+    .flip-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      appearance: none;
+      background: rgba(10, 10, 12, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .flip-btn:hover {
+      background: rgba(28, 28, 36, 0.95);
+      border-color: var(--accent);
+    }
+
+    .artifact-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .artifact-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .artifact-cat-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .artifact-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .artifact-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+    }
+
+    .artifact-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .artifact-desc {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .artifact-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-tag {
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .artifact-dl {
+      font-size: 0.78rem;
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+    }
+
+    .artifact-dl:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* 4. 사진 갤러리 */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -425,7 +798,7 @@
       color: rgba(255, 255, 255, 0.8);
     }
 
-    /* 관련 링크 / 첨부파일 */
+    /* 5. 관련 링크 / 첨부파일 */
     .link-list {
       display: flex;
       flex-wrap: wrap;
@@ -478,7 +851,8 @@
     .lightbox-caption {
       margin-top: 14px;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
+      text-align: center;
     }
 
     .lightbox-close {
@@ -537,13 +911,7 @@
     function normalizeThemeImage(theme, fallbackAlt) {
       if (!theme) return null;
       if (typeof theme === 'string') {
-        return {
-          src: theme,
-          alt: fallbackAlt,
-          layout: 'banner',
-          fit: 'cover',
-          position: 'center'
-        };
+        return { src: theme, alt: fallbackAlt, layout: 'banner', fit: 'cover', position: 'center' };
       }
       if (!theme.src) return null;
       const validLayouts = ['banner', 'overlay', 'poster'];
@@ -554,6 +922,11 @@
         fit: theme.fit === 'contain' ? 'contain' : 'cover',
         position: theme.position || 'center'
       };
+    }
+
+    function normalizeRatio(ratio) {
+      const valid = ['card', 'square', 'landscape', 'portrait'];
+      return valid.includes(ratio) ? ratio : 'square';
     }
 
     function getInitialTabId() {
@@ -571,6 +944,31 @@
       lightboxImgEl.alt = caption || '';
       lightboxCaptionEl.textContent = caption || '';
       lightboxEl.classList.add('is-open');
+    }
+
+    function bindManagedImage(img) {
+      const wrapper = img.closest('.theme-media, .photo-thumb, .artifact-frame');
+      const stage = img.closest('.artifact-stage');
+
+      const markLoaded = () => {
+        img.style.display = 'block';
+        if (wrapper) wrapper.classList.remove('is-missing');
+        if (stage) stage.classList.remove('is-stage-missing');
+      };
+
+      const markMissing = () => {
+        img.style.display = 'none';
+        if (wrapper) wrapper.classList.add('is-missing');
+        if (stage) stage.classList.add('is-stage-missing');
+      };
+
+      img.addEventListener('load', markLoaded);
+      img.addEventListener('error', markMissing);
+
+      if (img.complete) {
+        if (img.naturalWidth === 0) markMissing();
+        else markLoaded();
+      }
     }
 
     function renderTabs(activeId) {
@@ -593,11 +991,149 @@
       }
     }
 
+    function buildGameResultsHtml(gameResults) {
+      if (!gameResults || !gameResults.length) return '';
+
+      const cardsHtml = gameResults.map(game => {
+        const cols = game.columns || [];
+        const rows = game.rows || [];
+
+        const theadHtml = cols.length ? `
+          <thead>
+            <tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr>
+          </thead>
+        ` : '';
+
+        const tbodyHtml = rows.map(row => {
+          const isArray = Array.isArray(row);
+          const cells = isArray ? row : (row.cells || []);
+          const firstCell = String(cells[0] || '').trim();
+          const isHighlight = isArray
+            ? (firstCell === '1위' || firstCell.toUpperCase() === 'WINNER')
+            : Boolean(row.highlight);
+
+          return `
+            <tr class="${isHighlight ? 'is-highlight' : ''}">
+              ${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="result-card">
+            <div class="result-card-header">
+              <div>
+                <h3 class="result-title">${escapeHtml(game.title \vert{}\vert{} 'Game Result')}</h3>${game.subtitle ? `<p class="result-subtitle">${escapeHtml(game.subtitle)}</p>` : ''}
+              </div>
+              <div class="result-actions">
+                ${game.winner ? `<span class="winner-pill">WINNER · ${escapeHtml(game.winner)}</span>` : ''}
+                ${game.actionLink && game.actionLink.url ? `
+                  <a class="mini-tool-link" href="${escapeHtml(game.actionLink.url)}" target="_blank" rel="noopener">
+                    <span>${escapeHtml(game.actionLink.label || '관련 도구 열기')}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ` : ''}
+              </div>
+            </div>
+            <div class="table-scroll-wrap">
+              <table class="result-table">
+                ${theadHtml}
+                <tbody>${tbodyHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="section-block">
+          <div class="section-head-row">
+            <h2 class="section-heading">Game &amp; Event Results</h2>
+          </div>
+          <div class="results-stack">${cardsHtml}</div>
+        </section>
+      `;
+    }
+
+    function buildArtifactsHtml(artifacts) {
+      if (!artifacts || !artifacts.length) return '';
+
+      const categories = [...new Set(artifacts.map(a => a.category).filter(Boolean))];
+      const filterBarHtml = categories.length >= 2 ? `
+        <div class="filter-bar" id="artifactFilterBar" role="group" aria-label="제작물 카테고리 필터">
+          <button type="button" class="filter-chip" data-filter="ALL" aria-pressed="true">전체 (${artifacts.length})</button>${categories.map(cat => {
+            const count = artifacts.filter(a => a.category === cat).length;
+            return `<button type="button" class="filter-chip" data-filter="${escapeHtml(cat)}" aria-pressed="false">${escapeHtml(cat)} (${count})</button>`;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const itemsHtml = artifacts.map((item, idx) => {
+        const ratio = normalizeRatio(item.ratio);
+        const fit = item.fit === 'cover' ? 'cover' : 'contain';
+        const specs = Array.isArray(item.specs)
+          ? item.specs
+          : (item.specs ? [item.specs] : []);
+
+        return `
+          <article class="artifact-card" data-artifact-idx="${idx}" data-category="${escapeHtml(item.category || '')}">
+            <div class="artifact-stage" data-side="front">
+              <div class="artifact-frame ratio-${ratio}">
+                <img
+                  class="managed-img"
+                  src="${escapeHtml(item.src || '')}"
+                  alt="${escapeHtml(item.title || '')}"
+                  loading="lazy"
+                  style="object-fit: ${fit};"
+                >
+                <div class="media-placeholder">
+                  <strong class="ph-label">${escapeHtml(ratio.toUpperCase())} (FRONT)</strong>
+                  <span class="ph-path">${escapeHtml(item.src || '경로 미지정')}</span>
+                </div>
+              </div>
+              ${item.backSrc ? `<button type="button" class="flip-btn" data-flip-btn>뒷면 보기 ⇄</button>` : ''}
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-meta-top">
+                <div class="artifact-cat-group">
+                  ${item.category ? `<span>${escapeHtml(item.category)}</span>` : ''}
+                  ${item.category && item.code ? `<span>·</span>` : ''}
+                  ${item.code ? `<span class="artifact-code">${escapeHtml(item.code)}</span>` : ''}
+                </div>
+                ${item.badge ? `<span class="artifact-badge">${escapeHtml(item.badge)}</span>` : ''}
+              </div>
+              <h3 class="artifact-title">${escapeHtml(item.title || '제작물')}</h3>
+              ${item.description ? `<p class="artifact-desc">${escapeHtml(item.description)}</p>` : ''}
+              ${(specs.length || item.downloadUrl) ? `
+                <div class="artifact-footer">
+                  <div class="spec-list">
+                    ${specs.map(s => `<span class="spec-tag">${escapeHtml(s)}</span>`).join('')}
+                  </div>
+                  ${item.downloadUrl ? `
+                    <a class="artifact-dl" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener">파일 받기 ↗</a>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <section class="section-block">
+          <div class="section-head-row">
+            <h2 class="section-heading">Distributed Artifacts &amp; Goods</h2>
+            ${filterBarHtml}
+          </div>
+          <div class="artifact-grid" id="artifactGrid">${itemsHtml}</div>
+        </section>
+      `;
+    }
+
     function renderPanel(activeId) {
       const data = ARCHIVE_DATA.find(item => item.id === activeId);
       if (!data) return;
 
-      // 연도별 포인트 컬러 반영 (미지정 시 기본 화이트)
       document.documentElement.style.setProperty('--accent', data.accentColor || '#ffffff');
 
       const theme = normalizeThemeImage(data.themeImage, data.title || data.tabLabel);
@@ -610,166 +1146,8 @@
             class="managed-img"
             src="${escapeHtml(theme.src)}"
             alt="${escapeHtml(theme.alt)}"
-            style="object-fit: ${escapeHtml(theme.fit)}; object-position: ${escapeHtml(theme.position)};"
+            style="object-fit: ${escapeHtml(theme.fit)}; object-position:${escapeHtml(theme.position)};"
           >
           <div class="media-placeholder">
             <strong>THEME VISUAL (${escapeHtml(theme.layout.toUpperCase())})</strong>
-            <span>${escapeHtml(theme.src)}</span>
-          </div>
-        </div>
-      ` : '';
-
-      const heroTextHtml = `
-        <div class="hero-text">
-          <div class="meta-row">
-            <span class="accent-dot" aria-hidden="true"></span>
-            ${data.date ? `<span>${escapeHtml(data.date)}</span>` : ''}
-            ${data.date && data.location ? `<span>·</span>` : ''}
-            ${data.location ? `<span>${escapeHtml(data.location)}</span>` : ''}
-          </div>
-          <h1 class="hero-title">${escapeHtml(data.title || data.tabLabel)}</h1>
-          ${data.summary ? `<p class="hero-summary">${escapeHtml(data.summary)}</p>` : ''}
-        </div>
-      `;
-
-      const highlightsHtml = (data.highlights && data.highlights.length) ? `
-        <section class="section-block">
-          <h2 class="section-heading">Highlights &amp; Records</h2>
-          <div class="highlight-grid">
-            ${data.highlights.map(h => `
-              <div class="highlight-card">
-                <div class="highlight-label">${escapeHtml(h.label)}</div>
-                <div class="highlight-value">${escapeHtml(h.value)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      const photosHtml = (data.photos && data.photos.length) ? `
-        <section class="section-block">
-          <h2 class="section-heading">Gallery</h2>
-          <div class="photo-grid">
-            ${data.photos.map((p, idx) => `
-              <figure class="photo-card" data-photo-idx="${idx}">
-                <div class="photo-thumb">
-                  <img
-                    class="managed-img"
-                    src="${escapeHtml(p.src)}"
-                    alt="${escapeHtml(p.caption || '')}"
-                    loading="lazy"
-                  >
-                  <div class="media-placeholder">
-                    <strong>이미지 준비 중</strong>
-                    <span>${escapeHtml(p.src)}</span>
-                  </div>
-                </div>
-                ${p.caption ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>` : ''}
-              </figure>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      const linksHtml = (data.links && data.links.length) ? `
-        <section class="section-block">
-          <h2 class="section-heading">Files &amp; Links</h2>
-          <div class="link-list">
-            ${data.links.map(l => `
-              <a class="resource-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
-                <span>${escapeHtml(l.label)}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      panelContainerEl.innerHTML = `
-        <article class="year-panel" role="tabpanel">
-          <div class="hero-box ${layoutClass}">
-            ${themeMediaHtml}
-            ${heroTextHtml}
-          </div>
-          ${highlightsHtml}
-          ${photosHtml}
-          ${linksHtml}
-        </article>
-      `;
-
-      // 미업로드 이미지 플레이스홀더 전환 처리
-      panelContainerEl.querySelectorAll('.managed-img').forEach(img => {
-        const markMissing = () => {
-          img.style.display = 'none';
-          const wrapper = img.closest('.theme-media, .photo-thumb');
-          if (wrapper) wrapper.classList.add('is-missing');
-        };
-        img.addEventListener('error', markMissing);
-        if (img.complete && img.naturalWidth === 0) {
-          markMissing();
-        }
-      });
-
-      // 테마 이미지 클릭 시 원본 확대
-      const themeMediaBox = document.getElementById('themeMediaBox');
-      if (themeMediaBox && theme) {
-        themeMediaBox.addEventListener('click', () => {
-          if (themeMediaBox.classList.contains('is-missing')) return;
-          openLightbox(theme.src, theme.alt);
-        });
-      }
-
-      // 갤러리 이미지 클릭 시 원본 확대
-      panelContainerEl.querySelectorAll('.photo-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const thumb = card.querySelector('.photo-thumb');
-          if (!thumb || thumb.classList.contains('is-missing')) return;
-          const photo = data.photos[Number(card.dataset.photoIdx)];
-          openLightbox(photo.src, photo.caption);
-        });
-      });
-    }
-
-    function selectTab(id, updateHash = true) {
-      if (!ARCHIVE_DATA.some(item => item.id === id)) return;
-      renderTabs(id);
-      renderPanel(id);
-      if (updateHash) {
-        history.replaceState(null, '', `#${id}`);
-      }
-    }
-
-    tabListEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab-btn');
-      if (!btn) return;
-      selectTab(btn.dataset.id);
-    });
-
-    window.addEventListener('hashchange', () => {
-      const hashId = window.location.hash.replace('#', '');
-      if (ARCHIVE_DATA.some(item => item.id === hashId)) {
-        selectTab(hashId, false);
-      }
-    });
-
-    function closeLightbox() {
-      lightboxEl.classList.remove('is-open');
-      lightboxImgEl.src = '';
-    }
-
-    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-    lightboxEl.addEventListener('click', (e) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightboxEl.classList.contains('is-open')) {
-        closeLightbox();
-      }
-    });
-
-    if (typeof ARCHIVE_DATA !== 'undefined' && ARCHIVE_DATA.length > 0) {
-      selectTab(getInitialTabId(), false);
-    }
-  </script>
-</body>
-</html>
+            <span>${escapeHtml(theme.src)}

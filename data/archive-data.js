@@ -254,7 +254,7 @@ const ARCHIVE_DATA = [
 //              rarity: 'SAR'
               // 특정 스페셜 에디션 카드만 고유 뒷면을 따로 쓸 경우 주석 해제 후 경로 지정:
               // ,backSrc: './assets/2026/promos/002-back.webp'
-            },
+//            },
 //            3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
           }
         }

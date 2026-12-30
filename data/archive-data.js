@@ -200,7 +200,7 @@ const ARCHIVE_DATA = [
     ],
 
     artifacts: [
-      // [바인더 1] 정규 카드 컬렉션 (./assets/2026/cards/001.webp ~ 024.webp)
+      // [바인더 1] 정규 카드 컬렉션 (./assets/2026/cards/001.webp ~ 065.webp)
       {
         title: '2026 송년회 정규 카드 컬렉션',
         category: '카드',
@@ -219,15 +219,76 @@ const ARCHIVE_DATA = [
           ext: 'webp',
           commonBackSrc: './assets/2026/cards/back.webp',
           metaByNumber: {
-//            1: { code: 'COL-001', name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
-//            2: { code: 'COL-002', name: '메인 컬렉션 카드 A',   rarity: 'SR' },
-//            3: { code: 'COL-003', name: '메인 컬렉션 카드 B',   rarity: 'SR' },
-//            4: { code: 'COL-004', name: '이벤트 일러스트 카드', rarity: 'AR' }
+            1: { name: '김예지', rarity: 'U' },
+            2: { name: '인천장원영김예지', rarity: 'R' },
+            3: { name: '대한민국인천장원영백지헌원하늘윈터수지최예나함은정조유리최유정김세정윤하설윤배이고윤정원이혜리신예은보아민주이로하우기미연유아뷰티풀김예지 ex', rarity: 'RR' },
+            4: { name: '자체발광 김시우', rarity: 'C' },
+            5: { name: '동환동환 프라임', rarity: 'C' },
+            6: { name: '박종문', rarity: 'C' },
+            7: { name: '타차둔나', rarity: 'C' },
+            8: { name: '안예진', rarity: 'C' },
+            9: { name: '양민영', rarity: 'C' },
+            10: { name: '캡처닌자 양종호', rarity: 'C' },
+            11: { name: '뇌절닌자 양종호', rarity: 'R' },
+            12: { name: '루미르', rarity: 'C' },
+            13: { name: '쭈잉', rarity: 'C' },
+            14: { name: '프로리셀러 주한찬', rarity: 'C' },
+            15: { name: '전도사 진동범', rarity: 'C' },
+            16: { name: '최민용', rarity: 'C' },
+            17: { name: '최보리 ex', rarity: 'RR' },
+            18: { name: '최보리옹피쉬', rarity: 'C' },
+            19: { name: '율', rarity: 'R' },
+            20: { name: '풀마의 마스카나', rarity: 'R' },
+            21: { name: '산소바의 로즈레이드 ex', rarity: 'RR' },
+            22: { name: '종호의 더시마사리', rarity: 'U' },
+            23: { name: '예지의 치라미', rarity: 'U' },
+            24: { name: '예지의 치라치노 ex', rarity: 'RR' },
+            25: { name: '예지의 괴력몬✨', rarity: 'S' },
+            26: { name: '종문의 스이쿤', rarity: 'U' },
+            27: { name: '종문의 앤테이', rarity: 'R' },
+            28: { name: '민영의 뜨아거', rarity: 'U' },
+            29: { name: '한찬의 대포무노', rarity: 'R' },
+            30: { name: '예진의 팬텀 ex', rarity: 'RR' },
+            31: { name: '설균의 이브이', rarity: 'R' },
+            32: { name: '누군가의 컬렉션북', rarity: 'U' },
+            33: { name: '콜라보 음료', rarity: 'U' },
+            34: { name: '알빠몬 카드팩', rarity: 'U' },
+            35: { name: '두쫀쿠', rarity: 'U' },
+            36: { name: '그 남자의 XX인형', rarity: 'U' },
+            37: { name: '홍성 딸기', rarity: 'U' },
+            38: { name: '알빠노의 더미데이터', rarity: 'U' },
+            39: { name: '삐쨜', rarity: 'U' },
+            40: { name: '풀마', rarity: 'U' },
+            41: { name: '산소바', rarity: 'U' },
+            42: { name: '최보리', rarity: 'U' },
+            43: { name: '쵸', rarity: 'U' },
+            44: { name: '누누', rarity: 'U' },
+            45: { name: '예지의 연습실', rarity: 'U' },
+            46: { name: '종호의 학원', rarity: 'U' },
+            47: { name: '한찬의 별장', rarity: 'U' },
+            48: { name: '본가스시(천호점)', rarity: 'U' },
+            49: { name: '율이의 김예지', rarity: 'AR' },
+            50: { name: '설균의 포니', rarity: 'AR' },
+            51: { name: '현종의 들이', rarity: 'AR' },
+            52: { name: '민영의 슘슘', rarity: 'AR' },
+            53: { name: '유료재화', rarity: 'SR' },
+            54: { name: '시우&설균 태그팀', rarity: 'SR' },
+            55: { name: '낸시', rarity: 'SR' },
+            56: { name: '풀마의 리피아 ex', rarity: 'SAR' },
+            57: { name: '보리의 비버통 ex', rarity: 'SAR' },
+            58: { name: '민영의 라우드본 ex', rarity: 'SAR' },
+            59: { name: 'Mr. 싸 ex', rarity: 'SAR' },
+            60: { name: '이단심문관 진동범 ex', rarity: 'SAR' },
+            61: { name: '김예지 ex', rarity: 'UR' },
+            62: { name: '팀 알빠노', rarity: 'UR' },
+            63: { name: '기본 🔥에너지', rarity: 'C' },
+            64: { name: '기본 🌀에너지', rarity: 'C' },
+            65: { name: '기본 🍀에너지', rarity: 'C' },
           }
         }
       },
 
-      // [바인더 2] 스페셜 프로모 카드 세트 (./assets/2026/promos/001.webp ~ 008.webp)
+      // [바인더 2] 스페셜 프로모 카드 세트 (./assets/2026/promos/001.webp ~ 009.webp)
       // ※ 정규 카드와 같은 필터 탭에 묶고 싶다면 category 를 '카드'로 맞추세요.
       {
         title: '2026 스페셜 프로모션 카드 세트',
@@ -247,15 +308,15 @@ const ARCHIVE_DATA = [
           ext: 'webp',
           commonBackSrc: './assets/2026/promos/back.webp', // 프로모 세트 공통 뒷면
           metaByNumber: {
-//            1: { code: 'PR-001', name: '스페셜 프로모 카드 01', rarity: 'PROMO' },
-//            2: {
-//              code: 'PR-002',
-//              name: '스페셜 에디션 프로모 02',
-//              rarity: 'SAR'
-              // 특정 스페셜 에디션 카드만 고유 뒷면을 따로 쓸 경우 주석 해제 후 경로 지정:
-              // ,backSrc: './assets/2026/promos/002-back.webp'
-//            },
-//            3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
+            1: { name: '풀마의 리피아 ex'},
+            2: { name: '풀마의 리피아 ex'},
+            3: { name: '과거의 최민용 ex'},
+            4: { name: '눈물그렁그렁 스이쿤'},
+            5: { name: '비광 김예지'},
+            6: { name: '이게진짜일리가없어!'},
+            7: { name: '팀 알빠노'},
+            8: { name: '김예지 ex'},
+            9: { name: '김예지 ex'},
           }
         }
       },

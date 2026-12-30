@@ -85,17 +85,16 @@
       display: block;
     }
 
-    /* 탭 목록: 탭이 늘어나도 줄바꿈 없이 가로 스크롤 지원 */
     .tab-list {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      scrollbar-width: none; /* Firefox 스크롤바 숨김 */
+      scrollbar-width: none;
       -ms-overflow-style: none;
     }
 
     .tab-list::-webkit-scrollbar {
-      display: none; /* Chrome, Safari, Edge 스크롤바 숨김 */
+      display: none;
     }
 
     .tab-btn {
@@ -120,7 +119,7 @@
     }
 
     .tab-btn[aria-selected="true"] {
-      color: var(--accent);
+      color: #ffffff;
       font-weight: 600;
       border-bottom-color: var(--accent);
     }
@@ -129,7 +128,7 @@
     .content-wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 36px 24px 80px;
     }
 
     .year-panel {
@@ -141,32 +140,208 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 모임 헤더 요약 */
+    /* 히어로 영역 및 테마 이미지 슬롯 공통 */
     .hero-box {
-      padding-bottom: 28px;
-      margin-bottom: 32px;
+      padding-bottom: 32px;
+      margin-bottom: 36px;
       border-bottom: 1px solid var(--border);
     }
 
+    .theme-media {
+      position: relative;
+      width: 100%;
+      background: #111116;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s ease;
+    }
+
+    .theme-media:hover {
+      border-color: var(--border-strong);
+    }
+
+    .theme-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-media:not(.is-missing):hover img {
+      transform: scale(1.015);
+    }
+
+    .theme-zoom-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(10, 10, 12, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .theme-media:not(.is-missing):hover .theme-zoom-badge {
+      opacity: 1;
+    }
+
+    /* 레이아웃 1: banner (상단 와이드 배너 + 하단 텍스트 분리) */
+    .hero-box.layout-banner .theme-media {
+      aspect-ratio: 21 / 9;
+      margin-bottom: 24px;
+    }
+
+    /* 레이아웃 2: overlay (와이드 배너 위 텍스트 중첩) */
+    .hero-box.layout-overlay {
+      display: grid;
+      padding-bottom: 0;
+      border-bottom: none;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .hero-box.layout-overlay .theme-media {
+      grid-area: 1 / 1;
+      aspect-ratio: 21 / 9;
+      min-height: 280px;
+      height: 100%;
+      border: none;
+      border-radius: 0;
+    }
+
+    .hero-box.layout-overlay .theme-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 12, 0.94) 0%,
+        rgba(10, 10, 12, 0.52) 50%,
+        rgba(10, 10, 12, 0.12) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-box.layout-overlay .hero-text {
+      grid-area: 1 / 1;
+      align-self: end;
+      position: relative;
+      z-index: 2;
+      padding: 96px 28px 28px;
+      pointer-events: none;
+    }
+
+    /* 레이아웃 3: poster (좌측 세로형 포스터 + 우측 텍스트) */
+    .hero-box.layout-poster {
+      display: grid;
+      grid-template-columns: minmax(200px, 260px) 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-box.layout-poster .theme-media {
+      aspect-ratio: 3 / 4;
+    }
+
+    @media (max-width: 720px) {
+      .hero-box.layout-banner .theme-media {
+        aspect-ratio: 16 / 9;
+      }
+
+      .hero-box.layout-overlay .hero-text {
+        padding: 72px 20px 22px;
+      }
+
+      .hero-box.layout-poster {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .hero-box.layout-poster .theme-media {
+        max-width: 300px;
+      }
+    }
+
+    /* 이미지 미업로드 시 자리 표시자 */
+    .media-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: repeating-linear-gradient(
+        -45deg,
+        #121217,
+        #121217 12px,
+        #16161d 12px,
+        #16161d 24px
+      );
+      word-break: break-all;
+    }
+
+    .media-placeholder strong {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .is-missing {
+      cursor: default;
+    }
+
+    .is-missing .media-placeholder {
+      display: flex;
+    }
+
+    .is-missing .theme-zoom-badge {
+      display: none;
+    }
+
+    /* 히어로 텍스트 */
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       font-size: 0.82rem;
       color: var(--text-muted);
       letter-spacing: 0.06em;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .accent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
     }
 
     .hero-title {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
       font-weight: 700;
       margin-bottom: 12px;
       letter-spacing: -0.01em;
     }
 
     .hero-summary {
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.78);
       max-width: 740px;
     }
 
@@ -233,9 +408,6 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       background: #18181f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
       position: relative;
     }
@@ -245,14 +417,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .photo-placeholder {
-      padding: 16px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      word-break: break-all;
     }
 
     .photo-caption {
@@ -305,8 +469,8 @@
     }
 
     .lightbox img {
-      max-width: min(960px, 92vw);
-      max-height: 80vh;
+      max-width: min(1040px, 92vw);
+      max-height: 82vh;
       object-fit: contain;
       border-radius: 6px;
     }
@@ -370,6 +534,28 @@
         .replace(/"/g, '&quot;');
     }
 
+    function normalizeThemeImage(theme, fallbackAlt) {
+      if (!theme) return null;
+      if (typeof theme === 'string') {
+        return {
+          src: theme,
+          alt: fallbackAlt,
+          layout: 'banner',
+          fit: 'cover',
+          position: 'center'
+        };
+      }
+      if (!theme.src) return null;
+      const validLayouts = ['banner', 'overlay', 'poster'];
+      return {
+        src: theme.src,
+        alt: theme.alt || fallbackAlt,
+        layout: validLayouts.includes(theme.layout) ? theme.layout : 'banner',
+        fit: theme.fit === 'contain' ? 'contain' : 'cover',
+        position: theme.position || 'center'
+      };
+    }
+
     function getInitialTabId() {
       const hashId = window.location.hash.replace('#', '');
       if (ARCHIVE_DATA.some(item => item.id === hashId)) return hashId;
@@ -378,6 +564,13 @@
       return ARCHIVE_DATA.some(item => item.id === DEFAULT_TAB)
         ? DEFAULT_TAB
         : ARCHIVE_DATA[ARCHIVE_DATA.length - 1].id;
+    }
+
+    function openLightbox(src, caption) {
+      lightboxImgEl.src = src;
+      lightboxImgEl.alt = caption || '';
+      lightboxCaptionEl.textContent = caption || '';
+      lightboxEl.classList.add('is-open');
     }
 
     function renderTabs(activeId) {
@@ -394,7 +587,6 @@
         `;
       }).join('');
 
-      // 선택된 탭이 스크롤 영역 밖에 있을 경우 화면 안으로 정렬
       const activeBtn = tabListEl.querySelector('[aria-selected="true"]');
       if (activeBtn) {
         activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
@@ -404,6 +596,41 @@
     function renderPanel(activeId) {
       const data = ARCHIVE_DATA.find(item => item.id === activeId);
       if (!data) return;
+
+      // 연도별 포인트 컬러 반영 (미지정 시 기본 화이트)
+      document.documentElement.style.setProperty('--accent', data.accentColor || '#ffffff');
+
+      const theme = normalizeThemeImage(data.themeImage, data.title || data.tabLabel);
+      const layoutClass = theme ? `layout-${theme.layout}` : 'layout-none';
+
+      const themeMediaHtml = theme ? `
+        <div class="theme-media" id="themeMediaBox">
+          <span class="theme-zoom-badge">클릭하여 원본 보기</span>
+          <img
+            class="managed-img"
+            src="${escapeHtml(theme.src)}"
+            alt="${escapeHtml(theme.alt)}"
+            style="object-fit: ${escapeHtml(theme.fit)}; object-position: ${escapeHtml(theme.position)};"
+          >
+          <div class="media-placeholder">
+            <strong>THEME VISUAL (${escapeHtml(theme.layout.toUpperCase())})</strong>
+            <span>${escapeHtml(theme.src)}</span>
+          </div>
+        </div>
+      ` : '';
+
+      const heroTextHtml = `
+        <div class="hero-text">
+          <div class="meta-row">
+            <span class="accent-dot" aria-hidden="true"></span>
+            ${data.date ? `<span>${escapeHtml(data.date)}</span>` : ''}
+            ${data.date && data.location ? `<span>·</span>` : ''}
+            ${data.location ? `<span>${escapeHtml(data.location)}</span>` : ''}
+          </div>
+          <h1 class="hero-title">${escapeHtml(data.title || data.tabLabel)}</h1>
+          ${data.summary ? `<p class="hero-summary">${escapeHtml(data.summary)}</p>` : ''}
+        </div>
+      `;
 
       const highlightsHtml = (data.highlights && data.highlights.length) ? `
         <section class="section-block">
@@ -427,11 +654,15 @@
               <figure class="photo-card" data-photo-idx="${idx}">
                 <div class="photo-thumb">
                   <img
+                    class="managed-img"
                     src="${escapeHtml(p.src)}"
                     alt="${escapeHtml(p.caption || '')}"
                     loading="lazy"
-                    onerror="this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'>이미지 준비 중<br>${escapeHtml(p.src)}</div>'"
                   >
+                  <div class="media-placeholder">
+                    <strong>이미지 준비 중</strong>
+                    <span>${escapeHtml(p.src)}</span>
+                  </div>
                 </div>
                 ${p.caption ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>` : ''}
               </figure>
@@ -456,14 +687,9 @@
 
       panelContainerEl.innerHTML = `
         <article class="year-panel" role="tabpanel">
-          <div class="hero-box">
-            <div class="meta-row">
-              ${data.date ? `<span>${escapeHtml(data.date)}</span>` : ''}
-              ${data.date && data.location ? `<span>·</span>` : ''}
-              ${data.location ? `<span>${escapeHtml(data.location)}</span>` : ''}
-            </div>
-            <h1 class="hero-title">${escapeHtml(data.title || data.tabLabel)}</h1>
-            ${data.summary ? `<p class="hero-summary">${escapeHtml(data.summary)}</p>` : ''}
+          <div class="hero-box ${layoutClass}">
+            ${themeMediaHtml}
+            ${heroTextHtml}
           </div>
           ${highlightsHtml}
           ${photosHtml}
@@ -471,16 +697,35 @@
         </article>
       `;
 
-      // 이미지 클릭 시 라이트박스 열기 연결
+      // 미업로드 이미지 플레이스홀더 전환 처리
+      panelContainerEl.querySelectorAll('.managed-img').forEach(img => {
+        const markMissing = () => {
+          img.style.display = 'none';
+          const wrapper = img.closest('.theme-media, .photo-thumb');
+          if (wrapper) wrapper.classList.add('is-missing');
+        };
+        img.addEventListener('error', markMissing);
+        if (img.complete && img.naturalWidth === 0) {
+          markMissing();
+        }
+      });
+
+      // 테마 이미지 클릭 시 원본 확대
+      const themeMediaBox = document.getElementById('themeMediaBox');
+      if (themeMediaBox && theme) {
+        themeMediaBox.addEventListener('click', () => {
+          if (themeMediaBox.classList.contains('is-missing')) return;
+          openLightbox(theme.src, theme.alt);
+        });
+      }
+
+      // 갤러리 이미지 클릭 시 원본 확대
       panelContainerEl.querySelectorAll('.photo-card').forEach(card => {
         card.addEventListener('click', () => {
-          const img = card.querySelector('img');
-          if (!img) return; // 아직 파일이 없는 자리 표시자는 확대 생략
+          const thumb = card.querySelector('.photo-thumb');
+          if (!thumb || thumb.classList.contains('is-missing')) return;
           const photo = data.photos[Number(card.dataset.photoIdx)];
-          lightboxImgEl.src = photo.src;
-          lightboxImgEl.alt = photo.caption || '';
-          lightboxCaptionEl.textContent = photo.caption || '';
-          lightboxEl.classList.add('is-open');
+          openLightbox(photo.src, photo.caption);
         });
       });
     }
@@ -507,7 +752,6 @@
       }
     });
 
-    // 라이트박스 닫기 처리
     function closeLightbox() {
       lightboxEl.classList.remove('is-open');
       lightboxImgEl.src = '';
@@ -523,7 +767,6 @@
       }
     });
 
-    // 초기 실행
     if (typeof ARCHIVE_DATA !== 'undefined' && ARCHIVE_DATA.length > 0) {
       selectTab(getInitialTabId(), false);
     }

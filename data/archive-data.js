@@ -350,6 +350,16 @@ const ARCHIVE_DATA = [
     photos: [
       { src: './assets/2026/photo-01.webp', caption: '2026 모임 스냅샷 1' },
       { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 3' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 4' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 5' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 6' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 7' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 8' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 9' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 10' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 11' }
+      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 12' }
     ],
 
     links: [

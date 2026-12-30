@@ -261,29 +261,29 @@ const ARCHIVE_DATA = [
       },
 
       // [패키지 굿즈]
-      {
-        title: '부스터 타워 패키지 박스',
-        category: '패키지',
-        badge: 'PACKAGE',
-        code: 'PKG-2026',
-        ratio: 'square',
-        src: './assets/2026/artifacts/package-box.webp',
-        description: '카드 팩 수납 및 현장 개봉 이벤트를 위해 설계한 전용 박스 패키지입니다.',
-        specs: ['커스텀 전개도', '상단 지퍼 개봉형'],
-        downloadUrl: ''
-      },
+//      {
+//        title: '부스터 타워 패키지 박스',
+//        category: '패키지',
+//        badge: 'PACKAGE',
+//        code: 'PKG-2026',
+//        ratio: 'square',
+//        src: './assets/2026/artifacts/package-box.webp',
+//        description: '카드 팩 수납 및 현장 개봉 이벤트를 위해 설계한 전용 박스 패키지입니다.',
+//        specs: ['커스텀 전개도', '상단 지퍼 개봉형'],
+//        downloadUrl: ''
+//      },
 
       // [가로형 ID 카드]
-      {
-        title: '팀 멤버십 ID 카드',
-        category: 'ID 카드',
-        badge: 'MEMBER',
-        code: 'ID-2026',
-        ratio: 'landscape',
-        src: './assets/2026/artifacts/member-id.webp',
-        description: '바코드 및 고유 식별 번호가 인쇄된 팀 멤버십 ID 카드입니다.',
-        specs: ['가로형 레이아웃', '개별 코드 부여']
-      }
+//      {
+//        title: '팀 멤버십 ID 카드',
+//        category: 'ID 카드',
+//        badge: 'MEMBER',
+//        code: 'ID-2026',
+//        ratio: 'landscape',
+//        src: './assets/2026/artifacts/member-id.webp',
+//        description: '바코드 및 고유 식별 번호가 인쇄된 팀 멤버십 ID 카드입니다.',
+//        specs: ['가로형 레이아웃', '개별 코드 부여']
+//      }
     ],
 
     photos: [

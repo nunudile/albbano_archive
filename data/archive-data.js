@@ -362,6 +362,33 @@ const ARCHIVE_DATA = [
       { src: './assets/2026/photo-12.webp', caption: '2026 모임 스냅샷 12' },
     ],
 
+    // data/archive-data.js 내 원하는 연도 객체 안에 선택적으로 추가
+  photoSet: {
+    folder: './assets/2026/photos', // 스냅샷 전용 폴더 경로
+    prefix: 'photo-',               // 파일명 접두사 (파일명이 01.webp 형태면 '' 입력)
+    count: 12,                      // 총 사진 장수 (photo-01.webp ~ photo-30.webp 자동 연결)
+    start: 1,                       // 시작 번호
+    pad: 2,                         // 숫자 자릿수 (2 -> 01, 3 -> 001)
+    ext: 'webp',                    // 파일 확장자 ('webp', 'jpg', 'png')
+    defaultCaption: '2026 송년회 현장 스냅샷', // 기본 캡션 (생략 시 캡션 비움)
+  // 특정 번호 사진에만 개별 설명을 달고 싶을 때 선택 입력
+  captionsByNumber: {
+    1: '레크리에이션 시작',
+    2: '퀴즈 타임',
+    3: '포스터 증정',
+    4: '점수 집계중',
+    5: '저녁시간',
+    6: '저녁메뉴',
+    7: '카드박스',
+    8: '포켓몬 퀴즈 1',
+    9: '포켓몬 퀴즈 2',
+    10: '포켓몬 퀴즈 3',
+    11: '김예지 콜렉션',
+    12: '예지의 괴력몬',
+  }
+}
+
+    
     links: [
       // { label: '2026 송년회 전체 작업물 안내 PDF', url: './assets/2026/readme.pdf' }
     ]

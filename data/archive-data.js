@@ -347,20 +347,20 @@ const ARCHIVE_DATA = [
 //      }
     ],
 
-    photos: [
-      { src: './assets/2026/photo-01.webp', caption: '2026 모임 스냅샷 1' },
-      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' },
-      { src: './assets/2026/photo-03.webp', caption: '2026 모임 스냅샷 3' },
-      { src: './assets/2026/photo-04.webp', caption: '2026 모임 스냅샷 4' },
-      { src: './assets/2026/photo-05.webp', caption: '2026 모임 스냅샷 5' },
-      { src: './assets/2026/photo-06.webp', caption: '2026 모임 스냅샷 6' },
-      { src: './assets/2026/photo-07.webp', caption: '2026 모임 스냅샷 7' },
-      { src: './assets/2026/photo-08.webp', caption: '2026 모임 스냅샷 8' },
-      { src: './assets/2026/photo-09.webp', caption: '2026 모임 스냅샷 9' },
-      { src: './assets/2026/photo-10.webp', caption: '2026 모임 스냅샷 10' },
-      { src: './assets/2026/photo-11.webp', caption: '2026 모임 스냅샷 11' },
-      { src: './assets/2026/photo-12.webp', caption: '2026 모임 스냅샷 12' },
-    ],
+//    photos: [
+//      { src: './assets/2026/photo-01.webp', caption: '2026 모임 스냅샷 1' },
+//      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' },
+//      { src: './assets/2026/photo-03.webp', caption: '2026 모임 스냅샷 3' },
+//      { src: './assets/2026/photo-04.webp', caption: '2026 모임 스냅샷 4' },
+//      { src: './assets/2026/photo-05.webp', caption: '2026 모임 스냅샷 5' },
+//      { src: './assets/2026/photo-06.webp', caption: '2026 모임 스냅샷 6' },
+//      { src: './assets/2026/photo-07.webp', caption: '2026 모임 스냅샷 7' },
+//      { src: './assets/2026/photo-08.webp', caption: '2026 모임 스냅샷 8' },
+//      { src: './assets/2026/photo-09.webp', caption: '2026 모임 스냅샷 9' },
+//      { src: './assets/2026/photo-10.webp', caption: '2026 모임 스냅샷 10' },
+//      { src: './assets/2026/photo-11.webp', caption: '2026 모임 스냅샷 11' },
+//      { src: './assets/2026/photo-12.webp', caption: '2026 모임 스냅샷 12' },
+//    ],
 
     // data/archive-data.js 내 원하는 연도 객체 안에 선택적으로 추가
   photoSet: {

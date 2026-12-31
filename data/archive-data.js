@@ -180,6 +180,27 @@ const ARCHIVE_DATA = [
       { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트' }
     ],
 
+    miniGames: [
+      {
+        title: '1라운드 — 슬라이드 스피드 퀴즈',
+        buttonLabel: '1라운드 슬라이드 퀴즈 시작', // 송년회 페이지 버튼에 표시될 문구
+        badge: 'ROUND 1',
+        timerSec: 5,                             // 기본 제한시간 (0이면 타이머 OFF)
+        slideSet: {
+          folder: './assets/2026/minigames/round1', // PPT 추출 이미지 폴더 경로
+          totalSlides: 22,                          // 추출된 전체 슬라이드 장수
+          introSlides: 2,                           // 맨 앞 표지·규칙 안내 장수 (1번부터 문제면 0)
+          outroSlides: 0,                           // 맨 뒤 마무리 슬라이드 장수 (없으면 0)
+          singleSlides: [],                         // 중간 1장짜리 구분 페이지 번호 (예: [13])
+          mode: 'qa-pair',                          // [문제 -> 정답] 2장 1세트 자동 짝짓기
+          start: 1,
+          prefix: '슬라이드',                        // '001.webp' 형태면 prefix: '', pad: 3 으로 변경
+          pad: 0,
+          ext: 'webp'                               // 원본 PNG 그대로 쓸 경우 'PNG' 입력
+        }
+      }
+    ],
+    
     gameResults: [
       {
         title: '메인 포인트 매치 최종 결과',

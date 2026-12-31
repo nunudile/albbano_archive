@@ -303,7 +303,7 @@ const ARCHIVE_DATA = [
         maxAttempts: 0,    // 오답 허용 횟수 (0 이면 무제한 재시도, 3 이면 3번 틀릴 시 자동 정답 공개)
         slideSet: {
           folder: './assets/2026/minigames/game3',
-          totalSlides: 26,
+          totalSlides: 57,
           introSlides: 2,
           outroSlides: 1,
           singleSlides: [],

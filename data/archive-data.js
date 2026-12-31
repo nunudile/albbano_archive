@@ -386,8 +386,7 @@ const ARCHIVE_DATA = [
     11: '김예지 콜렉션',
     12: '예지의 괴력몬',
   }
-}
-
+},
     
     links: [
       // { label: '2026 송년회 전체 작업물 안내 PDF', url: './assets/2026/readme.pdf' }

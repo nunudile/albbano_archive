@@ -24,23 +24,23 @@ const DEFAULT_TAB = 'latest';
 
 const ARCHIVE_DATA = [
   // ==========================================================================
-  // 1st year-end (2024)
+  // 1st year-end (2023)
   // ==========================================================================
   {
-    id: '2024',
-    tabLabel: '1st year-end(2024)',
+    id: '2023',
+    tabLabel: '1st year-end(2023)',
     accentColor: '#ffffff',
     themeImage: {
-      src: './assets/2024/theme.webp',
-      alt: '2024 첫 번째 송년회 메인 테마',
+      src: './assets/2023/theme.webp',
+      alt: '2023 첫 번째 송년회 메인 테마',
       layout: 'banner',    // 'banner' | 'overlay' | 'poster'
       fit: 'cover',        // 'cover' | 'contain'
       position: 'center'   // 예: 'center', 'center top'
     },
     title: '1st Year-End Gathering',
-    date: '2024. 12.',
-    location: '장소 정보 입력',
-    summary: '첫 번째 송년회 모임의 전체 분위기나 간단한 한 줄 요약을 적는 영역입니다.',
+    date: '2023. 12. 30 ~ 31',
+    location: '더쿠다온',
+    summary: 'M. 김시우, 김예지, 류동환, 박종문, 안예진, 이현종, 최민용, 최윤서 + α',
 
     highlights: [
       { label: '진행 프로그램', value: '오프닝 토크 및 연말 미니게임' },
@@ -68,11 +68,11 @@ const ARCHIVE_DATA = [
         title: '1st 송년회 기념 티켓',
         category: '기념 굿즈',
         badge: '1ST EDITION',
-        code: '2024-01',
+        code: '2023-01',
         ratio: 'landscape', // 'card' | 'square' | 'landscape' | 'portrait'
         fit: 'contain',
-        src: './assets/2024/artifacts/ticket-front.webp',
-        backSrc: './assets/2024/artifacts/ticket-back.webp',
+        src: './assets/2023/artifacts/ticket-front.webp',
+        backSrc: './assets/2023/artifacts/ticket-back.webp',
         description: '첫 연말 모임 참석자에게 배부된 양면 기념 티켓 그래픽입니다.',
         specs: ['가로형 티켓', '양면 인쇄', '참석자 전원 배포'],
         downloadUrl: ''
@@ -102,9 +102,9 @@ const ARCHIVE_DATA = [
       position: 'center'
     },
     title: '2nd Year-End Gathering',
-    date: '2025. 12.',
-    location: '장소 정보 입력',
-    summary: '두 번째 송년회 모임 요약 및 이벤트·제작물 기록을 작성하는 영역입니다.',
+    date: '2025. 12. 27 ~ 28',
+    location: '루프탑 바베큐 홍대파티룸 언디파인 2호점',
+    summary: 'M. 김예지, 박종문, 안예진, 양민영, 양종호, 이설균, 이현종, 주한찬, 진동범, 최민용, 최윤서',
 
     highlights: [
       { label: '진행 프로그램', value: '팀 대항전 및 경품 추첨 이벤트' },

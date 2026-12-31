@@ -338,6 +338,10 @@
       cursor: default;
     }
 
+    .photo-card .is-missing {
+      cursor: pointer;
+    }
+
     .is-missing > .media-placeholder {
       display: flex;
     }
@@ -821,7 +825,12 @@
       border-bottom-color: var(--accent);
     }
 
-    /* 4. 사진 갤러리 */
+    /* 4. 사진 갤러리 (스냅샷) */
+    .section-count-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -855,6 +864,27 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover .photo-thumb img {
+      transform: scale(1.03);
+    }
+
+    .photo-index-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(10, 10, 12, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: rgba(255, 255, 255, 0.86);
+      pointer-events: none;
     }
 
     .photo-caption {
@@ -1315,15 +1345,17 @@
       left: 50%;
       transform: translateX(-50%);
       font-size: 0.73rem;
-      color: rgba(255, 255, 255, 0.42);
-      background: rgba(10, 10, 12, 0.65);
-      padding: 3px 10px;
+      color: rgba(255, 255, 255, 0.45);
+      background: rgba(10, 10, 12, 0.68);
+      padding: 3px 11px;
       border-radius: 999px;
       pointer-events: none;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* 하단 빠른 이동 필름스트립 */
     .slide-filmstrip {
       display: flex;
       gap: 8px;
@@ -1372,48 +1404,210 @@
       object-fit: cover;
     }
 
-    /* 일반 단일 이미지 확대 라이트박스 모달 */
+    /* =========================================================
+       스냅샷 & 미디어 인터랙티브 라이트박스 (넘기기 · 스와이프 · 확대 · 드래그)
+       ========================================================= */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(7, 7, 10, 0.95);
+      backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
     }
 
     .lightbox.is-open {
       display: flex;
     }
 
-    .lightbox img {
-      max-width: min(1040px, 92vw);
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 6px;
+    .lb-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      background: rgba(14, 14, 19, 0.92);
+      border-bottom: 1px solid var(--border);
+      z-index: 5;
     }
 
-    .lightbox-caption {
-      margin-top: 14px;
+    .lb-info-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lb-title {
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.82);
-      text-align: center;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      background: transparent;
+    .lb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .lb-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .lb-mover {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    .lb-stage.is-dragging .lb-mover {
+      transition: none;
+    }
+
+    .lb-mover img {
+      max-width: min(1120px, 88vw);
+      max-height: calc(100vh - 220px);
+      max-height: calc(100dvh - 220px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78);
+      pointer-events: none;
+      display: block;
+    }
+
+    .lightbox.is-single .lb-mover img {
+      max-height: calc(100vh - 150px);
+      max-height: calc(100dvh - 150px);
+    }
+
+    .lb-placeholder-box {
+      width: min(560px, 84vw);
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
       border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 6px 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .lb-placeholder-box .media-placeholder {
+      display: flex;
+      font-size: 0.84rem;
+    }
+
+    .lb-footer {
+      background: rgba(12, 12, 16, 0.95);
+      border-top: 1px solid var(--border);
+      z-index: 5;
+    }
+
+    .lb-caption {
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.86);
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-caption:empty {
+      display: none;
+    }
+
+    .lb-filmstrip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 20px 14px;
+      justify-content: safe center;
+    }
+
+    .lb-filmstrip[hidden] {
+      display: none;
+    }
+
+    .lb-thumb {
+      flex: 0 0 auto;
+      width: 64px;
+      aspect-ratio: 4 / 3;
       border-radius: 6px;
+      overflow: hidden;
+      background: #191922;
+      border: 1px solid var(--border);
       cursor: pointer;
-      font-size: 0.82rem;
+      opacity: 0.5;
+      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      position: relative;
+    }
+
+    .lb-thumb:hover {
+      opacity: 0.85;
+    }
+
+    .lb-thumb.is-current {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .lb-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 640px) {
+      .slide-nav-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
+      }
+
+      .slide-nav-prev {
+        left: 10px;
+      }
+
+      .slide-nav-next {
+        right: 10px;
+      }
+
+      .lb-topbar {
+        padding: 10px 14px;
+      }
     }
   </style>
 </head>
@@ -1499,18 +1693,48 @@
           </div>
         </div>
         <button type="button" class="slide-nav-arrow slide-nav-next" id="slideNextBtn" aria-label="다음 카드">▶</button>
-        <div class="slide-hint">마우스 휠·더블클릭으로 확대 / 확대 상태에서 드래그하여 이동 / 방향키(←·→)로 넘기기</div>
+        <div class="slide-hint">휠·더블클릭(핀치)으로 확대 / 확대 상태에서 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기</div>
       </div>
 
       <div class="slide-filmstrip" id="slideFilmstrip"></div>
     </div>
   </div>
 
-  <!-- 단일 이미지 클릭 확대 모달 -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button type="button" class="lightbox-close" id="lightboxClose">닫기 (ESC)</button>
-    <img id="lightboxImg" src="" alt="">
-    <p class="lightbox-caption" id="lightboxCaption"></p>
+  <!-- 스냅샷 & 이미지 인터랙티브 라이트박스 (방향키 · 좌우밀기 · 확대 · 드래그) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbGroupTitle">
+    <div class="lb-topbar">
+      <div class="lb-info-group">
+        <span class="slide-counter" id="lbCounter">1 / 1</span>
+        <span class="lb-title" id="lbGroupTitle">Gallery</span>
+      </div>
+      <div class="lb-controls">
+        <button type="button" class="tool-btn" id="lbZoomOutBtn" aria-label="축소">－</button>
+        <span class="zoom-readout" id="lbZoomReadout">100%</span>
+        <button type="button" class="tool-btn" id="lbZoomInBtn" aria-label="확대">＋</button>
+        <button type="button" class="tool-btn" id="lbZoomResetBtn">100% 초기화</button>
+        <button type="button" class="deck-close-btn" id="lightboxClose">닫기 (ESC)</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lightboxStage">
+      <button type="button" class="slide-nav-arrow slide-nav-prev" id="lbPrevBtn" aria-label="이전 스냅샷">◀</button>
+      <div class="lb-mover" id="lightboxMover">
+        <img id="lightboxImg" src="" alt="">
+        <div class="lb-placeholder-box" id="lightboxPlaceholder" hidden>
+          <div class="media-placeholder">
+            <strong id="lbPhTitle">SNAPSHOT</strong>
+            <span id="lbPhPath"></span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="slide-nav-arrow slide-nav-next" id="lbNextBtn" aria-label="다음 스냅샷">▶</button>
+      <div class="slide-hint" id="lbHint">휠·더블클릭(핀치)으로 확대 / 확대 시 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기</div>
+    </div>
+
+    <div class="lb-footer">
+      <p class="lb-caption" id="lightboxCaption"></p>
+      <div class="lb-filmstrip" id="lightboxFilmstrip"></div>
+    </div>
   </div>
 
   <!-- 외부 데이터 로드 상태 및 문법 오류 감지 -->
@@ -1582,9 +1806,10 @@
             badge: '1ST EDITION',
             code: '2024-01',
             ratio: 'landscape',
-            src: './assets/2024/artifacts/ticket.webp',
-            description: '첫 연말 모임 참석자에게 배부된 기념 티켓 그래픽입니다.',
-            specs: ['가로형 티켓', '참석자 전원 배포']
+            src: './assets/2024/artifacts/ticket-front.webp',
+            backSrc: './assets/2024/artifacts/ticket-back.webp',
+            description: '첫 연말 모임 참석자에게 배부된 양면 기념 티켓 그래픽입니다.',
+            specs: ['가로형 티켓', '양면 인쇄', '참석자 전원 배포']
           }
         ],
         photos: [
@@ -1607,10 +1832,10 @@
         title: '2nd Year-End Gathering',
         date: '2025. 12.',
         location: '장소 정보 입력',
-        summary: '두 번째 송년회 모임 요약 및 기록을 작성하는 영역입니다.',
+        summary: '두 번째 송년회 모임 요약 및 이벤트·제작물 기록을 작성하는 영역입니다.',
         highlights: [
           { label: '진행 프로그램', value: '팀 대항전 및 경품 추첨 이벤트' },
-          { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 세트 및 기념 제작물 배포' }
+          { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 세트 및 스페셜 프로모 카드 배포' }
         ],
         gameResults: [
           {
@@ -1626,20 +1851,22 @@
         ],
         artifacts: [
           {
-            title: '2025 기념 카드 미니 세트',
-            category: '카드',
-            badge: '12 CARDS',
-            code: 'SET-2025',
+            title: '2025 스페셜 프로모 카드 세트',
+            category: '프로모 카드',
+            badge: '4 CARDS',
+            code: 'PROMO-2025',
             ratio: 'card',
-            src: './assets/2025/cards/001.webp',
-            description: '2025 송년회 테마 아트워크가 적용된 12종 기념 카드 세트입니다.',
-            specs: ['63 × 88mm', '총 12종', '바인더 뷰어 지원'],
+            src: './assets/2025/promos/promo-gold.webp',
+            description: '파일명이 일련번호가 아닌 여러 장의 프로모 카드를 개별 지정해 바인더로 묶은 예시입니다.',
+            specs: ['63 × 88mm', '총 4종', '바인더 · 슬라이드 · 줌 지원'],
             cardSet: {
-              folder: './assets/2025/cards',
-              count: 12,
-              pad: 3,
-              ext: 'webp',
-              commonBackSrc: './assets/2025/cards/back.webp'
+              commonBackSrc: './assets/2025/promos/back.webp',
+              cards: [
+                { src: './assets/2025/promos/promo-gold.webp',     code: 'PR-01', name: '골드 엠블럼 프로모',      rarity: 'PROMO' },
+                { src: './assets/2025/promos/promo-crimson.webp',  code: 'PR-02', name: '크림슨 크레스트 프로모',   rarity: 'SAR' },
+                { src: './assets/2025/promos/promo-obsidian.webp', code: 'PR-03', name: '옵시디언 아트워크 프로모', rarity: 'SR' },
+                { src: './assets/2025/promos/promo-silver.webp',   code: 'PR-04', name: '실버 아카이브 프로모',    rarity: 'AR' }
+              ]
             }
           }
         ],
@@ -1663,15 +1890,15 @@
         title: '3rd Year-End Gathering',
         date: '2026. 12.',
         location: '장소 정보 입력',
-        summary: '세 번째 송년회 모임의 게임 스코어 기록과 다량 카드 컬렉션, 패키지 제작물을 아카이빙하는 영역입니다.',
+        summary: '세 번째 송년회 모임의 게임 스코어 기록과 정규 카드 컬렉션, 스페셜 프로모 카드 세트, 패키지 제작물을 아카이빙하는 영역입니다.',
         highlights: [
           { label: '메인 이벤트', value: '포인트 스코어 매치 및 카드 교환전' },
-          { label: '배포 제작물', value: '스페셜 카드 컬렉션 · 타워 패키지 · 멤버십 ID 카드' }
+          { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트 · 타워 패키지 · ID 카드' }
         ],
         gameResults: [
           {
             title: '메인 포인트 매치 최종 결과',
-            subtitle: '일반 카드(3점) · 특별 카드(5점) 교환 내역 및 잔여 포인트 기준',
+            subtitle: '일반 카드(3점) · 특별 카드(5점) 교환 내역 및 최종 획득 점수 기준',
             winner: 'Player 01',
             columns: ['순위', '참가자', '총 획득 점수', '일반 카드 (3pt)', '특별 카드 (5pt)', '비고'],
             rows: [
@@ -1683,13 +1910,13 @@
         ],
         artifacts: [
           {
-            title: '2026 송년회 스페셜 카드 컬렉션',
+            title: '2026 송년회 정규 카드 컬렉션',
             category: '카드',
             badge: '24 CARDS',
             code: 'SET-2026',
             ratio: 'card',
             src: './assets/2026/cards/001.webp',
-            description: '클릭하면 전체 카드를 한눈에 모아 보거나, 한 장씩 넘기고 확대해서 텍스트까지 확인할 수 있는 바인더 뷰어가 열립니다.',
+            description: '송년회 메인 카드 팩에 수록된 전체 정규 카드 컬렉션입니다.',
             specs: ['63 × 88mm', '총 24종', '바인더 · 슬라이드 · 300% 줌'],
             cardSet: {
               folder: './assets/2026/cards',
@@ -1698,10 +1925,32 @@
               ext: 'webp',
               commonBackSrc: './assets/2026/cards/back.webp',
               metaByNumber: {
-                1: { name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
-                2: { name: '스페셜 기념 카드 A', rarity: 'SR' },
-                3: { name: '스페셜 기념 카드 B', rarity: 'SR' },
-                4: { name: '이벤트 일러스트 카드', rarity: 'AR' }
+                1: { code: 'COL-001', name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
+                2: { code: 'COL-002', name: '메인 컬렉션 카드 A',   rarity: 'SR' },
+                3: { code: 'COL-003', name: '메인 컬렉션 카드 B',   rarity: 'SR' },
+                4: { code: 'COL-004', name: '이벤트 일러스트 카드', rarity: 'AR' }
+              }
+            }
+          },
+          {
+            title: '2026 스페셜 프로모션 카드 세트',
+            category: '프로모 카드',
+            badge: '8 CARDS',
+            code: 'PROMO-2026',
+            ratio: 'card',
+            src: './assets/2026/promos/001.webp',
+            description: '별도 프로모 팩 및 스페셜 에디션으로 제작된 프로모션 카드 모음입니다.',
+            specs: ['63 × 88mm', '총 8종', '전용 뒷면 적용', '바인더 · 슬라이드 · 300% 줌'],
+            cardSet: {
+              folder: './assets/2026/promos',
+              count: 8,
+              pad: 3,
+              ext: 'webp',
+              commonBackSrc: './assets/2026/promos/back.webp',
+              metaByNumber: {
+                1: { code: 'PR-001', name: '스페셜 프로모 카드 01', rarity: 'PROMO' },
+                2: { code: 'PR-002', name: '스페셜 에디션 프로모 02', rarity: 'SAR' },
+                3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
               }
             }
           },
@@ -1718,7 +1967,8 @@
         ],
         photos: [
           { src: './assets/2026/photo-01.webp', caption: '2026 모임 스냅샷 1' },
-          { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' }
+          { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' },
+          { src: './assets/2026/photo-03.webp', caption: '2026 모임 스냅샷 3' }
         ],
         links: []
       }
@@ -1728,11 +1978,8 @@
     const panelContainerEl = document.getElementById('panelContainer');
     const diagnosticBannerEl = document.getElementById('diagnosticBanner');
     const diagnosticTextEl = document.getElementById('diagnosticText');
-    const lightboxEl = document.getElementById('lightbox');
-    const lightboxImgEl = document.getElementById('lightboxImg');
-    const lightboxCaptionEl = document.getElementById('lightboxCaption');
 
-    // 다량 카드 모달 관련 DOM
+    // 다량 카드 모달 DOM
     const deckModalEl = document.getElementById('deckModal');
     const deckModalTitleEl = document.getElementById('deckModalTitle');
     const deckModalCountEl = document.getElementById('deckModalCount');
@@ -1762,13 +2009,33 @@
     const slideNextBtn = document.getElementById('slideNextBtn');
     const slideFilmstrip = document.getElementById('slideFilmstrip');
 
+    // 스냅샷 & 미디어 인터랙티브 라이트박스 DOM
+    const lightboxEl = document.getElementById('lightbox');
+    const lbCounterEl = document.getElementById('lbCounter');
+    const lbGroupTitleEl = document.getElementById('lbGroupTitle');
+    const lbZoomOutBtn = document.getElementById('lbZoomOutBtn');
+    const lbZoomReadoutEl = document.getElementById('lbZoomReadout');
+    const lbZoomInBtn = document.getElementById('lbZoomInBtn');
+    const lbZoomResetBtn = document.getElementById('lbZoomResetBtn');
+    const lightboxStage = document.getElementById('lightboxStage');
+    const lightboxMover = document.getElementById('lightboxMover');
+    const lightboxImgEl = document.getElementById('lightboxImg');
+    const lightboxPlaceholderEl = document.getElementById('lightboxPlaceholder');
+    const lbPhTitleEl = document.getElementById('lbPhTitle');
+    const lbPhPathEl = document.getElementById('lbPhPath');
+    const lbPrevBtn = document.getElementById('lbPrevBtn');
+    const lbNextBtn = document.getElementById('lbNextBtn');
+    const lbHintEl = document.getElementById('lbHint');
+    const lightboxCaptionEl = document.getElementById('lightboxCaption');
+    const lightboxFilmstrip = document.getElementById('lightboxFilmstrip');
+
     let activeDataset = [];
     let activeDefaultTab = 'latest';
 
-    // 카드 뷰어 상태
+    // 다량 카드 바인더 뷰어 상태
     const deckState = {
       isOpen: false,
-      mode: 'grid', // 'grid' | 'slide'
+      mode: 'grid',
       title: '',
       cards: [],
       currentIndex: 0,
@@ -1776,13 +2043,44 @@
       zoom: 1,
       panX: 0,
       panY: 0,
+      swipeOffsetX: 0,
       rarityFilter: 'ALL',
       searchQuery: '',
+      pointers: new Map(),
       dragging: false,
+      pinching: false,
+      pinchStartDist: 0,
+      pinchStartZoom: 1,
       startX: 0,
       startY: 0,
       originPanX: 0,
       originPanY: 0
+    };
+
+    // 스냅샷 & 이미지 라이트박스 상태
+    const lbState = {
+      isOpen: false,
+      groupTitle: 'Gallery',
+      items: [],
+      index: 0,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      swipeOffsetX: 0,
+      pointers: new Map(),
+      dragging: false,
+      pinching: false,
+      pinchStartDist: 0,
+      pinchStartZoom: 1,
+      startX: 0,
+      startY: 0,
+      originPanX: 0,
+      originPanY: 0,
+      movedDist: 0,
+      downOnBackdrop: false,
+      lastTapTime: 0,
+      lastTapX: 0,
+      lastTapY: 0
     };
 
     function escapeHtml(str = '') {
@@ -1791,6 +2089,10 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function syncBodyScrollLock() {
+      document.body.style.overflow = (deckState.isOpen || lbState.isOpen) ? 'hidden' : '';
     }
 
     function showDiagnostic(title, detail, isError = false) {
@@ -1824,7 +2126,41 @@
       return valid.includes(ratio) ? ratio : 'square';
     }
 
-    // cardSet 설정으로부터 전체 카드 배열 생성 (자동 번호 매핑 + 개별 배열 모두 지원)
+    // 스냅샷 목록 생성 (기존 photos 배열 + 선택형 photoSet 폴더 자동 매핑 모두 지원)
+    function resolvePhotos(data) {
+      const list = [];
+      if (Array.isArray(data.photos)) {
+        data.photos.forEach((p, i) => {
+          if (!p) return;
+          if (typeof p === 'string') {
+            list.push({ src: p, caption: `스냅샷 ${i + 1}` });
+          } else if (p.src) {
+            list.push({ src: p.src, caption: p.caption || '' });
+          }
+        });
+      }
+      if (data.photoSet && Number(data.photoSet.count) > 0) {
+        const ps = data.photoSet;
+        const count = Number(ps.count);
+        const start = ps.start !== undefined ? Number(ps.start) : 1;
+        const pad = ps.pad !== undefined ? Number(ps.pad) : 2;
+        const folder = String(ps.folder || '').replace(/\/$/, '');
+        const prefix = ps.prefix !== undefined ? ps.prefix : 'photo-';
+        const ext = String(ps.ext || 'webp').replace(/^\./, '');
+        const captions = ps.captionsByNumber || {};
+        for (let i = 0; i < count; i++) {
+          const num = start + i;
+          const numStr = pad > 0 ? String(num).padStart(pad, '0') : String(num);
+          list.push({
+            src: `${folder}/${prefix}${numStr}.${ext}`,
+            caption: captions[num] || captions[numStr] || (ps.defaultCaption ? `${ps.defaultCaption} ${num}` : '')
+          });
+        }
+      }
+      return list;
+    }
+
+    // 다량 카드 목록 생성 (자동 번호 매핑 + 개별 cards 배열 지원)
     function resolveCardSet(cardSet) {
       if (!cardSet) return [];
       const commonBack = cardSet.commonBackSrc || '';
@@ -1882,13 +2218,6 @@
         : activeDataset[activeDataset.length - 1].id;
     }
 
-    function openLightbox(src, caption) {
-      lightboxImgEl.src = src;
-      lightboxImgEl.alt = caption || '';
-      lightboxCaptionEl.textContent = caption || '';
-      lightboxEl.classList.add('is-open');
-    }
-
     function bindManagedImage(img) {
       const wrapper = img.closest('.theme-media, .photo-thumb, .artifact-frame, .binder-card-thumb');
       const stage = img.closest('.artifact-stage');
@@ -1914,6 +2243,323 @@
       }
     }
 
+    function getPointerDistance(map) {
+      const pts = Array.from(map.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+
+    /* =========================================================
+       스냅샷 & 미디어 인터랙티브 라이트박스 로직
+       (방향키 · 좌우밀기 스와이프 · 최대 400% 확대 · 드래그 이동)
+       ========================================================= */
+    function openLightbox(itemsOrSrc, startIndexOrCaption = 0, groupTitle = 'Gallery') {
+      let items = [];
+      let startIndex = 0;
+
+      if (typeof itemsOrSrc === 'string') {
+        items = [{ src: itemsOrSrc, caption: typeof startIndexOrCaption === 'string' ? startIndexOrCaption : '' }];
+        startIndex = 0;
+      } else if (Array.isArray(itemsOrSrc)) {
+        items = itemsOrSrc.filter(it => it && it.src);
+        startIndex = Number(startIndexOrCaption) || 0;
+      }
+
+      if (!items.length) return;
+
+      lbState.isOpen = true;
+      lbState.groupTitle = groupTitle;
+      lbState.items = items;
+      lbState.index = Math.min(items.length - 1, Math.max(0, startIndex));
+      lbState.pointers.clear();
+      lbState.dragging = false;
+      lbState.pinching = false;
+
+      const isSingle = items.length <= 1;
+      lightboxEl.classList.toggle('is-single', isSingle);
+      lbPrevBtn.hidden = isSingle;
+      lbNextBtn.hidden = isSingle;
+      lightboxFilmstrip.hidden = isSingle;
+      lbGroupTitleEl.textContent = groupTitle;
+      lbHintEl.textContent = isSingle
+        ? '휠·더블클릭(핀치)으로 확대 / 확대 상태에서 드래그하여 이동'
+        : '휠·더블클릭(핀치)으로 확대 / 확대 시 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기';
+
+      renderLbFilmstrip();
+      resetLbZoom();
+      updateLbView();
+
+      lightboxEl.classList.add('is-open');
+      syncBodyScrollLock();
+    }
+
+    function closeLightbox() {
+      lbState.isOpen = false;
+      lbState.pointers.clear();
+      lbState.dragging = false;
+      lbState.pinching = false;
+      lightboxStage.classList.remove('is-dragging');
+      lightboxEl.classList.remove('is-open');
+      lightboxImgEl.removeAttribute('src');
+      syncBodyScrollLock();
+    }
+
+    function renderLbFilmstrip() {
+      if (lbState.items.length <= 1) {
+        lightboxFilmstrip.innerHTML = '';
+        return;
+      }
+      lightboxFilmstrip.innerHTML = lbState.items.map((item, idx) => {
+        const numStr = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" class="lb-thumb" data-lb-idx="${idx}" title="${escapeHtml(item.caption || ('스냅샷 ' + (idx + 1)))}">
+            <span>${numStr}</span>
+            <img src="${escapeHtml(item.src)}" alt="" loading="lazy" onerror="this.remove()">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function applyLbTransform() {
+      const tx = lbState.panX + lbState.swipeOffsetX;
+      const ty = lbState.panY;
+      lightboxMover.style.transform = `translate(${tx}px, ${ty}px) scale(${lbState.zoom})`;
+      lbZoomReadoutEl.textContent = `${Math.round(lbState.zoom * 100)}%`;
+      lbZoomOutBtn.disabled = lbState.zoom <= 1;
+      lbZoomInBtn.disabled = lbState.zoom >= 4;
+    }
+
+    function setLbZoom(nextZoom) {
+      const clamped = Math.min(4, Math.max(1, Math.round(nextZoom * 100) / 100));
+      lbState.zoom = clamped;
+      lbState.swipeOffsetX = 0;
+      if (clamped === 1) {
+        lbState.panX = 0;
+        lbState.panY = 0;
+      }
+      applyLbTransform();
+    }
+
+    function resetLbZoom() {
+      lbState.zoom = 1;
+      lbState.panX = 0;
+      lbState.panY = 0;
+      lbState.swipeOffsetX = 0;
+      applyLbTransform();
+    }
+
+    function updateLbView() {
+      const item = lbState.items[lbState.index];
+      if (!item) return;
+
+      const total = lbState.items.length;
+      lbCounterEl.textContent = `${lbState.index + 1} / ${total}`;
+      lightboxCaptionEl.textContent = item.caption || '';
+
+      lbPrevBtn.disabled = lbState.index <= 0;
+      lbNextBtn.disabled = lbState.index >= total - 1;
+
+      lbPhTitleEl.textContent = item.caption || `SNAPSHOT #${lbState.index + 1}`;
+      lbPhPathEl.textContent = item.src;
+
+      lightboxPlaceholderEl.hidden = true;
+      lightboxImgEl.style.display = 'block';
+      lightboxImgEl.alt = item.caption || '';
+      lightboxImgEl.src = item.src;
+
+      lightboxFilmstrip.querySelectorAll('.lb-thumb').forEach((btn, idx) => {
+        const active = idx === lbState.index;
+        btn.classList.toggle('is-current', active);
+        if (active) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+
+    lightboxImgEl.addEventListener('load', () => {
+      lightboxImgEl.style.display = 'block';
+      lightboxPlaceholderEl.hidden = true;
+    });
+
+    lightboxImgEl.addEventListener('error', () => {
+      if (!lbState.isOpen) return;
+      lightboxImgEl.style.display = 'none';
+      lightboxPlaceholderEl.hidden = false;
+    });
+
+    function goLbAt(nextIdx) {
+      if (nextIdx < 0 || nextIdx >= lbState.items.length) {
+        lbState.swipeOffsetX = 0;
+        applyLbTransform();
+        return;
+      }
+      lbState.index = nextIdx;
+      resetLbZoom();
+      updateLbView();
+    }
+
+    // 라이트박스 상단/하단 버튼 컨트롤
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lbZoomInBtn.addEventListener('click', () => setLbZoom(lbState.zoom + 0.5));
+    lbZoomOutBtn.addEventListener('click', () => setLbZoom(lbState.zoom - 0.5));
+    lbZoomResetBtn.addEventListener('click', resetLbZoom);
+
+    lbPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goLbAt(lbState.index - 1);
+    });
+
+    lbNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goLbAt(lbState.index + 1);
+    });
+
+    lightboxFilmstrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lb-thumb');
+      if (!btn) return;
+      goLbAt(Number(btn.dataset.lbIdx));
+    });
+
+    // 마우스 휠 확대·축소 (100% ~ 400%)
+    lightboxStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      setLbZoom(lbState.zoom + delta);
+    }, { passive: false });
+
+    // 데스크톱 더블클릭 200% 확대 토글
+    lightboxStage.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button')) return;
+      if (Date.now() - lbState.lastTapTime < 350) return;
+      setLbZoom(lbState.zoom > 1 ? 1 : 2);
+    });
+
+    // 포인터 제스처: 1배율 좌우밀기(스와이프) + 확대 상태 드래그 이동 + 모바일 두 손가락 핀치 줌
+    lightboxStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+
+      lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      lightboxStage.setPointerCapture(e.pointerId);
+
+      if (lbState.pointers.size === 1) {
+        lbState.downOnBackdrop = (e.target === lightboxStage);
+        lbState.movedDist = 0;
+        lbState.dragging = true;
+        lbState.pinching = false;
+        lbState.startX = e.clientX;
+        lbState.startY = e.clientY;
+        lbState.originPanX = lbState.panX;
+        lbState.originPanY = lbState.panY;
+        lbState.swipeOffsetX = 0;
+        lightboxStage.classList.add('is-dragging');
+      } else if (lbState.pointers.size === 2) {
+        lbState.downOnBackdrop = false;
+        lbState.movedDist = 999;
+        lbState.dragging = false;
+        lbState.pinching = true;
+        lbState.swipeOffsetX = 0;
+        lbState.pinchStartDist = getPointerDistance(lbState.pointers);
+        lbState.pinchStartZoom = lbState.zoom;
+        lightboxStage.classList.add('is-dragging');
+      }
+    });
+
+    lightboxStage.addEventListener('pointermove', (e) => {
+      if (!lbState.pointers.has(e.pointerId)) return;
+      lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (lbState.pinching && lbState.pointers.size >= 2) {
+        const dist = getPointerDistance(lbState.pointers);
+        if (lbState.pinchStartDist > 0) {
+          setLbZoom(lbState.pinchStartZoom * (dist / lbState.pinchStartDist));
+        }
+        return;
+      }
+
+      if (!lbState.dragging || lbState.pointers.size !== 1) return;
+
+      const dx = e.clientX - lbState.startX;
+      const dy = e.clientY - lbState.startY;
+      lbState.movedDist = Math.max(lbState.movedDist, Math.hypot(dx, dy));
+
+      if (lbState.zoom > 1) {
+        lbState.panX = lbState.originPanX + dx;
+        lbState.panY = lbState.originPanY + dy;
+        applyLbTransform();
+      } else if (lbState.items.length > 1) {
+        const atEdge = (lbState.index === 0 && dx > 0) || (lbState.index === lbState.items.length - 1 && dx < 0);
+        lbState.swipeOffsetX = atEdge ? dx * 0.25 : dx;
+        applyLbTransform();
+      }
+    });
+
+    function finishLbPointer(e) {
+      if (!lbState.pointers.has(e.pointerId)) return;
+      lbState.pointers.delete(e.pointerId);
+
+      // 두 손가락 핀치 중 한 손가락만 뗀 경우 자연스럽게 드래그 기준점 갱신
+      if (lbState.pointers.size === 1) {
+        const rem = lbState.pointers.values().next().value;
+        lbState.pinching = false;
+        lbState.dragging = true;
+        lbState.startX = rem.x;
+        lbState.startY = rem.y;
+        lbState.originPanX = lbState.panX;
+        lbState.originPanY = lbState.panY;
+        return;
+      }
+
+      if (lbState.pointers.size === 0) {
+        const wasDragging = lbState.dragging;
+        lbState.dragging = false;
+        lbState.pinching = false;
+        lightboxStage.classList.remove('is-dragging');
+
+        // 1배율 좌우밀기 스와이프 판정
+        if (wasDragging && lbState.zoom === 1 && e.type === 'pointerup') {
+          const dx = e.clientX - lbState.startX;
+          const dy = Math.abs(e.clientY - lbState.startY);
+          lbState.swipeOffsetX = 0;
+
+          if (lbState.items.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > dy) {
+            if (dx < 0 && lbState.index < lbState.items.length - 1) {
+              goLbAt(lbState.index + 1);
+              return;
+            }
+            if (dx > 0 && lbState.index > 0) {
+              goLbAt(lbState.index - 1);
+              return;
+            }
+          }
+          applyLbTransform();
+        } else {
+          lbState.swipeOffsetX = 0;
+          applyLbTransform();
+        }
+
+        // 모바일 터치 더블탭 확대/축소 및 빈 배경 탭 닫기 처리
+        if (e.type === 'pointerup' && lbState.movedDist < 8) {
+          if (e.pointerType === 'touch' && !lbState.downOnBackdrop) {
+            const now = Date.now();
+            const nearPrev = Math.hypot(e.clientX - lbState.lastTapX, e.clientY - lbState.lastTapY) < 32;
+            if (now - lbState.lastTapTime < 280 && nearPrev) {
+              setLbZoom(lbState.zoom > 1 ? 1 : 2);
+              lbState.lastTapTime = now;
+              return;
+            }
+            lbState.lastTapTime = now;
+            lbState.lastTapX = e.clientX;
+            lbState.lastTapY = e.clientY;
+          } else if (lbState.downOnBackdrop && lbState.zoom === 1) {
+            closeLightbox();
+          }
+        }
+      }
+    }
+
+    lightboxStage.addEventListener('pointerup', finishLbPointer);
+    lightboxStage.addEventListener('pointercancel', finishLbPointer);
+
     /* =========================================================
        다량 카드 바인더 / 슬라이드 / 확대 모달 로직
        ========================================================= */
@@ -1928,6 +2574,7 @@
       deckState.isBack = false;
       deckState.rarityFilter = 'ALL';
       deckState.searchQuery = '';
+      deckState.pointers.clear();
       binderSearchInput.value = '';
 
       deckModalTitleEl.textContent = deckState.title;
@@ -1939,13 +2586,17 @@
       setDeckMode('grid');
 
       deckModalEl.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
     }
 
     function closeDeckModal() {
       deckState.isOpen = false;
+      deckState.pointers.clear();
+      deckState.dragging = false;
+      deckState.pinching = false;
+      slideStageWrap.classList.remove('is-dragging');
       deckModalEl.classList.remove('is-open');
-      document.body.style.overflow = '';
+      syncBodyScrollLock();
     }
 
     function setDeckMode(mode) {
@@ -2032,7 +2683,8 @@
     }
 
     function applySlideTransform() {
-      slideCardMover.style.transform = `translate(${deckState.panX}px, ${deckState.panY}px) scale(${deckState.zoom})`;
+      const tx = deckState.panX + deckState.swipeOffsetX;
+      slideCardMover.style.transform = `translate(${tx}px, ${deckState.panY}px) scale(${deckState.zoom})`;
       zoomReadoutEl.textContent = `${Math.round(deckState.zoom * 100)}%`;
       zoomOutBtn.disabled = deckState.zoom <= 1;
       zoomInBtn.disabled = deckState.zoom >= 3;
@@ -2041,6 +2693,7 @@
     function setSlideZoom(nextZoom) {
       const clamped = Math.min(3, Math.max(1, Math.round(nextZoom * 100) / 100));
       deckState.zoom = clamped;
+      deckState.swipeOffsetX = 0;
       if (clamped === 1) {
         deckState.panX = 0;
         deckState.panY = 0;
@@ -2052,6 +2705,7 @@
       deckState.zoom = 1;
       deckState.panX = 0;
       deckState.panY = 0;
+      deckState.swipeOffsetX = 0;
       applySlideTransform();
     }
 
@@ -2111,14 +2765,17 @@
     });
 
     function goSlideAt(nextIdx) {
-      if (nextIdx < 0 || nextIdx >= deckState.cards.length) return;
+      if (nextIdx < 0 || nextIdx >= deckState.cards.length) {
+        deckState.swipeOffsetX = 0;
+        applySlideTransform();
+        return;
+      }
       deckState.currentIndex = nextIdx;
       deckState.isBack = false;
       resetSlideZoom();
       updateSlideView();
     }
 
-    // 모달 상단·툴바 이벤트
     modeGridBtn.addEventListener('click', () => setDeckMode('grid'));
     modeSlideBtn.addEventListener('click', () => setDeckMode('slide'));
     document.getElementById('deckCloseBtn').addEventListener('click', closeDeckModal);
@@ -2155,7 +2812,6 @@
       setDeckMode('slide');
     });
 
-    // 슬라이드 컨트롤 이벤트
     slidePrevBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       goSlideAt(deckState.currentIndex - 1);
@@ -2181,7 +2837,6 @@
       goSlideAt(Number(thumb.dataset.filmIdx));
     });
 
-    // 마우스 휠 확대/축소 및 더블클릭 토글
     slideStageWrap.addEventListener('wheel', (e) => {
       e.preventDefault();
       const delta = e.deltaY < 0 ? 0.25 : -0.25;
@@ -2189,43 +2844,93 @@
     }, { passive: false });
 
     slideStageWrap.addEventListener('dblclick', (e) => {
-      if (e.target.closest('.slide-nav-arrow')) return;
+      if (e.target.closest('button')) return;
       setSlideZoom(deckState.zoom > 1 ? 1 : 2);
     });
 
-    // 확대 상태 드래그 이동(Pan) 및 1배율 좌우 스와이프 넘기기
     slideStageWrap.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.slide-nav-arrow')) return;
-      deckState.dragging = true;
-      deckState.startX = e.clientX;
-      deckState.startY = e.clientY;
-      deckState.originPanX = deckState.panX;
-      deckState.originPanY = deckState.panY;
-      slideStageWrap.classList.add('is-dragging');
+      if (e.target.closest('button')) return;
+      deckState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       slideStageWrap.setPointerCapture(e.pointerId);
+
+      if (deckState.pointers.size === 1) {
+        deckState.dragging = true;
+        deckState.pinching = false;
+        deckState.startX = e.clientX;
+        deckState.startY = e.clientY;
+        deckState.originPanX = deckState.panX;
+        deckState.originPanY = deckState.panY;
+        deckState.swipeOffsetX = 0;
+        slideStageWrap.classList.add('is-dragging');
+      } else if (deckState.pointers.size === 2) {
+        deckState.dragging = false;
+        deckState.pinching = true;
+        deckState.swipeOffsetX = 0;
+        deckState.pinchStartDist = getPointerDistance(deckState.pointers);
+        deckState.pinchStartZoom = deckState.zoom;
+        slideStageWrap.classList.add('is-dragging');
+      }
     });
 
     slideStageWrap.addEventListener('pointermove', (e) => {
-      if (!deckState.dragging) return;
+      if (!deckState.pointers.has(e.pointerId)) return;
+      deckState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (deckState.pinching && deckState.pointers.size >= 2) {
+        const dist = getPointerDistance(deckState.pointers);
+        if (deckState.pinchStartDist > 0) {
+          setSlideZoom(deckState.pinchStartZoom * (dist / deckState.pinchStartDist));
+        }
+        return;
+      }
+
+      if (!deckState.dragging || deckState.pointers.size !== 1) return;
+
+      const dx = e.clientX - deckState.startX;
+      const dy = e.clientY - deckState.startY;
       if (deckState.zoom > 1) {
-        deckState.panX = deckState.originPanX + (e.clientX - deckState.startX);
-        deckState.panY = deckState.originPanY + (e.clientY - deckState.startY);
+        deckState.panX = deckState.originPanX + dx;
+        deckState.panY = deckState.originPanY + dy;
+        applySlideTransform();
+      } else if (deckState.cards.length > 1) {
+        const atEdge = (deckState.currentIndex === 0 && dx > 0) || (deckState.currentIndex === deckState.cards.length - 1 && dx < 0);
+        deckState.swipeOffsetX = atEdge ? dx * 0.25 : dx;
         applySlideTransform();
       }
     });
 
     function finishSlidePointer(e) {
-      if (!deckState.dragging) return;
-      deckState.dragging = false;
-      slideStageWrap.classList.remove('is-dragging');
+      if (!deckState.pointers.has(e.pointerId)) return;
+      deckState.pointers.delete(e.pointerId);
 
-      if (deckState.zoom === 1 && e) {
-        const dx = e.clientX - deckState.startX;
-        const dy = Math.abs(e.clientY - deckState.startY);
-        if (Math.abs(dx) > 55 && Math.abs(dx) > dy) {
-          if (dx < 0) goSlideAt(deckState.currentIndex + 1);
-          else goSlideAt(deckState.currentIndex - 1);
+      if (deckState.pointers.size === 1) {
+        const rem = deckState.pointers.values().next().value;
+        deckState.pinching = false;
+        deckState.dragging = true;
+        deckState.startX = rem.x;
+        deckState.startY = rem.y;
+        deckState.originPanX = deckState.panX;
+        deckState.originPanY = deckState.panY;
+        return;
+      }
+
+      if (deckState.pointers.size === 0) {
+        const wasDragging = deckState.dragging;
+        deckState.dragging = false;
+        deckState.pinching = false;
+        slideStageWrap.classList.remove('is-dragging');
+
+        if (wasDragging && deckState.zoom === 1 && e && e.type === 'pointerup') {
+          const dx = e.clientX - deckState.startX;
+          const dy = Math.abs(e.clientY - deckState.startY);
+          deckState.swipeOffsetX = 0;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > dy) {
+            if (dx < 0) { goSlideAt(deckState.currentIndex + 1); return; }
+            else { goSlideAt(deckState.currentIndex - 1); return; }
+          }
         }
+        deckState.swipeOffsetX = 0;
+        applySlideTransform();
       }
     }
 
@@ -2233,7 +2938,7 @@
     slideStageWrap.addEventListener('pointercancel', finishSlidePointer);
 
     /* =========================================================
-       기존 연도별 페이지 렌더링
+       연도별 페이지 렌더링
        ========================================================= */
     function renderTabs(activeId) {
       tabListEl.innerHTML = activeDataset.map(item => {
@@ -2411,10 +3116,11 @@
 
       const theme = normalizeThemeImage(data.themeImage, data.title || data.tabLabel);
       const layoutClass = theme ? `layout-${theme.layout}` : 'layout-none';
+      const photosList = resolvePhotos(data);
 
       const themeMediaHtml = theme ? `
         <div class="theme-media" id="themeMediaBox">
-          <span class="theme-zoom-badge">클릭하여 원본 보기</span>
+          <span class="theme-zoom-badge">클릭하여 확대 보기</span>
           <img
             class="managed-img"
             src="${escapeHtml(theme.src)}"
@@ -2460,15 +3166,17 @@
       const gameResultsHtml = buildGameResultsHtml(data.gameResults);
       const artifactsHtml = buildArtifactsHtml(data.artifacts);
 
-      const photosHtml = (data.photos && data.photos.length) ? `
+      const photosHtml = photosList.length ? `
         <section class="section-block">
           <div class="section-head-row">
             <h2 class="section-heading">Gallery</h2>
+            <span class="section-count-hint">총 ${photosList.length}장 · 클릭하여 넘겨보기 및 확대</span>
           </div>
           <div class="photo-grid">
-            ${data.photos.map((p, idx) => `
+            ${photosList.map((p, idx) => `
               <figure class="photo-card" data-photo-idx="${idx}">
                 <div class="photo-thumb">
+                  <span class="photo-index-badge">${String(idx + 1).padStart(2, '0')}</span>
                   <img
                     class="managed-img"
                     src="${escapeHtml(p.src)}"
@@ -2476,7 +3184,7 @@
                     loading="lazy"
                   >
                   <div class="media-placeholder">
-                    <strong>이미지 준비 중</strong>
+                    <strong>스냅샷 준비 중</strong>
                     <span>${escapeHtml(p.src)}</span>
                   </div>
                 </div>
@@ -2523,7 +3231,7 @@
       if (themeMediaBox && theme) {
         themeMediaBox.addEventListener('click', () => {
           if (themeMediaBox.classList.contains('is-missing')) return;
-          openLightbox(theme.src, theme.alt);
+          openLightbox([{ src: theme.src, caption: theme.alt }], 0, `${data.tabLabel} · Theme Visual`);
         });
       }
 
@@ -2556,7 +3264,6 @@
         const flipBtn = card.querySelector('[data-flip-btn]');
         const ratio = normalizeRatio(item.ratio).toUpperCase();
 
-        // 다량 카드 세트일 경우 클릭 시 전용 바인더 모달 열기
         if (item.cardSet && resolveCardSet(item.cardSet).length > 0) {
           stage.addEventListener('click', () => openDeckModal(item));
           return;
@@ -2582,19 +3289,23 @@
 
         stage.addEventListener('click', () => {
           if (frame.classList.contains('is-missing')) return;
-          const isBack = stage.dataset.side === 'back';
-          const activeSrc = isBack ? item.backSrc : item.src;
-          const sideSuffix = item.backSrc ? (isBack ? ' — 뒷면' : ' — 앞면') : '';
-          openLightbox(activeSrc, `${item.title || ''}${sideSuffix}`);
+          if (item.backSrc) {
+            const startIdx = stage.dataset.side === 'back' ? 1 : 0;
+            openLightbox([
+              { src: item.src, caption: `${item.title || '제작물'} — 앞면` },
+              { src: item.backSrc, caption: `${item.title || '제작물'} — 뒷면` }
+            ], startIdx, item.title || 'Artifact');
+          } else {
+            openLightbox([{ src: item.src, caption: item.title || '' }], 0, item.title || 'Artifact');
+          }
         });
       });
 
+      // 스냅샷 갤러리 클릭 시 전체 스냅샷 리스트로 인터랙티브 라이트박스 열기 (미업로드 상태에서도 동작 테스트 가능)
       panelContainerEl.querySelectorAll('.photo-card').forEach(card => {
         card.addEventListener('click', () => {
-          const thumb = card.querySelector('.photo-thumb');
-          if (!thumb || thumb.classList.contains('is-missing')) return;
-          const photo = data.photos[Number(card.dataset.photoIdx)];
-          openLightbox(photo.src, photo.caption);
+          const idx = Number(card.dataset.photoIdx) || 0;
+          openLightbox(photosList, idx, `${data.tabLabel} · Snapshots`);
         });
       });
     }
@@ -2683,25 +3394,34 @@
       }
     });
 
-    function closeLightbox() {
-      lightboxEl.classList.remove('is-open');
-      lightboxImgEl.src = '';
-    }
-
-    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-    lightboxEl.addEventListener('click', (e) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
-
-    // 전역 키보드 단축키 (ESC 닫기 및 슬라이드 좌우 방향키 이동)
+    // 전역 키보드 단축키 (라이트박스 및 카드 바인더 모달)
     window.addEventListener('keydown', (e) => {
-      if (lightboxEl.classList.contains('is-open')) {
-        if (e.key === 'Escape') closeLightbox();
+      if (lbState.isOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft' && lbState.items.length > 1) {
+          e.preventDefault();
+          goLbAt(lbState.index - 1);
+        } else if (e.key === 'ArrowRight' && lbState.items.length > 1) {
+          e.preventDefault();
+          goLbAt(lbState.index + 1);
+        } else if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          setLbZoom(lbState.zoom + 0.5);
+        } else if (e.key === '-' || e.key === '_') {
+          e.preventDefault();
+          setLbZoom(lbState.zoom - 0.5);
+        } else if (e.key === '0') {
+          e.preventDefault();
+          resetLbZoom();
+        }
         return;
       }
 
       if (deckState.isOpen) {
         if (e.key === 'Escape') {
+          e.preventDefault();
           closeDeckModal();
           return;
         }
@@ -2712,6 +3432,15 @@
           } else if (e.key === 'ArrowRight') {
             e.preventDefault();
             goSlideAt(deckState.currentIndex + 1);
+          } else if (e.key === '+' || e.key === '=') {
+            e.preventDefault();
+            setSlideZoom(deckState.zoom + 0.5);
+          } else if (e.key === '-' || e.key === '_') {
+            e.preventDefault();
+            setSlideZoom(deckState.zoom - 0.5);
+          } else if (e.key === '0') {
+            e.preventDefault();
+            resetSlideZoom();
           }
         }
       }

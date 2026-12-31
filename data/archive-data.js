@@ -199,7 +199,7 @@ const ARCHIVE_DATA = [
           start: 1,
           prefix: '슬라이드',          // '001.webp' 형태면 prefix: '', pad: 3
           pad: 0,
-          ext: 'webp'                 // 원본 PNG 그대로 넣었다면 'PNG'
+          ext: 'webp',                 // 원본 PNG 그대로 넣었다면 'PNG'
           // 1번 문제부터 순서대로 정답 입력 ('|' 로 복수 인정 답안 구분)
           answers: [
             '메이플스토리 | 메이플',
@@ -236,7 +236,7 @@ const ARCHIVE_DATA = [
           start: 1,
           prefix: '슬라이드',
           pad: 0,
-          ext: 'webp'
+          ext: 'webp',
           answers: [
             '1번 정답 | 동의어',
             '2번 정답',
@@ -266,7 +266,7 @@ const ARCHIVE_DATA = [
           start: 1,
           prefix: '슬라이드',
           pad: 0,
-          ext: 'webp'
+          ext: 'webp',
           // answers 배열을 채우면 입력 모드로 열리고, 비워두면([]) 기존 클릭/Space 공개 모드로 열립니다.
           answers: [
             '1번 정답 | 동의어',

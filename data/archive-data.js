@@ -347,26 +347,26 @@ const ARCHIVE_DATA = [
 //      }
     ],
 
-//    photos: [
-//      { src: './assets/2026/photo-01.webp', caption: '2026 모임 스냅샷 1' },
-//      { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' },
-//      { src: './assets/2026/photo-03.webp', caption: '2026 모임 스냅샷 3' },
-//      { src: './assets/2026/photo-04.webp', caption: '2026 모임 스냅샷 4' },
-//      { src: './assets/2026/photo-05.webp', caption: '2026 모임 스냅샷 5' },
-//      { src: './assets/2026/photo-06.webp', caption: '2026 모임 스냅샷 6' },
-//      { src: './assets/2026/photo-07.webp', caption: '2026 모임 스냅샷 7' },
-//      { src: './assets/2026/photo-08.webp', caption: '2026 모임 스냅샷 8' },
-//      { src: './assets/2026/photo-09.webp', caption: '2026 모임 스냅샷 9' },
-//      { src: './assets/2026/photo-10.webp', caption: '2026 모임 스냅샷 10' },
-//      { src: './assets/2026/photo-11.webp', caption: '2026 모임 스냅샷 11' },
-//      { src: './assets/2026/photo-12.webp', caption: '2026 모임 스냅샷 12' },
-//    ],
+    photos: [
+      { src: './assets/2026/photo-01.webp', caption: '' },
+      { src: './assets/2026/photo-02.webp', caption: '' },
+      { src: './assets/2026/photo-03.webp', caption: '' },
+      { src: './assets/2026/photo-04.webp', caption: '' },
+      { src: './assets/2026/photo-05.webp', caption: '' },
+      { src: './assets/2026/photo-06.webp', caption: '' },
+      { src: './assets/2026/photo-07.webp', caption: '' },
+      { src: './assets/2026/photo-08.webp', caption: '' },
+      { src: './assets/2026/photo-09.webp', caption: '' },
+      { src: './assets/2026/photo-10.webp', caption: '' },
+      { src: './assets/2026/photo-11.webp', caption: '' },
+      { src: './assets/2026/photo-12.webp', caption: '' },
+    ],
 
     // data/archive-data.js 내 원하는 연도 객체 안에 선택적으로 추가
   photoSet: {
     folder: './assets/2026/photos', // 스냅샷 전용 폴더 경로
     prefix: 'photo-',               // 파일명 접두사 (파일명이 01.webp 형태면 '' 입력)
-    count: 12,                      // 총 사진 장수 (photo-01.webp ~ photo-30.webp 자동 연결)
+    count: 12,                      // 총 사진 장수 (photo-01.webp ~ photo-12.webp 자동 연결)
     start: 1,                       // 시작 번호
     pad: 2,                         // 숫자 자릿수 (2 -> 01, 3 -> 001)
     ext: 'webp',                    // 파일 확장자 ('webp', 'jpg', 'png')

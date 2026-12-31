@@ -180,26 +180,64 @@ const ARCHIVE_DATA = [
       { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트' }
     ],
 
+    // data/archive-data.js 내 해당 연도(예: id: '2026')의 miniGames 배열
     miniGames: [
       {
-        title: '1라운드 — 슬라이드 스피드 퀴즈',
-        buttonLabel: '1라운드 슬라이드 퀴즈 시작', // 송년회 페이지 버튼에 표시될 문구
-        badge: 'ROUND 1',
-        timerSec: 5,                             // 기본 제한시간 (0이면 타이머 OFF)
+        title: '미니게임 1 — 첫 번째 게임 제목',
+        buttonLabel: '미니게임 1 시작', // 송년회 페이지 버튼에 표시될 이름
+        badge: 'GAME 1',              // 버튼 배지 및 게임 화면 상단 탭 이름
+        timerSec: 0,                  // 제한시간 (게임마다 다르게 설정 가능, 0이면 OFF)
         slideSet: {
-          folder: './assets/2026/minigames/round1', // PPT 추출 이미지 폴더 경로
-          totalSlides: 22,                          // 추출된 전체 슬라이드 장수
-          introSlides: 2,                           // 맨 앞 표지·규칙 안내 장수 (1번부터 문제면 0)
-          outroSlides: 0,                           // 맨 뒤 마무리 슬라이드 장수 (없으면 0)
-          singleSlides: [],                         // 중간 1장짜리 구분 페이지 번호 (예: [13])
-          mode: 'qa-pair',                          // [문제 -> 정답] 2장 1세트 자동 짝짓기
+          folder: './assets/2026/minigames/game1',
+          totalSlides: 22,            // game1 폴더의 전체 이미지 장수
+          introSlides: 2,             // 맨 앞 표지·룰 설명 장수 (없으면 0)
+          outroSlides: 0,             // 맨 뒤 엔딩 슬라이드 장수 (없으면 0)
+          singleSlides: [],           // 중간 1장짜리 구분 슬라이드 페이지 번호
+          mode: 'qa-pair',            // [문제 -> 정답] 2장 1세트
           start: 1,
-          prefix: '슬라이드',                        // '001.webp' 형태면 prefix: '', pad: 3 으로 변경
+          prefix: '슬라이드',          // '001.webp' 형태면 prefix: '', pad: 3
           pad: 0,
-          ext: 'webp'                               // 원본 PNG 그대로 쓸 경우 'PNG' 입력
+          ext: 'webp'                 // 원본 PNG 그대로 넣었다면 'PNG'
+        }
+      },
+      {
+        title: '미니게임 2 — 두 번째 게임 제목',
+        buttonLabel: '미니게임 2 시작',
+        badge: 'GAME 2',
+        timerSec: 0,
+        slideSet: {
+          folder: './assets/2026/minigames/game2',
+          totalSlides: 18,
+          introSlides: 2,
+          outroSlides: 0,
+          singleSlides: [],
+          mode: 'qa-pair',
+          start: 1,
+          prefix: '슬라이드',
+      pad: 0,
+          ext: 'webp'
+        }
+      },
+      {
+        title: '미니게임 3 — 세 번째 게임 제목',
+        buttonLabel: '미니게임 3 시작',
+        badge: 'GAME 3',
+        timerSec: 0,                  // 예: 3번째 게임은 타이머 없이 진행할 경우 0
+        slideSet: {
+          folder: './assets/2026/minigames/game3',
+          totalSlides: 26,
+          introSlides: 2,
+          outroSlides: 1,
+          singleSlides: [],
+          mode: 'qa-pair',
+          start: 1,
+          prefix: '슬라이드',
+          pad: 0,
+          ext: 'webp'
         }
       }
     ],
+
     
     gameResults: [
       {

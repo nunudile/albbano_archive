@@ -365,7 +365,7 @@ const ARCHIVE_DATA = [
 
     // data/archive-data.js 내 원하는 연도 객체 안에 선택적으로 추가
   photoSet: {
-    folder: './assets/2026/photos', // 스냅샷 전용 폴더 경로
+    folder: './assets/2026/', // 스냅샷 전용 폴더 경로
     prefix: 'photo-',               // 파일명 접두사 (파일명이 01.webp 형태면 '' 입력)
     count: 12,                      // 총 사진 장수 (photo-01.webp ~ photo-12.webp 자동 연결)
     start: 1,                       // 시작 번호

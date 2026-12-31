@@ -348,13 +348,20 @@ const ARCHIVE_DATA = [
     ],
 
     photos: [
-//      { src: './assets/2026/photo-01.webp', caption: '캡션' },
-//      { src: './assets/2026/photo-02.webp', caption: '캡션' },      
+//      { src: './assets/2026/photos/photo-01.webp', caption: '캡션' },
+//      { src: './assets/2026/photos/photo-02.webp', caption: '캡션' },      
+      // 구글 드라이브 동영상 (복사한 공유 링크 그대로 입력)
+//        {
+//          src: 'https://drive.google.com/file/d/여기에_드라이브_공유링크_붙여넣기/view?usp=sharing',
+//          caption: '2026 송년회 현장 스케치 영상',
+//          thumb: '',      // 선택 사항: './assets/2026/videos/video-thumb.webp' 등 직접 만든 썸네일이 있을 때만 입력
+//          ratio: '16:9'   // 가로 영상은 '16:9'(기본값), 스마트폰 세로 영상은 '9:16'
+//        }
     ],
 
     // data/archive-data.js 내 원하는 연도 객체 안에 선택적으로 추가
   photoSet: {
-    folder: './assets/2026/', // 스냅샷 전용 폴더 경로
+    folder: './assets/2026/photos/', // 스냅샷 전용 폴더 경로
     prefix: 'photo-',               // 파일명 접두사 (파일명이 01.webp 형태면 '' 입력)
     count: 12,                      // 총 사진 장수 (photo-01.webp ~ photo-12.webp 자동 연결)
     start: 1,                       // 시작 번호

@@ -183,8 +183,8 @@ const ARCHIVE_DATA = [
     // data/archive-data.js 내 해당 연도(예: id: '2026')의 miniGames 배열
     miniGames: [
       {
-        title: '미니게임 1 — 첫 번째 게임 제목',
-        buttonLabel: '미니게임 1 시작', // 송년회 페이지 버튼에 표시될 이름
+        title: '미니게임 1 — 롤링페이퍼 퀴즈',
+        buttonLabel: '롤링페이퍼 퀴즈 시작', // 송년회 페이지 버튼에 표시될 이름
         badge: 'GAME 1',              // 버튼 배지 및 게임 화면 상단 탭 이름
         timerSec: 0,                  // 제한시간 (게임마다 다르게 설정 가능, 0이면 OFF)
         inputMode: true,   // 기본 시작 모드 (true: 정답 입력 모드 / false: 바로 공개 모드)
@@ -251,8 +251,8 @@ const ARCHIVE_DATA = [
         }
       },
       {
-        title: '미니게임 2 — 두 번째 게임 제목',
-        buttonLabel: '미니게임 2 시작',
+        title: '니가 뭘 알아 퀴즈',
+        buttonLabel: '니가 뭘 알아 퀴즈 시작',
         badge: 'GAME 2',
         timerSec: 0,
         inputMode: true,
@@ -295,8 +295,8 @@ const ARCHIVE_DATA = [
         }
       },
       {
-        title: '미니게임 3 — 세 번째 게임 제목',
-        buttonLabel: '미니게임 3 시작',
+        title: '포켓몬을 맞춰라 퀴즈',
+        buttonLabel: '포켓몬을 맞춰라 퀴즈 시작',
         badge: 'GAME 3',
         timerSec: 0,                  // 예: 3번째 게임은 타이머 없이 진행할 경우 0
         inputMode: true,

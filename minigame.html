@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEAM ARCHIVE — Slide Mini-Game</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #08080b; --surface: #131319; --surface-alt: #0d0d12; --surface-hover: #1c1c25; --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.28); --text-main: #f4f4f6; --text-muted: rgba(255,255,255,0.54); --accent: #e11d48; }
+    html, body { width: 100%; height: 100vh; height: 100dvh; background-color: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+    body { display: flex; flex-direction: column; animation: fadeInPage 0.3s ease forwards; }
+    @keyframes fadeInPage { from { opacity: 0; } to { opacity: 1; } }
+
+    .game-header { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; background: rgba(13,13,18,0.95); border-bottom: 1px solid var(--border); z-index: 20; }
+    .header-left, .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+    .back-archive-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-main); text-decoration: none; font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: background-color 0.18s ease, border-color 0.18s ease; }
+    .back-archive-btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+    .round-tabs { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 3px; overflow-x: auto; max-width: 100%; }
+    .round-tabs[hidden] { display: none; }
+    .round-tab-btn { appearance: none; background: transparent; border: none; color: var(--text-muted); padding: 4px 10px; border-radius: 5px; font-size: 0.77rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .round-tab-btn:hover { color: var(--text-main); }
+    .round-tab-btn.is-active { background: rgba(255,255,255,0.13); color: #ffffff; }
+    .game-title-text { font-size: 0.94rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+    .counter-pill { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,0.08); font-size: 0.77rem; font-weight: 600; white-space: nowrap; }
+    .score-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7; font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .score-pill[hidden] { display: none; }
+
+    .timer-preset-bar, .mode-switch { display: inline-flex; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 2px; }
+    .timer-preset-bar[hidden] { display: none; }
+    .timer-label { font-size: 0.72rem; color: var(--text-muted); padding: 0 6px; user-select: none; }
+    .timer-chip, .mode-btn { appearance: none; background: transparent; border: none; color: var(--text-muted); padding: 4px 9px; border-radius: 5px; font-size: 0.75rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+    .timer-chip:hover, .mode-btn:hover { color: var(--text-main); }
+    .timer-chip.is-active, .mode-btn.is-active { background: rgba(255,255,255,0.14); color: #ffffff; }
+    .tool-btn { appearance: none; display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-main); padding: 5px 10px; border-radius: 6px; font-size: 0.77rem; font-weight: 500; text-decoration: none; cursor: pointer; user-select: none; white-space: nowrap; }
+    .tool-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--accent); }
+    .tool-btn:disabled { opacity: 0.35; cursor: default; }
+    .tool-btn[hidden] { display: none; }
+
+    .diag-bar { display: none; flex-shrink: 0; padding: 8px 18px; background: rgba(212,175,55,0.12); border-bottom: 1px solid rgba(212,175,55,0.35); color: #f3e5ab; font-size: 0.78rem; align-items: center; justify-content: space-between; gap: 12px; }
+    .diag-bar.is-visible { display: flex; }
+
+    .play-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .play-view[hidden] { display: none; }
+    .stage-outer { position: relative; flex: 1; min-height: 0; padding: 14px 66px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; user-select: none; }
+    .ppt-viewport { position: relative; width: min(1100px, 100%); max-height: calc(100vh - 215px); max-height: calc(100dvh - 215px); aspect-ratio: 16 / 9; background: #0c0c11; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 65px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .ppt-viewport.is-zoomed { cursor: grab; }
+    .ppt-viewport.is-dragging { cursor: grabbing; }
+    .ppt-viewport.is-answer-state { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 24px 65px rgba(0,0,0,0.82); }
+
+    .timer-track { position: absolute; top: 0; left: 0; right: 0; height: 5px; z-index: 8; background: rgba(255,255,255,0.08); }
+    .timer-track[hidden] { display: none; }
+    .timer-fill { height: 100%; width: 100%; background: var(--accent); transform-origin: left center; }
+    .timer-fill.is-urgent { background: #fb7185; }
+
+    .slide-state-badge { position: absolute; top: 14px; left: 14px; z-index: 7; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 7px; background: rgba(10,10,14,0.84); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.22); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; color: #ffffff; pointer-events: none; }
+    .ppt-viewport.is-answer-state .slide-state-badge { background: rgba(20,20,28,0.92); border-color: var(--accent); }
+    .state-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.65); }
+    .ppt-viewport.is-answer-state .state-dot { background: var(--accent); }
+
+    .slide-top-right { position: absolute; top: 14px; right: 14px; z-index: 7; display: flex; align-items: center; gap: 6px; }
+    .countdown-pill { appearance: none; padding: 5px 12px; border-radius: 999px; background: rgba(10,10,14,0.86); backdrop-filter: blur(6px); border: 1px solid var(--border-strong); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; cursor: pointer; }
+    .countdown-pill[hidden] { display: none; }
+    .countdown-pill.is-timeup { background: rgba(225,29,72,0.92); border-color: #fda4af; animation: pulseTimeUp 0.55s ease infinite alternate; }
+    @keyframes pulseTimeUp { from { transform: scale(1); } to { transform: scale(1.05); } }
+    .zoom-mini-pill { appearance: none; padding: 4px 9px; border-radius: 6px; background: rgba(10,10,14,0.78); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); font-size: 0.73rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+    .zoom-mini-pill[hidden] { display: none; }
+
+    .ppt-mover { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease-out; will-change: transform; }
+    .ppt-viewport.is-dragging .ppt-mover { transition: none; }
+    .ppt-mover img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; background: #09090d; }
+
+    .ppt-fallback-canvas { width: 100%; height: 100%; padding: 36px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.05) 0%, transparent 65%), repeating-linear-gradient(-45deg, #101016 0px, #101016 14px, #14141c 14px, #14141c 28px); }
+    .ppt-fallback-canvas[hidden] { display: none; }
+    .fallback-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    .fallback-main-text { font-size: clamp(1.3rem, 3.4vw, 2.3rem); font-weight: 800; line-height: 1.35; color: #ffffff; max-width: 780px; white-space: pre-line; word-break: keep-all; }
+    .fallback-file-box { margin-top: 6px; padding: 8px 14px; border-radius: 8px; background: rgba(0,0,0,0.45); border: 1px dashed rgba(255,255,255,0.24); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.77rem; color: rgba(255,255,255,0.72); max-width: 92%; word-break: break-all; }
+
+    .compare-toggle-btn { position: absolute; bottom: 14px; right: 14px; z-index: 7; appearance: none; background: rgba(10,10,14,0.88); backdrop-filter: blur(6px); border: 1px solid var(--border-strong); color: #ffffff; padding: 6px 13px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .compare-toggle-btn:hover { border-color: var(--accent); background: rgba(24,24,34,0.96); }
+    .compare-toggle-btn[hidden] { display: none; }
+
+    .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; appearance: none; width: 46px; height: 46px; border-radius: 50%; background: rgba(16,16,22,0.86); backdrop-filter: blur(6px); border: 1px solid var(--border-strong); color: #ffffff; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .nav-arrow:hover:not(:disabled) { background: rgba(32,32,44,0.96); border-color: var(--accent); }
+    .nav-arrow:disabled { opacity: 0.22; cursor: default; }
+    .nav-prev { left: 14px; }
+    .nav-next { right: 14px; }
+
+    .control-dock { width: min(1100px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; }
+    .dock-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .dock-guide-text { font-size: 0.83rem; color: var(--text-muted); }
+    .hint-badge { font-size: 0.84rem; color: #fde68a; background: rgba(250,204,21,0.1); border: 1px solid rgba(250,204,21,0.32); padding: 4px 11px; border-radius: 7px; }
+    .answer-status-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .answer-tag { padding: 3px 9px; border-radius: 5px; background: var(--accent); color: #ffffff; font-size: 0.73rem; font-weight: 800; letter-spacing: 0.1em; }
+    .answer-text-val { font-size: 1.02rem; font-weight: 700; color: #ffffff; }
+    .answer-note-val { font-size: 0.8rem; color: var(--text-muted); }
+    .dock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .primary-action-btn { appearance: none; background: #ffffff; color: #09090c; border: none; padding: 8px 18px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .primary-action-btn:hover { opacity: 0.92; }
+    .mark-btn { appearance: none; background: var(--surface-alt); border: 1px solid var(--border-strong); color: var(--text-main); padding: 6px 11px; border-radius: 7px; font-size: 0.79rem; font-weight: 600; cursor: pointer; }
+    .mark-btn:hover { background: var(--surface-hover); }
+    .mark-btn.is-o { border-color: #34d399; background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .mark-btn.is-x { border-color: #fb7185; background: rgba(225,29,72,0.18); color: #fda4af; }
+
+    .step-strip { flex-shrink: 0; display: flex; gap: 6px; overflow-x: auto; padding: 9px 18px 12px; background: rgba(11,11,15,0.96); border-top: 1px solid var(--border); }
+    .step-pill { flex: 0 0 auto; appearance: none; background: #16161f; border: 1px solid var(--border); color: var(--text-muted); padding: 5px 11px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .step-pill:hover { color: #ffffff; border-color: var(--border-strong); }
+    .step-pill.is-current { color: #ffffff; border-color: var(--accent); background: rgba(255,255,255,0.11); }
+    .step-pill.is-o { border-color: rgba(52,211,153,0.65); color: #6ee7b7; }
+    .step-pill.is-x { border-color: rgba(251,113,133,0.55); color: #fda4af; }
+
+    .grid-view { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 48px; }
+    .grid-view[hidden] { display: none; }
+    .grid-toolbar { max-width: 1240px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .ov-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .ov-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #14141d; border-bottom: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; }
+    .ov-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ov-thumb-fallback { position: relative; z-index: 2; font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.82); }
+    .ov-body { padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; }
+    .ov-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #ffffff; }
+    .ov-sub { color: var(--text-muted); font-size: 0.74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    @media (max-width: 720px) {
+      .stage-outer { padding: 10px 12px 8px; }
+      .nav-arrow { width: 38px; height: 38px; font-size: 0.92rem; }
+      .nav-prev { left: 16px; }
+      .nav-next { right: 16px; }
+      .ppt-viewport { max-height: calc(100dvh - 265px); }
+      .game-title-text { max-width: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="game-header">
+    <div class="header-left">
+      <a href="./archive.html" class="back-archive-btn" id="backArchiveBtn">
+        <span aria-hidden="true">←</span>
+        <span id="backArchiveLabel">송년회 페이지로</span>
+      </a>
+      <div class="round-tabs" id="roundTabs" role="tablist" aria-label="미니게임 라운드 선택" hidden></div>
+      <span class="game-title-text" id="gameTitleText">Slide Mini-Game</span>
+      <span class="counter-pill" id="slideCounterPill">1 / 1</span>
+      <span class="score-pill" id="scorePill" hidden>⭕ 0</span>
+    </div>
+    <div class="header-right">
+      <div class="timer-preset-bar" id="timerPresetBar" aria-label="제한시간 설정">
+        <span class="timer-label">⏱</span>
+        <button type="button" class="timer-chip is-active" data-sec="0">OFF</button>
+        <button type="button" class="timer-chip" data-sec="3">3초</button>
+        <button type="button" class="timer-chip" data-sec="5">5초</button>
+        <button type="button" class="timer-chip" data-sec="10">10초</button>
+      </div>
+      <button type="button" class="tool-btn" id="soundToggleBtn" title="타이머 효과음 켜기/끄기">🔇 효과음</button>
+      <div class="mode-switch" role="tablist" aria-label="화면 보기 모드">
+        <button type="button" class="mode-btn is-active" id="viewPlayBtn">▶ 게임 화면</button>
+        <button type="button" class="mode-btn" id="viewGridBtn">⊞ 전체 문항</button>
+      </div>
+      <button type="button" class="tool-btn" id="fullscreenBtn">⛶ 전체화면</button>
+    </div>
+  </header>
+
+  <div class="diag-bar" id="diagBar" role="status">
+    <span id="diagMsg"></span>
+    <button type="button" class="tool-btn" id="diagCloseBtn">닫기</button>
+  </div>
+
+  <main class="play-view" id="playView">
+    <div class="stage-outer" id="stageOuter">
+      <button type="button" class="nav-arrow nav-prev" id="prevSlideBtn" aria-label="이전 문항">◀</button>
+
+      <div class="ppt-viewport" id="pptViewport" title="클릭 또는 Space 키로 정답 공개 / 다음 이동 (휠·더블클릭으로 확대)">
+        <div class="timer-track" id="timerTrack" hidden><div class="timer-fill" id="timerFill"></div></div>
+        <div class="slide-state-badge" id="slideStateBadge">
+          <span class="state-dot" aria-hidden="true"></span>
+          <span id="slideStateText">Q. 01 · 문제</span>
+        </div>
+        <div class="slide-top-right">
+          <button type="button" class="countdown-pill" id="countdownPill" title="클릭하여 타이머 일시정지/재시작" hidden>5.0s</button>
+          <button type="button" class="zoom-mini-pill" id="zoomResetPill" title="클릭하여 100% 배율 초기화" hidden>100%</button>
+        </div>
+
+        <div class="ppt-mover" id="pptMover">
+          <img id="pptSlideImg" src="" alt="">
+          <div class="ppt-fallback-canvas" id="pptFallbackCanvas" hidden>
+            <span class="fallback-kicker" id="fallbackKicker">PPT SLIDE PREVIEW</span>
+            <div class="fallback-main-text" id="fallbackMainText"></div>
+            <div class="fallback-file-box" id="fallbackFileBox"></div>
+          </div>
+        </div>
+
+        <button type="button" class="compare-toggle-btn" id="compareToggleBtn" hidden>문제 슬라이드 다시 보기 ⇄</button>
+      </div>
+
+      <div class="control-dock" id="controlDock">
+        <div class="dock-left" id="dockLeft"></div>
+        <div class="dock-actions" id="dockActions"></div>
+      </div>
+
+      <button type="button" class="nav-arrow nav-next" id="nextSlideBtn" aria-label="다음 문항">▶</button>
+    </div>
+    <nav class="step-strip" id="stepStrip" aria-label="문항 바로가기"></nav>
+  </main>
+
+  <section class="grid-view" id="gridView" hidden>
+    <div class="grid-toolbar">
+      <span class="dock-guide-text" id="gridSummaryText">문항을 클릭하면 해당 슬라이드로 바로 이동합니다.</span>
+      <button type="button" class="tool-btn" id="gridShowAnswerBtn">👁 정답 슬라이드 미리보기 켜기</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
+
+  <script src="./data/archive-data.js"></script>
+  <script>
+    const FALLBACK_ARCHIVE_DATA = [
+      {
+        id: '2026',
+        tabLabel: '3rd year-end(2026)',
+        accentColor: '#e11d48',
+        miniGames: [{
+          title: '1라운드 — 슬라이드 스피드 퀴즈',
+          badge: 'ROUND 1',
+          timerSec: 5,
+          slideSet: { folder: './assets/2026/minigames/round1', totalSlides: 12, introSlides: 2, outroSlides: 0, mode: 'qa-pair', prefix: '슬라이드', pad: 0, ext: 'webp' }
+        }]
+      }
+    ];
+
+    const backArchiveBtn = document.getElementById('backArchiveBtn');
+    const backArchiveLabel = document.getElementById('backArchiveLabel');
+    const roundTabsEl = document.getElementById('roundTabs');
+    const gameTitleText = document.getElementById('gameTitleText');
+    const slideCounterPill = document.getElementById('slideCounterPill');
+    const scorePill = document.getElementById('scorePill');
+    const timerPresetBar = document.getElementById('timerPresetBar');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const viewPlayBtn = document.getElementById('viewPlayBtn');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const diagBar = document.getElementById('diagBar');
+    const diagMsg = document.getElementById('diagMsg');
+    const playView = document.getElementById('playView');
+    const gridView = document.getElementById('gridView');
+    const pptViewport = document.getElementById('pptViewport');
+    const timerTrack = document.getElementById('timerTrack');
+    const timerFill = document.getElementById('timerFill');
+    const slideStateText = document.getElementById('slideStateText');
+    const countdownPill = document.getElementById('countdownPill');
+    const zoomResetPill = document.getElementById('zoomResetPill');
+    const pptMover = document.getElementById('pptMover');
+    const pptSlideImg = document.getElementById('pptSlideImg');
+    const pptFallbackCanvas = document.getElementById('pptFallbackCanvas');
+    const fallbackKicker = document.getElementById('fallbackKicker');
+    const fallbackMainText = document.getElementById('fallbackMainText');
+    const fallbackFileBox = document.getElementById('fallbackFileBox');
+    const compareToggleBtn = document.getElementById('compareToggleBtn');
+    const dockLeft = document.getElementById('dockLeft');
+    const dockActions = document.getElementById('dockActions');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+    const stepStrip = document.getElementById('stepStrip');
+    const gridSummaryText = document.getElementById('gridSummaryText');
+    const gridShowAnswerBtn = document.getElementById('gridShowAnswerBtn');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    let dataset = [];
+    const state = {
+      yearId: '', gameIdx: 0, game: null, items: [], index: 0, viewMode: 'play',
+      revealed: false, peekQuestion: false, hintShown: false, marks: {}, gridShowAnswers: false,
+      timerSec: 0, remMs: 0, timerRunning: false, rafId: 0, lastTick: 0, lastBeepSec: -1, soundOn: false, audioCtx: null,
+      zoom: 1, panX: 0, panY: 0, pointers: new Map(), dragging: false, pinching: false, pinchDist: 0, pinchZoom: 1,
+      startX: 0, startY: 0, originPanX: 0, originPanY: 0, movedDist: 0
+    };
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    document.getElementById('diagCloseBtn').addEventListener('click', () => diagBar.classList.remove('is-visible'));
+
+    function buildExtCandidates(pathStr) {
+      if (!pathStr) return [];
+      const m = pathStr.match(/^(.*)\.([a-zA-Z0-9]+)$/);
+      if (!m) return [pathStr];
+      const base = m[1], orig = m[2];
+      const exts = [orig, orig.toUpperCase(), orig.toLowerCase(), 'webp', 'WEBP', 'PNG', 'png', 'JPG', 'jpg', 'JPEG', 'jpeg'];
+      return [...new Set(exts.map(e => `${base}.${e}`))];
+    }
+
+    function resolvePptMiniGame(game) {
+      const items = [];
+      if (!game) return items;
+      let qNum = 0;
+
+      if (game.slideSet && Number(game.slideSet.totalSlides || game.slideSet.count) > 0) {
+        const ss = game.slideSet;
+        const total = Number(ss.totalSlides || ss.count) || 0;
+        const start = ss.start !== undefined ? Number(ss.start) : 1;
+        const pad = ss.pad !== undefined ? Number(ss.pad) : 0;
+        const folder = String(ss.folder || '').replace(/\/$/, '');
+        const prefix = ss.prefix !== undefined ? ss.prefix : '슬라이드';
+        const ext = String(ss.ext || 'webp').replace(/^\./, '');
+        const introCount = Math.max(0, Number(ss.introSlides) || 0);
+        const outroCount = Math.max(0, Number(ss.outroSlides) || 0);
+        const mode = ss.mode || 'qa-pair';
+        const singleSet = new Set((Array.isArray(ss.singleSlides) ? ss.singleSlides : []).map(Number));
+        const metaMap = ss.metaByQuestion || {};
+        const answersArr = Array.isArray(ss.answers) ? ss.answers : [];
+
+        const slidePath = (n) => `${folder}/${prefix}${pad > 0 ? String(n).padStart(pad, '0') : String(n)}.${ext}`;
+        const endSlideNum = start + total - 1;
+        const introEndNum = Math.min(endSlideNum, start + introCount - 1);
+        const bodyEndNum = Math.max(introEndNum, endSlideNum - outroCount);
+
+        let cur = start, introIdx = 0;
+        while (cur <= introEndNum) {
+          introIdx++;
+          items.push({
+            kind: 'intro', qNumber: 0, shortTab: `표지 ${introIdx}`,
+            badgeQuestion: `INTRO ${introIdx} · 안내 슬라이드`, badgeAnswer: '',
+            questionSrc: slidePath(cur), answerSrc: '', questionSlideNo: cur, answerSlideNo: 0,
+            questionText: '', hint: '', answer: '', note: '게임 표지 · 규칙 안내 슬라이드입니다.'
+          });
+          cur++;
+        }
+
+        while (cur <= bodyEndNum) {
+          if (singleSet.has(cur)) {
+            items.push({
+              kind: 'divider', qNumber: 0, shortTab: '안내',
+              badgeQuestion: `SLIDE ${cur} · 라운드 안내`, badgeAnswer: '',
+              questionSrc: slidePath(cur), answerSrc: '', questionSlideNo: cur, answerSlideNo: 0,
+              questionText: '', hint: '', answer: '', note: '구분 안내 슬라이드입니다.'
+            });
+            cur++;
+            continue;
+          }
+
+          if (mode === 'qa-pair') {
+            qNum++;
+            const qSlideNo = cur;
+            const hasPair = (cur + 1 <= bodyEndNum) && !singleSet.has(cur + 1);
+            const aSlideNo = hasPair ? (cur + 1) : 0;
+            const meta = metaMap[qNum] || metaMap[String(qNum)] || {};
+            const qCode = String(qNum).padStart(2, '0');
+            items.push({
+              kind: 'qa', qNumber: qNum, shortTab: `Q${qNum}`,
+              badgeQuestion: `Q. ${qCode} · 문제 슬라이드`, badgeAnswer: `Q. ${qCode} · 정답 슬라이드`,
+              questionSrc: meta.src || slidePath(qSlideNo),
+              answerSrc: meta.answerSrc || (aSlideNo ? slidePath(aSlideNo) : ''),
+              questionSlideNo: qSlideNo, answerSlideNo: aSlideNo,
+              questionText: meta.question || '', hint: meta.hint || '',
+              answer: meta.answer || answersArr[qNum - 1] || '', note: meta.note || ''
+            });
+            cur += hasPair ? 2 : 1;
+          } else if (mode === 'single') {
+            qNum++;
+            const meta = metaMap[qNum] || metaMap[String(qNum)] || {};
+            const qCode = String(qNum).padStart(2, '0');
+            items.push({
+              kind: 'qa', qNumber: qNum, shortTab: `Q${qNum}`,
+              badgeQuestion: `Q. ${qCode} · 문제 슬라이드`, badgeAnswer: `Q. ${qCode} · 정답 공개`,
+              questionSrc: meta.src || slidePath(cur), answerSrc: meta.answerSrc || '',
+              questionSlideNo: cur, answerSlideNo: 0,
+              questionText: meta.question || '', hint: meta.hint || '',
+              answer: meta.answer || answersArr[qNum - 1] || '', note: meta.note || ''
+            });
+            cur++;
+          } else {
+            items.push({
+              kind: 'deck', qNumber: 0, shortTab: `S${cur}`,
+              badgeQuestion: `SLIDE ${cur}`, badgeAnswer: '',
+              questionSrc: slidePath(cur), answerSrc: '', questionSlideNo: cur, answerSlideNo: 0,
+              questionText: '', hint: '', answer: '', note: ''
+            });
+            cur++;
+          }
+        }
+
+        let outroIdx = 0;
+        while (cur <= endSlideNum) {
+          outroIdx++;
+          items.push({
+            kind: 'outro', qNumber: 0, shortTab: `엔딩 ${outroIdx}`,
+            badgeQuestion: `END ${outroIdx} · 마무리 슬라이드`, badgeAnswer: '',
+            questionSrc: slidePath(cur), answerSrc: '', questionSlideNo: cur, answerSlideNo: 0,
+            questionText: '', hint: '', answer: '', note: '마지막 슬라이드입니다.'
+          });
+          cur++;
+        }
+      }
+
+      if (Array.isArray(game.slides)) {
+        game.slides.forEach((s) => {
+          if (!s) return;
+          if (s.isIntro || s.kind === 'intro') {
+            items.push({
+              kind: 'intro', qNumber: 0, shortTab: s.shortTab || '표지',
+              badgeQuestion: s.label || 'INTRO · 안내 슬라이드', badgeAnswer: '',
+              questionSrc: s.src || s.questionSrc || '', answerSrc: '', questionSlideNo: 0, answerSlideNo: 0,
+              questionText: s.question || s.text || '', hint: '', answer: '', note: s.note || ''
+            });
+          } else {
+            qNum++;
+            const qCode = String(qNum).padStart(2, '0');
+            items.push({
+              kind: 'qa', qNumber: qNum, shortTab: `Q${qNum}`,
+              badgeQuestion: `Q. ${qCode} · 문제 슬라이드`, badgeAnswer: `Q. ${qCode} · 정답 슬라이드`,
+              questionSrc: s.src || s.questionSrc || '', answerSrc: s.answerSrc || '',
+              questionSlideNo: 0, answerSlideNo: 0,
+              questionText: s.question || s.text || '', hint: s.hint || '', answer: s.answer || '', note: s.note || ''
+            });
+          }
+        });
+      }
+      return items;
+    }
+
+    function playTone(kind) {
+      if (!state.soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!state.audioCtx) state.audioCtx = new Ctx();
+        const ctx = state.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (kind === 'tick') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (kind === 'timeup') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(320, now); osc.frequency.setValueAtTime(210, now + 0.15);
+          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now); osc.stop(now + 0.36);
+        } else if (kind === 'reveal') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(587.33, now); osc.frequency.setValueAtTime(880, now + 0.07);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (_) {}
+    }
+
+    function stopTimer() {
+      if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+      state.timerRunning = false;
+    }
+
+    function syncTimerUi() {
+      const cur = state.items[state.index];
+      const active = state.timerSec > 0 && cur && cur.kind === 'qa' && !state.revealed;
+      if (!active) {
+        timerTrack.hidden = true; countdownPill.hidden = true; countdownPill.classList.remove('is-timeup');
+        return;
+      }
+      timerTrack.hidden = false; countdownPill.hidden = false;
+      const totalMs = state.timerSec * 1000, rem = Math.max(0, state.remMs);
+      timerFill.style.transform = `scaleX(${totalMs > 0 ? Math.min(1, Math.max(0, rem / totalMs)) : 0})`;
+      timerFill.classList.toggle('is-urgent', rem <= 2000);
+      if (rem <= 0) {
+        countdownPill.textContent = 'TIME UP! (재시작)'; countdownPill.classList.add('is-timeup');
+      } else {
+        const s = (rem / 1000).toFixed(1);
+        countdownPill.textContent = state.timerRunning ? `${s}s` : `⏸ ${s}s`;
+        countdownPill.classList.remove('is-timeup');
+      }
+    }
+
+    function runTimerLoop() {
+      const tick = (now) => {
+        if (!state.timerRunning) return;
+        const dt = now - state.lastTick;
+        state.lastTick = now;
+        state.remMs = Math.max(0, state.remMs - dt);
+        const whole = Math.ceil(state.remMs / 1000);
+        if (whole > 0 && whole <= 3 && whole !== state.lastBeepSec) {
+          state.lastBeepSec = whole; playTone('tick');
+        }
+        syncTimerUi();
+        if (state.remMs <= 0) {
+          state.timerRunning = false; state.rafId = 0; playTone('timeup');
+          return;
+        }
+        state.rafId = requestAnimationFrame(tick);
+      };
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function startTimerForCurrentSlide() {
+      stopTimer();
+      const cur = state.items[state.index];
+      if (state.viewMode !== 'play' || state.timerSec <= 0 || !cur || cur.kind !== 'qa' || state.revealed) {
+        syncTimerUi(); return;
+      }
+      state.remMs = state.timerSec * 1000;
+      state.timerRunning = true;
+      state.lastTick = performance.now();
+      state.lastBeepSec = Math.ceil(state.timerSec);
+      syncTimerUi();
+      runTimerLoop();
+    }
+
+    function renderTimerChips(customSec) {
+      const presets = [0, 3, 5, 10];
+      if (customSec > 0 && !presets.includes(customSec)) { presets.push(customSec); presets.sort((a, b) => a - b); }
+      timerPresetBar.innerHTML = `<span class="timer-label">⏱</span>` + presets.map(sec => `
+        <button type="button" class="timer-chip ${sec === state.timerSec ? 'is-active' : ''}" data-sec="${sec}">${sec === 0 ? 'OFF' : `${sec}초`}</button>
+      `).join('');
+    }
+
+    let currentLoadToken = 0;
+    function loadSlideImageWithFallback(primaryPath, fallbackInfo) {
+      const token = ++currentLoadToken;
+      if (!primaryPath) {
+        pptSlideImg.style.display = 'none'; pptSlideImg.removeAttribute('src');
+        pptFallbackCanvas.hidden = false;
+        fallbackKicker.textContent = fallbackInfo.kicker || 'SLIDE';
+        fallbackMainText.textContent = fallbackInfo.mainText || '';
+        fallbackFileBox.hidden = true;
+        return;
+      }
+      const candidates = buildExtCandidates(primaryPath);
+      let attemptIdx = 0;
+      pptFallbackCanvas.hidden = true;
+      pptSlideImg.style.display = 'block';
+
+      const tryNext = () => {
+        if (token !== currentLoadToken) return;
+        if (attemptIdx >= candidates.length) {
+          pptSlideImg.style.display = 'none';
+          pptFallbackCanvas.hidden = false;
+          fallbackKicker.textContent = fallbackInfo.kicker || 'PPT SLIDE IMAGE';
+          fallbackMainText.textContent = fallbackInfo.mainText || 'PPT에서 추출한 슬라이드 이미지를 폴더에 넣어주세요';
+          fallbackFileBox.textContent = `연결할 이미지 경로: ${primaryPath}`;
+          fallbackFileBox.hidden = false;
+          return;
+        }
+        const url = candidates[attemptIdx++];
+        pptSlideImg.onload = () => {
+          if (token !== currentLoadToken) return;
+          pptSlideImg.style.display = 'block'; pptFallbackCanvas.hidden = true;
+        };
+        pptSlideImg.onerror = tryNext;
+        pptSlideImg.src = url;
+      };
+      tryNext();
+    }
+
+    function preloadUpcomingImages() {
+      const cur = state.items[state.index], next = state.items[state.index + 1];
+      [cur && cur.answerSrc, next && next.questionSrc, next && next.answerSrc].filter(Boolean).forEach(u => { const i = new Image(); i.src = u; });
+    }
+
+    function applyZoomTransform() {
+      pptMover.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+      pptViewport.classList.toggle('is-zoomed', state.zoom > 1);
+      zoomResetPill.hidden = state.zoom <= 1;
+      if (state.zoom > 1) zoomResetPill.textContent = `${Math.round(state.zoom * 100)}% ↺`;
+    }
+
+    function setZoom(nextZoom) {
+      state.zoom = Math.min(3, Math.max(1, Math.round(nextZoom * 100) / 100));
+      if (state.zoom === 1) { state.panX = 0; state.panY = 0; }
+      applyZoomTransform();
+    }
+
+    function resetZoom() { state.zoom = 1; state.panX = 0; state.panY = 0; applyZoomTransform(); }
+
+    function updateScorePill() {
+      const vals = Object.values(state.marks);
+      const totalQa = state.items.filter(it => it.kind === 'qa').length;
+      if (!vals.length || !totalQa) { scorePill.hidden = true; return; }
+      scorePill.textContent = `⭕ ${vals.filter(v => v === 'O').length} / ${totalQa}`;
+      scorePill.hidden = false;
+    }
+
+    function renderStepStrip() {
+      stepStrip.innerHTML = state.items.map((it, idx) => {
+        const m = state.marks[idx];
+        const mClass = m === 'O' ? 'is-o' : (m === 'X' ? 'is-x' : '');
+        return `<button type="button" class="step-pill ${mClass}" data-step-idx="${idx}">${escapeHtml(it.shortTab)}</button>`;
+      }).join('');
+    }
+
+    function renderControlDock(item) {
+      const isLast = state.index >= state.items.length - 1;
+      if (item.kind !== 'qa') {
+        dockLeft.innerHTML = `<span class="dock-guide-text">${escapeHtml(item.note || '슬라이드 화면을 클릭하거나 Space 키를 눌러 진행하세요.')}</span>`;
+        dockActions.innerHTML = isLast
+          ? `<button type="button" class="tool-btn" data-act="restart">↺ 처음으로 돌아가기</button>`
+          : `<button type="button" class="primary-action-btn" data-act="next">다음 슬라이드 ▶ (Space)</button>`;
+        return;
+      }
+      if (!state.revealed) {
+        dockLeft.innerHTML = item.hint
+          ? (state.hintShown ? `<span class="hint-badge">💡 힌트: ${escapeHtml(item.hint)}</span>` : `<button type="button" class="tool-btn" data-act="hint">💡 힌트 보기 (H)</button>`)
+          : `<span class="dock-guide-text">문제 슬라이드를 보고 답을 외친 뒤 정답 슬라이드를 공개하세요 (클릭 또는 Space)</span>`;
+        dockActions.innerHTML = `<button type="button" class="primary-action-btn" data-act="reveal">정답 슬라이드 공개 (Space)</button>`;
+      } else {
+        const mark = state.marks[state.index] || '';
+        const ansSummary = item.answer ? `<span class="answer-text-val">${escapeHtml(item.answer)}</span>` : `<span class="dock-guide-text">정답 슬라이드가 공개되었습니다</span>`;
+        dockLeft.innerHTML = `<div class="answer-status-group"><span class="answer-tag">ANSWER</span>${ansSummary}${item.note ? `<span class="answer-note-val">· ${escapeHtml(item.note)}</span>` : ''}</div>`;
+        dockActions.innerHTML = `
+          <button type="button" class="mark-btn ${mark === 'O' ? 'is-o' : ''}" data-act="mark-o">⭕ 맞힘</button>
+          <button type="button" class="mark-btn ${mark === 'X' ? 'is-x' : ''}" data-act="mark-x">❌ 패스</button>
+          ${isLast
+            ? `<button type="button" class="primary-action-btn" data-act="restart">↺ 처음부터 다시 하기</button>`
+            : `<button type="button" class="primary-action-btn" data-act="next">다음 문제 ▶ (Space)</button>`}`;
+      }
+    }
+
+    function renderCurrentSlide() {
+      const item = state.items[state.index];
+      if (!item) return;
+      const total = state.items.length, totalQa = state.items.filter(it => it.kind === 'qa').length;
+      slideCounterPill.textContent = item.kind === 'qa' ? `문제 ${item.qNumber} /${totalQa}` : `슬라이드 ${state.index + 1} /${total}`;
+      prevSlideBtn.disabled = state.index <= 0;
+      nextSlideBtn.disabled = state.index >= total - 1;
+
+      const isAnswerMode = item.kind === 'qa' && state.revealed;
+      const showAnswerSlide = isAnswerMode && item.answerSrc && !state.peekQuestion;
+      pptViewport.classList.toggle('is-answer-state', isAnswerMode && !state.peekQuestion);
+      slideStateText.textContent = isAnswerMode ? (state.peekQuestion ? `${item.badgeQuestion} (다시 보기)` : item.badgeAnswer) : item.badgeQuestion;
+
+      if (isAnswerMode && item.answerSrc && item.questionSrc) {
+        compareToggleBtn.hidden = false;
+        compareToggleBtn.textContent = state.peekQuestion ? '정답 슬라이드로 돌아가기 ⇄' : '문제 슬라이드 다시 보기 ⇄';
+      } else {
+        compareToggleBtn.hidden = true;
+      }
+
+      const targetImg = showAnswerSlide ? item.answerSrc : item.questionSrc;
+      const slideNo = showAnswerSlide ? item.answerSlideNo : item.questionSlideNo;
+      const defaultTitle = item.questionText || (showAnswerSlide
+        ? `${item.qNumber}번 문제 — 정답 슬라이드${slideNo ? ` (PPT ${slideNo}페이지)` : ''}`
+        : (item.kind === 'qa' ? `${item.qNumber}번 문제 — 문제 슬라이드${slideNo ? ` (PPT ${slideNo}페이지)` : ''}` : `${item.badgeQuestion}${slideNo ? ` (PPT ${slideNo}페이지)` : ''}`));
+
+      loadSlideImageWithFallback(targetImg, {
+        kicker: showAnswerSlide ? 'ANSWER SLIDE' : (item.kind === 'qa' ? 'QUESTION SLIDE' : 'INTRO / GUIDE SLIDE'),
+        mainText: (isAnswerMode && item.answer && !item.answerSrc) ? item.answer : defaultTitle
+      });
+
+      renderControlDock(item);
+      stepStrip.querySelectorAll('.step-pill').forEach((btn, idx) => {
+        const active = idx === state.index;
+        btn.classList.toggle('is-current', active);
+        const m = state.marks[idx];
+        btn.classList.toggle('is-o', m === 'O');
+        btn.classList.toggle('is-x', m === 'X');
+        if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+
+      syncTimerUi();
+      preloadUpcomingImages();
+    }
+
+    function revealAnswer() {
+      const cur = state.items[state.index];
+      if (!cur || cur.kind !== 'qa' || state.revealed) return;
+      stopTimer(); state.revealed = true; state.peekQuestion = false;
+      resetZoom(); playTone('reveal'); renderCurrentSlide();
+    }
+
+    function goToSlide(nextIdx) {
+      if (nextIdx < 0 || nextIdx >= state.items.length) return;
+      stopTimer(); state.index = nextIdx;
+      state.revealed = false; state.peekQuestion = false; state.hintShown = false;
+      resetZoom(); renderCurrentSlide(); startTimerForCurrentSlide();
+    }
+
+    function advanceStep() {
+      const cur = state.items[state.index];
+      if (!cur) return;
+      if (cur.kind === 'qa' && !state.revealed) revealAnswer();
+      else if (state.index < state.items.length - 1) goToSlide(state.index + 1);
+    }
+
+    function renderOverviewGrid() {
+      const totalQa = state.items.filter(it => it.kind === 'qa').length;
+      gridSummaryText.textContent = `전체 슬라이드 ${state.items.length}개 (문제 ${totalQa}문항) · 카드를 클릭하면 해당 위치부터 플레이합니다.`;
+      overviewGrid.innerHTML = state.items.map((it, idx) => {
+        const imgPath = (state.gridShowAnswers && it.kind === 'qa' && it.answerSrc) ? it.answerSrc : it.questionSrc;
+        const m = state.marks[idx];
+        const markStr = m === 'O' ? '⭕ 맞힘' : (m === 'X' ? '❌ 패스' : '');
+        const subInfo = (state.gridShowAnswers && it.answer) ? `정답: ${it.answer}` : (markStr || (it.kind === 'qa' ? (state.gridShowAnswers ? '정답 슬라이드' : '문제 슬라이드') : '안내 슬라이드'));
+        return `
+          <div class="ov-card" data-ov-idx="${idx}">
+            <div class="ov-thumb">
+              <span class="ov-thumb-fallback">${escapeHtml(it.questionText || it.shortTab)}</span>${imgPath ? `<img src="${escapeHtml(imgPath)}" alt="${escapeHtml(it.shortTab)}" loading="lazy" onerror="this.remove()">` : ''}
+            </div>
+            <div class="ov-body">
+              <span class="ov-label">${escapeHtml(it.shortTab)}</span>
+              <span class="ov-sub">${escapeHtml(subInfo)}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const isPlay = mode === 'play';
+      viewPlayBtn.classList.toggle('is-active', isPlay);
+      viewGridBtn.classList.toggle('is-active', !isPlay);
+      playView.hidden = !isPlay; gridView.hidden = isPlay;
+      if (isPlay) { renderCurrentSlide(); startTimerForCurrentSlide(); }
+      else { stopTimer(); renderOverviewGrid(); }
+    }
+
+    function parseRoute() {
+      const hash = window.location.hash.replace(/^#/, '').trim();
+      if (hash) {
+        const parts = hash.split('/');
+        return { yearId: decodeURIComponent(parts[0] || ''), gameIdx: Number(parts[1]) || 0 };
+      }
+      const params = new URLSearchParams(window.location.search);
+      return { yearId: params.get('year') || '', gameIdx: Number(params.get('game')) || 0 };
+    }
+
+    function loadSelectedGame(yearId, gameIdx, updateHash = true) {
+      const yearsWithGames = dataset.filter(y => Array.isArray(y.miniGames) && y.miniGames.length > 0);
+      let yearData = dataset.find(y => y.id === yearId && Array.isArray(y.miniGames) && y.miniGames.length > 0)
+        || yearsWithGames[yearsWithGames.length - 1] || dataset[dataset.length - 1];
+      if (!yearData) return;
+
+      const games = Array.isArray(yearData.miniGames) ? yearData.miniGames : [];
+      const safeIdx = Math.min(Math.max(0, gameIdx), Math.max(0, games.length - 1));
+      const game = games[safeIdx] || null;
+
+      state.yearId = yearData.id; state.gameIdx = safeIdx; state.game = game;
+      state.items = game ? resolvePptMiniGame(game) : [];
+      state.index = 0; state.revealed = false; state.peekQuestion = false; state.hintShown = false;
+      state.marks = {}; state.gridShowAnswers = false;
+      gridShowAnswerBtn.textContent = '👁 정답 슬라이드 미리보기 켜기';
+
+      document.documentElement.style.setProperty('--accent', yearData.accentColor || '#e11d48');
+      backArchiveBtn.href = `./archive.html#${encodeURIComponent(yearData.id)}`;
+      backArchiveLabel.textContent = `${yearData.id} 송년회로 돌아가기`;
+
+      if (games.length >= 2) {
+        roundTabsEl.hidden = false;
+        roundTabsEl.innerHTML = games.map((g, i) => `<button type="button" class="round-tab-btn ${i === safeIdx ? 'is-active' : ''}" data-round-idx="${i}">${escapeHtml(g.badge || `ROUND ${i + 1}`)}</button>`).join('');
+      } else {
+        roundTabsEl.hidden = true; roundTabsEl.innerHTML = '';
+      }
+
+      if (!game || !state.items.length) {
+        gameTitleText.textContent = `${yearData.tabLabel} — 등록된 미니게임 없음`;
+        slideCounterPill.textContent = '0 / 0'; timerPresetBar.hidden = true;
+        pptSlideImg.style.display = 'none'; pptFallbackCanvas.hidden = false;
+        fallbackKicker.textContent = 'NO MINI-GAME CONFIGURED';
+        fallbackMainText.textContent = '등록된 슬라이드 미니게임 데이터가 없습니다.';
+        fallbackFileBox.textContent = 'data/archive-data.js 의 miniGames 배열에 slideSet 을 추가해 주세요.';
+        fallbackFileBox.hidden = false;
+        dockLeft.innerHTML = `<span class="dock-guide-text">좌측 상단 버튼으로 송년회 아카이브로 돌아갈 수 있습니다.</span>`;
+        dockActions.innerHTML = ''; stepStrip.innerHTML = '';
+        return;
+      }
+
+      gameTitleText.textContent = game.title || '송년회 슬라이드 미니게임';
+      document.title = `${game.title || 'Mini-Game'} — TEAM ARCHIVE`;
+      const hasQa = state.items.some(it => it.kind === 'qa');
+      timerPresetBar.hidden = !hasQa; soundToggleBtn.hidden = !hasQa;
+      state.timerSec = Math.max(0, Number(game.timerSec) || 0);
+      renderTimerChips(state.timerSec); updateScorePill(); renderStepStrip(); setViewMode('play');
+      if (updateHash) history.replaceState(null, '', `#${encodeURIComponent(yearData.id)}/${safeIdx}`);
+    }
+
+    roundTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.round-tab-btn');
+      if (btn) loadSelectedGame(state.yearId, Number(btn.dataset.roundIdx));
+    });
+    timerPresetBar.addEventListener('click', (e) => {
+      const chip = e.target.closest('.timer-chip');
+      if (!chip) return;
+      state.timerSec = Number(chip.dataset.sec) || 0;
+      timerPresetBar.querySelectorAll('.timer-chip').forEach(c => c.classList.toggle('is-active', c === chip));
+      startTimerForCurrentSlide();
+    });
+    soundToggleBtn.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      soundToggleBtn.textContent = state.soundOn ? '🔔 효과음 ON' : '🔇 효과음';
+      if (state.soundOn) playTone('tick');
+    });
+    countdownPill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.remMs <= 0) startTimerForCurrentSlide();
+      else if (state.timerRunning) { stopTimer(); syncTimerUi(); }
+      else { state.timerRunning = true; state.lastTick = performance.now(); syncTimerUi(); runTimerLoop(); }
+    });
+    zoomResetPill.addEventListener('click', (e) => { e.stopPropagation(); resetZoom(); });
+    viewPlayBtn.addEventListener('click', () => setViewMode('play'));
+    viewGridBtn.addEventListener('click', () => setViewMode('grid'));
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    });
+    prevSlideBtn.addEventListener('click', () => goToSlide(state.index - 1));
+    nextSlideBtn.addEventListener('click', () => goToSlide(state.index + 1));
+    compareToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); state.peekQuestion = !state.peekQuestion; resetZoom(); renderCurrentSlide();
+    });
+
+    document.getElementById('controlDock').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      if (act === 'reveal') revealAnswer();
+      else if (act === 'hint') { state.hintShown = true; renderControlDock(state.items[state.index]); }
+      else if (act === 'next') goToSlide(state.index + 1);
+      else if (act === 'restart') { state.marks = {}; updateScorePill(); renderStepStrip(); goToSlide(0); }
+      else if (act === 'mark-o' || act === 'mark-x') {
+        state.marks[state.index] = act === 'mark-o' ? 'O' : 'X';
+        updateScorePill();
+        if (state.index < state.items.length - 1) goToSlide(state.index + 1);
+        else renderCurrentSlide();
+      }
+    });
+
+    stepStrip.addEventListener('click', (e) => {
+      const pill = e.target.closest('.step-pill');
+      if (pill) goToSlide(Number(pill.dataset.stepIdx));
+    });
+    gridShowAnswerBtn.addEventListener('click', () => {
+      state.gridShowAnswers = !state.gridShowAnswers;
+      gridShowAnswerBtn.textContent = state.gridShowAnswers ? '🙈 정답 슬라이드 가리기' : '👁 정답 슬라이드 미리보기 켜기';
+      renderOverviewGrid();
+    });
+    overviewGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.ov-card');
+      if (!card) return;
+      state.index = Number(card.dataset.ovIdx) || 0;
+      state.revealed = false; state.peekQuestion = false; state.hintShown = false;
+      setViewMode('play');
+    });
+
+    pptViewport.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(state.zoom + (e.deltaY < 0 ? 0.25 : -0.25)); }, { passive: false });
+    pptViewport.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) { e.preventDefault(); setZoom(state.zoom > 1 ? 1 : 2); } });
+
+    function pointerDist(map) {
+      const pts = Array.from(map.values());
+      return pts.length < 2 ? 0 : Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+
+    pptViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      pptViewport.setPointerCapture(e.pointerId);
+      if (state.pointers.size === 1) {
+        state.dragging = true; state.pinching = false; state.movedDist = 0;
+        state.startX = e.clientX; state.startY = e.clientY;
+        state.originPanX = state.panX; state.originPanY = state.panY;
+        pptViewport.classList.add('is-dragging');
+      } else if (state.pointers.size === 2) {
+        state.dragging = false; state.pinching = true; state.movedDist = 999;
+        state.pinchDist = pointerDist(state.pointers); state.pinchZoom = state.zoom;
+        pptViewport.classList.add('is-dragging');
+      }
+    });
+
+    pptViewport.addEventListener('pointermove', (e) => {
+      if (!state.pointers.has(e.pointerId)) return;
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (state.pinching && state.pointers.size >= 2) {
+        const d = pointerDist(state.pointers);
+        if (state.pinchDist > 0) setZoom(state.pinchZoom * (d / state.pinchDist));
+        return;
+      }
+      if (!state.dragging || state.pointers.size !== 1) return;
+      const dx = e.clientX - state.startX, dy = e.clientY - state.startY;
+      state.movedDist = Math.max(state.movedDist, Math.hypot(dx, dy));
+      if (state.zoom > 1) { state.panX = state.originPanX + dx; state.panY = state.originPanY + dy; applyZoomTransform(); }
+    });
+
+    function finishViewportPointer(e) {
+      if (!state.pointers.has(e.pointerId)) return;
+      state.pointers.delete(e.pointerId);
+      if (state.pointers.size === 1) {
+        const rem = state.pointers.values().next().value;
+        state.pinching = false; state.dragging = true;
+        state.startX = rem.x; state.startY = rem.y;
+        state.originPanX = state.panX; state.originPanY = state.panY;
+        return;
+      }
+      if (state.pointers.size === 0) {
+        const wasDragging = state.dragging;
+        state.dragging = false; state.pinching = false;
+        pptViewport.classList.remove('is-dragging');
+        if (wasDragging && state.zoom === 1 && e.type === 'pointerup') {
+          const dx = e.clientX - state.startX, dy = Math.abs(e.clientY - state.startY);
+          if (Math.abs(dx) > 55 && Math.abs(dx) > dy) {
+            if (dx < 0) goToSlide(state.index + 1); else goToSlide(state.index - 1);
+            return;
+          }
+          if (state.movedDist < 8) advanceStep();
+        }
+      }
+    }
+    pptViewport.addEventListener('pointerup', finishViewportPointer);
+    pptViewport.addEventListener('pointercancel', finishViewportPointer);
+
+    window.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'play') return;
+      if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        if (e.target && e.target.closest && e.target.closest('button, a')) return;
+        e.preventDefault(); advanceStep();
+      } else if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(state.index + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(state.index - 1); }
+      else if (e.key === 'q' || e.key === 'Q') {
+        const cur = state.items[state.index];
+        if (cur && cur.kind === 'qa' && state.revealed && cur.answerSrc && cur.questionSrc) {
+          e.preventDefault(); state.peekQuestion = !state.peekQuestion; resetZoom(); renderCurrentSlide();
+        }
+      } else if (e.key === 'h' || e.key === 'H') {
+        const cur = state.items[state.index];
+        if (cur && cur.kind === 'qa' && cur.hint && !state.revealed && !state.hintShown) {
+          e.preventDefault(); state.hintShown = true; renderControlDock(cur);
+        }
+      } else if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(state.zoom + 0.5); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(state.zoom - 0.5); }
+      else if (e.key === '0') { e.preventDefault(); resetZoom(); }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const r = parseRoute();
+      if (r.yearId && (r.yearId !== state.yearId || r.gameIdx !== state.gameIdx)) loadSelectedGame(r.yearId, r.gameIdx, false);
+    });
+
+    function bootMiniGame() {
+      if (typeof ARCHIVE_DATA !== 'undefined' && Array.isArray(ARCHIVE_DATA) && ARCHIVE_DATA.length > 0) {
+        dataset = ARCHIVE_DATA;
+        const r = parseRoute();
+        loadSelectedGame(r.yearId, r.gameIdx, true);
+        return;
+      }
+      const alt = document.createElement('script');
+      alt.src = './archive-data.js';
+      alt.onload = () => {
+        if (typeof ARCHIVE_DATA !== 'undefined' && Array.isArray(ARCHIVE_DATA) && ARCHIVE_DATA.length > 0) dataset = ARCHIVE_DATA;
+        else { diagMsg.textContent = 'archive-data.js 문법 오류로 기본 예시를 표시 중입니다.'; diagBar.classList.add('is-visible'); dataset = FALLBACK_ARCHIVE_DATA; }
+        const r = parseRoute(); loadSelectedGame(r.yearId, r.gameIdx, true);
+      };
+      alt.onerror = () => {
+        diagMsg.textContent = './data/archive-data.js 파일을 찾지 못해 기본 예시를 표시 중입니다.'; diagBar.classList.add('is-visible');
+        dataset = FALLBACK_ARCHIVE_DATA;
+        const r = parseRoute(); loadSelectedGame(r.yearId, r.gameIdx, true);
+      };
+      document.body.appendChild(alt);
+    }
+
+    bootMiniGame();
+  </script>
+</body>
+</html>

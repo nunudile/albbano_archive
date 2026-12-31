@@ -5,1640 +5,264 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TEAM ARCHIVE — Year-End Records</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #0a0a0c; --surface: #131318; --surface-alt: #0e0e13; --surface-hover: #1b1b22; --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.28); --text-main: #f4f4f6; --text-muted: rgba(255,255,255,0.52); --accent: #ffffff; }
+    html, body { min-height: 100%; background-color: var(--bg); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
 
-    :root {
-      --bg: #0a0a0c;
-      --surface: #131318;
-      --surface-alt: #0e0e13;
-      --surface-hover: #1b1b22;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.28);
-      --text-main: #f4f4f6;
-      --text-muted: rgba(255, 255, 255, 0.52);
-      --accent: #ffffff;
-    }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(10,10,12,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1080px; margin: 0 auto; padding: 16px 24px 0; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .brand-home { display: inline-flex; align-items: center; gap: 10px; color: var(--text-main); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; opacity: 0.85; transition: opacity 0.2s ease; }
+    .brand-home:hover { opacity: 1; }
+    .brand-home img { height: 24px; width: auto; display: block; }
+    .tab-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .tab-list::-webkit-scrollbar { display: none; }
+    .tab-btn { appearance: none; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); padding: 12px 18px; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.03em; white-space: nowrap; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; border-radius: 6px 6px 0 0; }
+    .tab-btn:hover { color: var(--text-main); background-color: rgba(255,255,255,0.03); }
+    .tab-btn[aria-selected="true"] { color: #ffffff; font-weight: 600; border-bottom-color: var(--accent); }
 
-    html, body {
-      min-height: 100%;
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-    }
+    .content-wrap { max-width: 1080px; margin: 0 auto; padding: 36px 24px 88px; }
+    .diagnostic-banner { display: none; margin-bottom: 24px; padding: 14px 18px; border-radius: 10px; background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.35); color: #f3e5ab; font-size: 0.84rem; line-height: 1.55; }
+    .diagnostic-banner.is-visible { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .diagnostic-banner.is-error { background: rgba(225,29,72,0.1); border-color: rgba(225,29,72,0.45); color: #fecdd3; }
+    .diagnostic-banner strong { display: block; margin-bottom: 3px; color: #ffffff; }
+    .diagnostic-close { appearance: none; background: transparent; border: 1px solid rgba(255,255,255,0.22); color: #ffffff; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
+    .year-panel { animation: panelFade 0.28s ease; }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* 상단 고정 헤더 및 확장형 탭 바 */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(10, 10, 12, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px 24px 0;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .brand-home {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      opacity: 0.85;
-      transition: opacity 0.2s ease;
-    }
-
-    .brand-home:hover {
-      opacity: 1;
-    }
-
-    .brand-home img {
-      height: 24px;
-      width: auto;
-      display: block;
-    }
-
-    .tab-list {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .tab-list::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      appearance: none;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: var(--text-muted);
-      padding: 12px 18px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-      border-radius: 6px 6px 0 0;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-main);
-      background-color: rgba(255, 255, 255, 0.03);
-    }
-
-    .tab-btn[aria-selected="true"] {
-      color: #ffffff;
-      font-weight: 600;
-      border-bottom-color: var(--accent);
-    }
-
-    /* 본문 컨테이너 */
-    .content-wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 24px 88px;
-    }
-
-    /* 데이터 로드 상태 진단 배너 */
-    .diagnostic-banner {
-      display: none;
-      margin-bottom: 24px;
-      padding: 14px 18px;
-      border-radius: 10px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: #f3e5ab;
-      font-size: 0.84rem;
-      line-height: 1.55;
-    }
-
-    .diagnostic-banner.is-visible {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .diagnostic-banner.is-error {
-      background: rgba(225, 29, 72, 0.1);
-      border-color: rgba(225, 29, 72, 0.45);
-      color: #fecdd3;
-    }
-
-    .diagnostic-banner strong {
-      display: block;
-      margin-bottom: 3px;
-      color: #ffffff;
-    }
-
-    .diagnostic-close {
-      appearance: none;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .year-panel {
-      animation: panelFade 0.28s ease;
-    }
-
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 히어로 영역 및 테마 이미지 슬롯 */
-    .hero-box {
-      padding-bottom: 32px;
-      margin-bottom: 40px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .theme-media {
-      position: relative;
-      width: 100%;
-      background: #111116;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.25s ease;
-    }
-
-    .theme-media:hover {
-      border-color: var(--border-strong);
-    }
-
-    .theme-media img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .theme-media:not(.is-missing):hover img {
-      transform: scale(1.015);
-    }
-
-    .theme-zoom-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 3;
-      padding: 5px 10px;
-      border-radius: 6px;
-      background: rgba(10, 10, 12, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.85);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      pointer-events: none;
-    }
-
-    .theme-media:not(.is-missing):hover .theme-zoom-badge {
-      opacity: 1;
-    }
-
-    .hero-box.layout-banner .theme-media {
-      aspect-ratio: 21 / 9;
-      margin-bottom: 24px;
-    }
-
-    .hero-box.layout-overlay {
-      display: grid;
-      padding-bottom: 0;
-      border-bottom: none;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .hero-box.layout-overlay .theme-media {
-      grid-area: 1 / 1;
-      aspect-ratio: 21 / 9;
-      min-height: 280px;
-      height: 100%;
-      border: none;
-      border-radius: 0;
-    }
-
-    .hero-box.layout-overlay .theme-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(10, 10, 12, 0.94) 0%,
-        rgba(10, 10, 12, 0.52) 50%,
-        rgba(10, 10, 12, 0.12) 100%
-      );
-      pointer-events: none;
-    }
-
-    .hero-box.layout-overlay .hero-text {
-      grid-area: 1 / 1;
-      align-self: end;
-      position: relative;
-      z-index: 2;
-      padding: 96px 28px 28px;
-      pointer-events: none;
-    }
-
-    .hero-box.layout-poster {
-      display: grid;
-      grid-template-columns: minmax(200px, 260px) 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .hero-box.layout-poster .theme-media {
-      aspect-ratio: 3 / 4;
-    }
-
+    .hero-box { padding-bottom: 32px; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .theme-media { position: relative; width: 100%; background: #111116; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: border-color 0.25s ease; }
+    .theme-media:hover { border-color: var(--border-strong); }
+    .theme-media img { width: 100%; height: 100%; display: block; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .theme-media:not(.is-missing):hover img { transform: scale(1.015); }
+    .theme-zoom-badge { position: absolute; top: 14px; right: 14px; z-index: 3; padding: 5px 10px; border-radius: 6px; background: rgba(10,10,12,0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.16); font-size: 0.74rem; color: rgba(255,255,255,0.85); opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+    .theme-media:not(.is-missing):hover .theme-zoom-badge { opacity: 1; }
+    .hero-box.layout-banner .theme-media { aspect-ratio: 21 / 9; margin-bottom: 24px; }
+    .hero-box.layout-overlay { display: grid; padding-bottom: 0; border-bottom: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .hero-box.layout-overlay .theme-media { grid-area: 1 / 1; aspect-ratio: 21 / 9; min-height: 280px; height: 100%; border: none; border-radius: 0; }
+    .hero-box.layout-overlay .theme-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,12,0.94) 0%, rgba(10,10,12,0.52) 50%, rgba(10,10,12,0.12) 100%); pointer-events: none; }
+    .hero-box.layout-overlay .hero-text { grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; padding: 96px 28px 28px; pointer-events: none; }
+    .hero-box.layout-poster { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 32px; align-items: center; }
+    .hero-box.layout-poster .theme-media { aspect-ratio: 3 / 4; }
     @media (max-width: 720px) {
-      .hero-box.layout-banner .theme-media {
-        aspect-ratio: 16 / 9;
-      }
-
-      .hero-box.layout-overlay .hero-text {
-        padding: 72px 20px 22px;
-      }
-
-      .hero-box.layout-poster {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .hero-box.layout-poster .theme-media {
-        max-width: 300px;
-      }
-    }
-
-    /* 이미지 미업로드 시 자리 표시자 */
-    .media-placeholder {
-      display: none;
-      width: 100%;
-      height: 100%;
-      padding: 14px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background: repeating-linear-gradient(
-        -45deg,
-        #121217,
-        #121217 12px,
-        #16161d 12px,
-        #16161d 24px
-      );
-      word-break: break-all;
-    }
-
-    .media-placeholder strong {
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-    }
-
-    .is-missing {
-      cursor: default;
-    }
-
-    .photo-card .is-missing {
-      cursor: pointer;
-    }
-
-    .is-missing > .media-placeholder {
-      display: flex;
-    }
-
-    .is-missing .theme-zoom-badge {
-      display: none;
-    }
-
-    /* 히어로 텍스트 */
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
-    }
-
-    .accent-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      display: inline-block;
-    }
-
-    .hero-title {
-      font-size: clamp(1.5rem, 3vw, 2.15rem);
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .hero-summary {
-      color: rgba(255, 255, 255, 0.78);
-      max-width: 740px;
-    }
-
-    /* 섹션 공통 */
-    .section-block {
-      margin-bottom: 48px;
-    }
-
-    .section-head-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-heading {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-    }
-
-    /* 1. 하이라이트 요약 카드 */
-    .highlight-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .highlight-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-
-    .highlight-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .highlight-value {
-      font-size: 0.98rem;
-      font-weight: 500;
-    }
-
-    /* 2. 게임 · 이벤트 결과표 섹션 */
-    .results-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .result-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .result-card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    .result-title {
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .result-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .winner-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .winner-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .mini-tool-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      color: var(--text-main);
-      text-decoration: none;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .mini-tool-link:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-    }
-
-    .table-scroll-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .result-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .result-table th {
-      text-align: left;
-      padding: 12px 18px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .result-table td {
-      padding: 13px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    .result-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .result-table tbody tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .result-table tbody tr.is-highlight td {
-      background: rgba(255, 255, 255, 0.045);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .result-table tbody tr.is-highlight td:first-child {
-      box-shadow: inset 3px 0 0 var(--accent);
-      color: var(--accent);
-    }
-
-    /* 3. 배포 제작물 아카이브 섹션 */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-chip {
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .filter-chip:hover {
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-
-    .filter-chip[aria-pressed="true"] {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--accent);
-    }
-
-    .artifact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    .artifact-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .artifact-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .artifact-card[hidden] {
-      display: none;
-    }
-
-    .artifact-stage {
-      position: relative;
-      height: 270px;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 45%, #1a1a23 0%, #0d0d12 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .artifact-stage.is-stage-missing:not(.is-cardset-stage) {
-      cursor: default;
-    }
-
-    /* 다량 카드 세트(덱) 겹침 연출 */
-    .artifact-card.is-cardset .artifact-frame {
-      box-shadow:
-        6px -6px 0 -1px #191923,
-        6px -6px 0 0 rgba(255, 255, 255, 0.18),
-        12px -12px 0 -1px #12121a,
-        12px -12px 0 0 rgba(255, 255, 255, 0.1),
-        0 12px 28px rgba(0, 0, 0, 0.5);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .artifact-card.is-cardset:hover .artifact-frame {
-      transform: translate(-3px, 3px);
-    }
-
-    .deck-open-pill {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(10, 10, 12, 0.88);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--accent);
-      color: #ffffff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      pointer-events: none;
-    }
-
-    .artifact-frame {
-      position: relative;
-      overflow: hidden;
-      background: #14141b;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .artifact-frame.ratio-card {
-      aspect-ratio: 63 / 88;
-      height: 100%;
-      max-width: 100%;
-      border-radius: 10px;
-    }
-
-    .artifact-frame.ratio-square {
-      aspect-ratio: 1 / 1;
-      height: 100%;
-      max-width: 100%;
-      border-radius: 10px;
-    }
-
-    .artifact-frame.ratio-portrait {
-      aspect-ratio: 3 / 4;
-      height: 100%;
-      max-width: 100%;
-      border-radius: 8px;
-    }
-
-    .artifact-frame.ratio-landscape {
-      aspect-ratio: 16 / 10;
-      width: 100%;
-      max-height: 100%;
-      border-radius: 10px;
-    }
-
-    .artifact-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .flip-btn {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      z-index: 3;
-      appearance: none;
-      background: rgba(10, 10, 12, 0.82);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .flip-btn:hover {
-      background: rgba(28, 28, 36, 0.95);
-      border-color: var(--accent);
-    }
-
-    .artifact-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .artifact-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .artifact-cat-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .artifact-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: rgba(255, 255, 255, 0.62);
-    }
-
-    .artifact-badge {
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-strong);
-      color: #ffffff;
-    }
-
-    .artifact-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .artifact-desc {
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.74);
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
-    .artifact-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .spec-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .spec-tag {
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.73rem;
-      color: var(--text-muted);
-    }
-
-    .artifact-dl {
-      font-size: 0.78rem;
-      color: var(--text-main);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 1px;
-    }
-
-    .artifact-dl:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    /* 4. 사진 갤러리 (스냅샷) */
-    .section-count-hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .photo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .photo-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .photo-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #18181f;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .photo-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .photo-card:hover .photo-thumb img {
-      transform: scale(1.03);
-    }
-
-    .photo-index-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: rgba(10, 10, 12, 0.72);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.7rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: rgba(255, 255, 255, 0.86);
-      pointer-events: none;
-    }
-
-    .photo-caption {
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* 5. 관련 링크 / 첨부파일 */
-    .link-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .resource-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.88rem;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .resource-link:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-    }
-
-    /* =========================================================
-       다량 카드 전용 컬렉션 모달 (바인더 그리드 + 슬라이드 + 줌)
-       ========================================================= */
-    .deck-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: rgba(7, 7, 10, 0.96);
-      backdrop-filter: blur(14px);
-      display: none;
-      flex-direction: column;
-    }
-
-    .deck-modal.is-open {
-      display: flex;
-    }
-
-    .deck-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 22px;
-      background: rgba(15, 15, 20, 0.92);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .deck-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .deck-modal-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
-
-    .deck-modal-count {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .deck-top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .mode-btn {
-      appearance: none;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 6px 13px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .mode-btn:hover {
-      color: var(--text-main);
-    }
-
-    .mode-btn.is-active {
-      background: rgba(255, 255, 255, 0.13);
-      color: #ffffff;
-    }
-
-    .deck-close-btn {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 6px 14px;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .deck-close-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* 모드 1: 한번에 보기 (바인더 그리드) */
-    .deck-grid-view {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 24px 48px;
-    }
-
-    .deck-grid-view[hidden] {
-      display: none;
-    }
-
-    .binder-toolbar {
-      max-width: 1240px;
-      margin: 0 auto 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .binder-left-tools {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .binder-search {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      min-width: 200px;
-      outline: none;
-    }
-
-    .binder-search:focus {
-      border-color: var(--accent);
-    }
-
-    .density-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 3px;
-    }
-
-    .density-btn {
-      appearance: none;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .density-btn.is-active {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .binder-grid {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-    }
-
-    .binder-grid.density-compact {
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 12px;
-    }
-
-    .binder-grid.density-large {
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .binder-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .binder-item:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .binder-item[hidden] {
-      display: none;
-    }
-
-    .binder-card-thumb {
-      width: 100%;
-      aspect-ratio: 63 / 88;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #16161e;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      position: relative;
-    }
-
-    .binder-card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .binder-item-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.75rem;
-    }
-
-    .binder-item-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--text-muted);
-    }
-
-    .binder-item-rarity {
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-strong);
-      color: #ffffff;
-    }
-
-    .binder-item-name {
-      font-size: 0.82rem;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* 모드 2: 넘겨보기 & 확대해서 보기 (슬라이드 + 줌/팬 뷰어) */
-    .deck-slide-view {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .deck-slide-view[hidden] {
-      display: none;
-    }
-
-    .slide-subbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 22px;
-      background: rgba(18, 18, 24, 0.75);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
-    }
-
-    .slide-card-info {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .slide-counter {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 0.78rem;
-    }
-
-    .slide-zoom-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tool-btn {
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .tool-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-    }
-
-    .tool-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    .zoom-readout {
-      min-width: 52px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .slide-stage-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      cursor: grab;
-    }
-
-    .slide-stage-wrap.is-dragging {
-      cursor: grabbing;
-    }
-
-    .slide-card-mover {
-      height: min(64vh, 560px);
-      aspect-ratio: 63 / 88;
-      max-width: 84vw;
-      transition: transform 0.16s ease-out;
-      will-change: transform;
-    }
-
-    .slide-stage-wrap.is-dragging .slide-card-mover {
-      transition: none;
-    }
-
-    .slide-card-frame {
-      width: 100%;
-      height: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #15151d;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slide-card-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-    }
-
-    .slide-nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 5;
-      appearance: none;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(15, 15, 20, 0.82);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border-strong);
-      color: #ffffff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .slide-nav-arrow:hover:not(:disabled) {
-      background: rgba(32, 32, 42, 0.95);
-      border-color: var(--accent);
-    }
-
-    .slide-nav-arrow:disabled {
-      opacity: 0.25;
-      cursor: default;
-    }
-
-    .slide-nav-prev {
-      left: 18px;
-    }
-
-    .slide-nav-next {
-      right: 18px;
-    }
-
-    .slide-hint {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.73rem;
-      color: rgba(255, 255, 255, 0.45);
-      background: rgba(10, 10, 12, 0.68);
-      padding: 3px 11px;
-      border-radius: 999px;
-      pointer-events: none;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slide-filmstrip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 22px 14px;
-      background: rgba(12, 12, 16, 0.95);
-      border-top: 1px solid var(--border);
-    }
-
-    .film-thumb {
-      flex: 0 0 auto;
-      width: 46px;
-      aspect-ratio: 63 / 88;
-      border-radius: 5px;
-      overflow: hidden;
-      background: #191922;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      opacity: 0.52;
-      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      position: relative;
-    }
-
-    .film-thumb:hover {
-      opacity: 0.85;
-    }
-
-    .film-thumb.is-current {
-      opacity: 1;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .film-thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* =========================================================
-       스냅샷 & 미디어 인터랙티브 라이트박스 (넘기기 · 스와이프 · 확대 · 드래그)
-       ========================================================= */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(7, 7, 10, 0.95);
-      backdrop-filter: blur(12px);
-      display: none;
-      flex-direction: column;
-    }
-
-    .lightbox.is-open {
-      display: flex;
-    }
-
-    .lb-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 20px;
-      background: rgba(14, 14, 19, 0.92);
-      border-bottom: 1px solid var(--border);
-      z-index: 5;
-    }
-
-    .lb-info-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .lb-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lb-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .lb-stage {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      cursor: grab;
-    }
-
-    .lb-stage.is-dragging {
-      cursor: grabbing;
-    }
-
-    .lb-mover {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.18s ease-out;
-      will-change: transform;
-    }
-
-    .lb-stage.is-dragging .lb-mover {
-      transition: none;
-    }
-
-    .lb-mover img {
-      max-width: min(1120px, 88vw);
-      max-height: calc(100vh - 220px);
-      max-height: calc(100dvh - 220px);
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78);
-      pointer-events: none;
-      display: block;
-    }
-
-    .lightbox.is-single .lb-mover img {
-      max-height: calc(100vh - 150px);
-      max-height: calc(100dvh - 150px);
-    }
-
-    .lb-placeholder-box {
-      width: min(560px, 84vw);
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .lb-placeholder-box .media-placeholder {
-      display: flex;
-      font-size: 0.84rem;
-    }
-
-    .lb-footer {
-      background: rgba(12, 12, 16, 0.95);
-      border-top: 1px solid var(--border);
-      z-index: 5;
-    }
-
-    .lb-caption {
-      padding: 10px 20px;
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.86);
-      text-align: center;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lb-caption:empty {
-      display: none;
-    }
-
-    .lb-filmstrip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 8px 20px 14px;
-      justify-content: safe center;
-    }
-
-    .lb-filmstrip[hidden] {
-      display: none;
-    }
-
-    .lb-thumb {
-      flex: 0 0 auto;
-      width: 64px;
-      aspect-ratio: 4 / 3;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #191922;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      opacity: 0.5;
-      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      position: relative;
-    }
-
-    .lb-thumb:hover {
-      opacity: 0.85;
-    }
-
-    .lb-thumb.is-current {
-      opacity: 1;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .lb-thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    @media (max-width: 640px) {
-      .slide-nav-arrow {
-        width: 38px;
-        height: 38px;
-        font-size: 0.95rem;
-      }
-
-      .slide-nav-prev {
-        left: 10px;
-      }
-
-      .slide-nav-next {
-        right: 10px;
-      }
-
-      .lb-topbar {
-        padding: 10px 14px;
-      }
-    }
+      .hero-box.layout-banner .theme-media { aspect-ratio: 16 / 9; }
+      .hero-box.layout-overlay .hero-text { padding: 72px 20px 22px; }
+      .hero-box.layout-poster { grid-template-columns: 1fr; gap: 22px; }
+      .hero-box.layout-poster .theme-media { max-width: 300px; }
+    }
+
+    .media-placeholder { display: none; width: 100%; height: 100%; padding: 14px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-size: 0.75rem; color: var(--text-muted); background: repeating-linear-gradient(-45deg, #121217, #121217 12px, #16161d 12px, #16161d 24px); word-break: break-all; }
+    .media-placeholder strong { color: rgba(255,255,255,0.85); font-weight: 600; letter-spacing: 0.06em; }
+    .video-cover-slate { display: none; width: 100%; height: 100%; padding: 16px; flex-direction: column; align-items: center; justify-content: flex-end; background: radial-gradient(circle at 50% 38%, #222230 0%, #101017 100%); color: rgba(255,255,255,0.58); font-size: 0.72rem; letter-spacing: 0.12em; }
+    .is-missing { cursor: default; }
+    .photo-card .is-missing { cursor: pointer; }
+    .is-missing > .media-placeholder, .is-missing > .video-cover-slate { display: flex; }
+    .is-missing .theme-zoom-badge { display: none; }
+
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 10px; }
+    .accent-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--accent); display: inline-block; }
+    .hero-title { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .hero-summary { color: rgba(255,255,255,0.78); max-width: 740px; }
+
+    .section-block { margin-bottom: 48px; }
+    .section-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .section-heading { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); }
+
+    .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .highlight-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+    .highlight-value { font-size: 0.98rem; font-weight: 500; }
 
     /* 송년회 미니게임 실행 버튼 바 */
-    .minigame-launch-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 16px 20px; margin-bottom: 36px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(19, 19, 24, 0.95) 100%);
-      border: 1px solid var(--border-strong); border-radius: 12px;
-    }
+    .minigame-launch-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; margin-bottom: 36px; background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(19,19,24,0.95) 100%); border: 1px solid var(--border-strong); border-radius: 12px; }
     .minigame-launch-info { display: flex; align-items: center; gap: 12px; }
-    .minigame-launch-icon {
-      width: 36px; height: 36px; border-radius: 9px;
-      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-strong);
-      display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0;
-    }
+    .minigame-launch-icon { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.07); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
     .minigame-launch-label { font-size: 0.92rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
     .minigame-launch-sub { font-size: 0.78rem; color: var(--text-muted); }
     .minigame-btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .minigame-open-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
-      background: var(--surface-alt); border: 1px solid var(--accent); color: #ffffff;
-      text-decoration: none; font-size: 0.84rem; font-weight: 600; cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
-    }
-    .minigame-open-btn:hover {
-      background: rgba(255, 255, 255, 0.1); transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-    }
-    .minigame-open-btn .mg-btn-badge {
-      padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.12);
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+    .minigame-open-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--accent); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease; }
+    .minigame-open-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+    .minigame-open-btn .mg-btn-badge { padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,0.12); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; }
+
+    .results-stack { display: flex; flex-direction: column; gap: 20px; }
+    .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .result-card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.015); }
+    .result-title { font-size: 1.02rem; font-weight: 600; letter-spacing: -0.01em; }
+    .result-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .winner-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; background: rgba(255,255,255,0.06); border: 1px solid var(--border-strong); color: var(--text-main); }
+    .winner-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .mini-tool-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 6px; font-size: 0.78rem; color: var(--text-main); text-decoration: none; background: var(--surface-alt); border: 1px solid var(--border); transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .mini-tool-link:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .table-scroll-wrap { width: 100%; overflow-x: auto; }
+    .result-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .result-table th { text-align: left; padding: 12px 18px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    .result-table td { padding: 13px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.86); }
+    .result-table tbody tr:last-child td { border-bottom: none; }
+    .result-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+    .result-table tbody tr.is-highlight td { background: rgba(255,255,255,0.045); color: #ffffff; font-weight: 600; }
+    .result-table tbody tr.is-highlight td:first-child { box-shadow: inset 3px 0 0 var(--accent); color: var(--accent); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip { appearance: none; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+    .filter-chip:hover { color: var(--text-main); border-color: var(--border-strong); }
+    .filter-chip[aria-pressed="true"] { color: #ffffff; background: rgba(255,255,255,0.1); border-color: var(--accent); }
+    .artifact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .artifact-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .artifact-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .artifact-card[hidden] { display: none; }
+    .artifact-stage { position: relative; height: 270px; padding: 20px; background: radial-gradient(circle at 50% 45%, #1a1a23 0%, #0d0d12 100%); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .artifact-stage.is-stage-missing:not(.is-cardset-stage) { cursor: default; }
+    .artifact-card.is-cardset .artifact-frame { box-shadow: 6px -6px 0 -1px #191923, 6px -6px 0 0 rgba(255,255,255,0.18), 12px -12px 0 -1px #12121a, 12px -12px 0 0 rgba(255,255,255,0.1), 0 12px 28px rgba(0,0,0,0.5); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .artifact-card.is-cardset:hover .artifact-frame { transform: translate(-3px, 3px); }
+    .deck-open-pill { position: absolute; bottom: 12px; right: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; background: rgba(10,10,12,0.88); backdrop-filter: blur(6px); border: 1px solid var(--accent); color: #ffffff; padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; pointer-events: none; }
+    .artifact-frame { position: relative; overflow: hidden; background: #14141b; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 10px 28px rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; }
+    .artifact-frame.ratio-card { aspect-ratio: 63 / 88; height: 100%; max-width: 100%; border-radius: 10px; }
+    .artifact-frame.ratio-square { aspect-ratio: 1 / 1; height: 100%; max-width: 100%; border-radius: 10px; }
+    .artifact-frame.ratio-portrait { aspect-ratio: 3 / 4; height: 100%; max-width: 100%; border-radius: 8px; }
+    .artifact-frame.ratio-landscape { aspect-ratio: 16 / 10; width: 100%; max-height: 100%; border-radius: 10px; }
+    .artifact-frame img { width: 100%; height: 100%; display: block; }
+    .flip-btn { position: absolute; bottom: 12px; right: 12px; z-index: 3; appearance: none; background: rgba(10,10,12,0.82); backdrop-filter: blur(6px); border: 1px solid var(--border-strong); color: var(--text-main); padding: 5px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 500; cursor: pointer; }
+    .flip-btn:hover { background: rgba(28,28,36,0.95); border-color: var(--accent); }
+    .artifact-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .artifact-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .artifact-cat-group { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.04em; }
+    .artifact-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: rgba(255,255,255,0.62); }
+    .artifact-badge { padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong); color: #ffffff; }
+    .artifact-title { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .artifact-desc { font-size: 0.85rem; color: rgba(255,255,255,0.74); margin-bottom: 14px; flex: 1; }
+    .artifact-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+    .spec-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .spec-tag { padding: 3px 8px; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.73rem; color: var(--text-muted); }
+    .artifact-dl { font-size: 0.78rem; color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border-strong); padding-bottom: 1px; }
+    .artifact-dl:hover { border-bottom-color: var(--accent); }
+
+    .gallery-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .section-count-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .gallery-sync-status { margin-bottom: 16px; padding: 12px 16px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); }
+    .gallery-sync-status.is-error { border-color: rgba(225,29,72,0.45); color: #fecdd3; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .photo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .photo-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .photo-card[hidden] { display: none; }
+    .photo-thumb { width: 100%; aspect-ratio: 4 / 3; background: #18181f; overflow: hidden; position: relative; }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .photo-card:hover .photo-thumb img { transform: scale(1.03); }
+    .photo-index-badge { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 2px 8px; border-radius: 5px; background: rgba(10,10,12,0.74); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.14); font-size: 0.7rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: rgba(255,255,255,0.88); pointer-events: none; }
+    .video-provider-badge { position: absolute; top: 10px; right: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 5px; background: rgba(10,10,12,0.82); backdrop-filter: blur(4px); border: 1px solid var(--accent); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; color: #ffffff; pointer-events: none; }
+    .video-play-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3; width: 52px; height: 52px; border-radius: 50%; background: rgba(10,10,12,0.78); backdrop-filter: blur(6px); border: 1.5px solid rgba(255,255,255,0.65); color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.55); transition: transform 0.22s ease, border-color 0.22s ease; pointer-events: none; }
+    .video-play-circle svg { width: 20px; height: 20px; margin-left: 2px; fill: currentColor; }
+    .photo-card:hover .video-play-circle { transform: translate(-50%, -50%) scale(1.08); border-color: var(--accent); }
+    .photo-caption { padding: 12px 14px; font-size: 0.85rem; color: rgba(255,255,255,0.82); }
+
+    .link-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .resource-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); text-decoration: none; font-size: 0.88rem; transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .resource-link:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+
+    /* 다량 카드 바인더 모달 */
+    .deck-modal { position: fixed; inset: 0; z-index: 95; background: rgba(7,7,10,0.96); backdrop-filter: blur(14px); display: none; flex-direction: column; }
+    .deck-modal.is-open { display: flex; }
+    .deck-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; background: rgba(15,15,20,0.92); border-bottom: 1px solid var(--border); }
+    .deck-title-group { display: flex; align-items: baseline; gap: 10px; }
+    .deck-modal-title { font-size: 1.02rem; font-weight: 700; }
+    .deck-modal-count { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .deck-top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .mode-switch { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px; }
+    .mode-btn { appearance: none; background: transparent; border: none; color: var(--text-muted); padding: 6px 13px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .mode-btn:hover { color: var(--text-main); }
+    .mode-btn.is-active { background: rgba(255,255,255,0.13); color: #ffffff; }
+    .deck-close-btn { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--text-main); padding: 6px 14px; border-radius: 7px; font-size: 0.8rem; cursor: pointer; }
+    .deck-close-btn:hover { background: rgba(255,255,255,0.08); }
+    .deck-grid-view { flex: 1; overflow-y: auto; padding: 20px 24px 48px; }
+    .deck-grid-view[hidden], .deck-slide-view[hidden] { display: none; }
+    .binder-toolbar { max-width: 1240px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .binder-left-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .binder-search { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); padding: 7px 12px; border-radius: 7px; font-size: 0.82rem; min-width: 200px; outline: none; }
+    .binder-search:focus { border-color: var(--accent); }
+    .density-group { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 3px; }
+    .density-btn { appearance: none; background: transparent; border: none; color: var(--text-muted); padding: 4px 10px; border-radius: 5px; font-size: 0.76rem; cursor: pointer; }
+    .density-btn.is-active { background: rgba(255,255,255,0.12); color: #ffffff; font-weight: 600; }
+    .binder-grid { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); }
+    .binder-grid.density-compact { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+    .binder-grid.density-large { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+    .binder-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; display: flex; flex-direction: column; gap: 8px; }
+    .binder-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .binder-item[hidden] { display: none; }
+    .binder-card-thumb { width: 100%; aspect-ratio: 63 / 88; border-radius: 8px; overflow: hidden; background: #16161e; border: 1px solid rgba(255,255,255,0.1); position: relative; }
+    .binder-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .binder-item-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; }
+    .binder-item-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text-muted); }
+    .binder-item-rarity { padding: 1px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong); color: #ffffff; }
+    .binder-item-name { font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .deck-slide-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .slide-subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 22px; background: rgba(18,18,24,0.75); border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .slide-card-info, .slide-zoom-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .slide-counter { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 2px 8px; border-radius: 5px; background: rgba(255,255,255,0.08); font-size: 0.78rem; }
+    .tool-btn { appearance: none; display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-main); padding: 5px 11px; border-radius: 6px; font-size: 0.78rem; text-decoration: none; cursor: pointer; user-select: none; }
+    .tool-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--accent); }
+    .tool-btn:disabled { opacity: 0.35; cursor: default; }
+    .tool-btn[hidden] { display: none; }
+    .zoom-readout { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--text-muted); }
+    .slide-stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+    .slide-stage-wrap.is-dragging { cursor: grabbing; }
+    .slide-card-mover { height: min(64vh, 560px); aspect-ratio: 63 / 88; max-width: 84vw; transition: transform 0.16s ease-out; will-change: transform; }
+    .slide-stage-wrap.is-dragging .slide-card-mover { transition: none; }
+    .slide-card-frame { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: #15151d; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 20px 55px rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; }
+    .slide-card-frame img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+    .slide-nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; appearance: none; width: 46px; height: 46px; border-radius: 50%; background: rgba(15,15,20,0.82); backdrop-filter: blur(6px); border: 1px solid var(--border-strong); color: #ffffff; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .slide-nav-arrow:hover:not(:disabled) { background: rgba(32,32,42,0.95); border-color: var(--accent); }
+    .slide-nav-arrow:disabled { opacity: 0.25; cursor: default; }
+    .slide-nav-arrow[hidden] { display: none; }
+    .slide-nav-prev { left: 18px; }
+    .slide-nav-next { right: 18px; }
+    .slide-hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 0.73rem; color: rgba(255,255,255,0.45); background: rgba(10,10,12,0.68); padding: 3px 11px; border-radius: 999px; pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+    .slide-filmstrip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 22px 14px; background: rgba(12,12,16,0.95); border-top: 1px solid var(--border); }
+    .film-thumb { flex: 0 0 auto; width: 46px; aspect-ratio: 63 / 88; border-radius: 5px; overflow: hidden; background: #191922; border: 1px solid var(--border); cursor: pointer; opacity: 0.52; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; position: relative; }
+    .film-thumb:hover { opacity: 0.85; }
+    .film-thumb.is-current { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); transform: translateY(-2px); }
+    .film-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* 스냅샷 & 동영상 인터랙티브 라이트박스 */
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(7,7,10,0.95); backdrop-filter: blur(12px); display: none; flex-direction: column; }
+    .lightbox.is-open { display: flex; }
+    .lb-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px; background: rgba(14,14,19,0.92); border-bottom: 1px solid var(--border); z-index: 5; }
+    .lb-info-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lb-title { font-size: 0.9rem; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-controls, .lb-zoom-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .lb-zoom-group[hidden] { display: none; }
+    .lb-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+    .lb-stage.is-video-slide { cursor: default; }
+    .lb-stage.is-dragging { cursor: grabbing; }
+    .lb-mover { display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease-out; will-change: transform; }
+    .lb-stage.is-dragging .lb-mover { transition: none; }
+    .lb-mover img { max-width: min(1120px, 88vw); max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.78); pointer-events: none; display: block; }
+    .lightbox.is-single .lb-mover img { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+    .lb-video-wrap { width: min(1000px, 82vw); aspect-ratio: 16 / 9; max-height: calc(100vh - 225px); max-height: calc(100dvh - 225px); background: #050507; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 22px 65px rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; position: relative; }
+    .lb-video-wrap[hidden], .lb-placeholder-box[hidden], .lb-filmstrip[hidden] { display: none; }
+    .lb-video-wrap.is-vertical { width: auto; height: min(68vh, 620px); height: min(68dvh, 620px); max-width: 82vw; aspect-ratio: 9 / 16; }
+    .lb-video-wrap iframe, .lb-video-wrap video { width: 100%; height: 100%; border: 0; display: block; background: #000000; }
+    .lb-video-sample-guide { padding: 28px; text-align: center; max-width: 520px; color: rgba(255,255,255,0.82); font-size: 0.86rem; line-height: 1.65; }
+    .lb-video-sample-guide strong { display: block; font-size: 1rem; color: #ffffff; margin-bottom: 10px; }
+    .lb-video-sample-guide code { display: inline-block; margin-top: 10px; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.07); border: 1px solid var(--border); font-size: 0.76rem; color: #f3e5ab; word-break: break-all; }
+    .lb-placeholder-box { width: min(560px, 84vw); aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--border-strong); box-shadow: 0 20px 60px rgba(0,0,0,0.7); overflow: hidden; pointer-events: none; }
+    .lb-placeholder-box .media-placeholder { display: flex; font-size: 0.84rem; }
+    .lb-footer { background: rgba(12,12,16,0.95); border-top: 1px solid var(--border); z-index: 5; }
+    .lb-caption { padding: 10px 20px; font-size: 0.88rem; color: rgba(255,255,255,0.86); text-align: center; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+    .lb-caption:empty { display: none; }
+    .lb-filmstrip { display: flex; gap: 8px; overflow-x: auto; padding: 8px 20px 14px; justify-content: safe center; }
+    .lb-thumb { flex: 0 0 auto; width: 64px; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #191922; border: 1px solid var(--border); cursor: pointer; opacity: 0.52; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; position: relative; }
+    .lb-thumb:hover { opacity: 0.85; }
+    .lb-thumb.is-current { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); transform: translateY(-2px); }
+    .lb-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .lb-thumb-play { position: absolute; bottom: 3px; right: 3px; z-index: 2; padding: 1px 4px; border-radius: 3px; background: rgba(10,10,12,0.85); border: 1px solid rgba(255,255,255,0.3); color: #ffffff; font-size: 0.58rem; line-height: 1.1; }
+
+    @media (max-width: 640px) {
+      .slide-nav-arrow { width: 38px; height: 38px; font-size: 0.95rem; }
+      .slide-nav-prev { left: 8px; }
+      .slide-nav-next { right: 8px; }
+      .lb-topbar { padding: 10px 14px; }
+      .lb-video-wrap { width: 86vw; }
     }
   </style>
 </head>
@@ -1663,7 +287,6 @@
     <div id="panelContainer"></div>
   </main>
 
-  <!-- 다량 카드 컬렉션 전용 뷰어 모달 (한번에 보기 + 넘겨보기 + 확대 보기) -->
   <div class="deck-modal" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
     <div class="deck-topbar">
       <div class="deck-title-group">
@@ -1678,8 +301,6 @@
         <button type="button" class="deck-close-btn" id="deckCloseBtn">닫기 (ESC)</button>
       </div>
     </div>
-
-    <!-- [모드 1] 한번에 보기 (바인더 그리드) -->
     <div class="deck-grid-view" id="deckGridView">
       <div class="binder-toolbar">
         <div class="binder-left-tools">
@@ -1694,8 +315,6 @@
       </div>
       <div class="binder-grid" id="binderGrid"></div>
     </div>
-
-    <!-- [모드 2] 넘겨보기 및 확대해서 보기 (슬라이드 + 줌) -->
     <div class="deck-slide-view" id="deckSlideView" hidden>
       <div class="slide-subbar">
         <div class="slide-card-info">
@@ -1711,27 +330,21 @@
           <button type="button" class="tool-btn" id="zoomResetBtn">100% 초기화</button>
         </div>
       </div>
-
       <div class="slide-stage-wrap" id="slideStageWrap">
         <button type="button" class="slide-nav-arrow slide-nav-prev" id="slidePrevBtn" aria-label="이전 카드">◀</button>
         <div class="slide-card-mover" id="slideCardMover">
           <div class="slide-card-frame" id="slideCardFrame">
             <img id="slideCardImg" src="" alt="">
-            <div class="media-placeholder">
-              <strong id="slidePhTitle">CARD</strong>
-              <span id="slidePhPath"></span>
-            </div>
+            <div class="media-placeholder"><strong id="slidePhTitle">CARD</strong><span id="slidePhPath"></span></div>
           </div>
         </div>
         <button type="button" class="slide-nav-arrow slide-nav-next" id="slideNextBtn" aria-label="다음 카드">▶</button>
         <div class="slide-hint">휠·더블클릭(핀치)으로 확대 / 확대 상태에서 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기</div>
       </div>
-
       <div class="slide-filmstrip" id="slideFilmstrip"></div>
     </div>
   </div>
 
-  <!-- 스냅샷 & 이미지 인터랙티브 라이트박스 (방향키 · 좌우밀기 · 확대 · 드래그) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbGroupTitle">
     <div class="lb-topbar">
       <div class="lb-info-group">
@@ -1739,269 +352,57 @@
         <span class="lb-title" id="lbGroupTitle">Gallery</span>
       </div>
       <div class="lb-controls">
-        <button type="button" class="tool-btn" id="lbZoomOutBtn" aria-label="축소">－</button>
-        <span class="zoom-readout" id="lbZoomReadout">100%</span>
-        <button type="button" class="tool-btn" id="lbZoomInBtn" aria-label="확대">＋</button>
-        <button type="button" class="tool-btn" id="lbZoomResetBtn">100% 초기화</button>
+        <div class="lb-zoom-group" id="lbZoomGroup">
+          <button type="button" class="tool-btn" id="lbZoomOutBtn" aria-label="축소">－</button>
+          <span class="zoom-readout" id="lbZoomReadout">100%</span>
+          <button type="button" class="tool-btn" id="lbZoomInBtn" aria-label="확대">＋</button>
+          <button type="button" class="tool-btn" id="lbZoomResetBtn">100% 초기화</button>
+        </div>
+        <a class="tool-btn" id="lbExternalBtn" href="#" target="_blank" rel="noopener" hidden><span>새 탭에서 열기</span><span aria-hidden="true">↗</span></a>
         <button type="button" class="deck-close-btn" id="lightboxClose">닫기 (ESC)</button>
       </div>
     </div>
-
     <div class="lb-stage" id="lightboxStage">
-      <button type="button" class="slide-nav-arrow slide-nav-prev" id="lbPrevBtn" aria-label="이전 스냅샷">◀</button>
+      <button type="button" class="slide-nav-arrow slide-nav-prev" id="lbPrevBtn" aria-label="이전 항목">◀</button>
       <div class="lb-mover" id="lightboxMover">
         <img id="lightboxImg" src="" alt="">
+        <div class="lb-video-wrap" id="lightboxVideoWrap" hidden></div>
         <div class="lb-placeholder-box" id="lightboxPlaceholder" hidden>
-          <div class="media-placeholder">
-            <strong id="lbPhTitle">SNAPSHOT</strong>
-            <span id="lbPhPath"></span>
-          </div>
+          <div class="media-placeholder"><strong id="lbPhTitle">SNAPSHOT</strong><span id="lbPhPath"></span></div>
         </div>
       </div>
-      <button type="button" class="slide-nav-arrow slide-nav-next" id="lbNextBtn" aria-label="다음 스냅샷">▶</button>
+      <button type="button" class="slide-nav-arrow slide-nav-next" id="lbNextBtn" aria-label="다음 항목">▶</button>
       <div class="slide-hint" id="lbHint">휠·더블클릭(핀치)으로 확대 / 확대 시 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기</div>
     </div>
-
     <div class="lb-footer">
       <p class="lb-caption" id="lightboxCaption"></p>
       <div class="lb-filmstrip" id="lightboxFilmstrip"></div>
     </div>
   </div>
 
-  <!-- 외부 데이터 로드 상태 및 문법 오류 감지 -->
   <script>
-    window.__dataDiag = {
-      primaryLoaded: false,
-      primaryFailed: false,
-      errors: []
-    };
-
+    window.__dataDiag = { primaryLoaded: false, primaryFailed: false, errors: [] };
     window.addEventListener('error', function (e) {
-      const file = e.filename || '';
-      if (!file || file.indexOf('archive-data.js') !== -1) {
-        const lineInfo = e.lineno ? ' (줄 번호: ' + e.lineno + ')' : '';
-        window.__dataDiag.errors.push((e.message || '문법 오류') + lineInfo);
+      const f = e.filename || '';
+      if (!f || f.indexOf('archive-data.js') !== -1) {
+        window.__dataDiag.errors.push((e.message || '문법 오류') + (e.lineno ? ' (줄 번호: ' + e.lineno + ')' : ''));
       }
     });
   </script>
-
-  <!-- 1차 시도: ./data/archive-data.js -->
-  <script
-    src="./data/archive-data.js"
-    onload="window.__dataDiag.primaryLoaded = true;"
-    onerror="window.__dataDiag.primaryFailed = true;"
-  ></script>
+  <script src="./data/archive-data.js" onload="window.__dataDiag.primaryLoaded = true;" onerror="window.__dataDiag.primaryFailed = true;"></script>
 
   <script>
-    // 별도 data/archive-data.js 없이 이 HTML 파일 하나로만 운영하려면 true로 변경하세요.
     const USE_INLINE_DATA_ONLY = false;
-
     const FALLBACK_DEFAULT_TAB = 'latest';
     const FALLBACK_ARCHIVE_DATA = [
+      { id: '2024', tabLabel: '1st year-end(2024)', accentColor: '#ffffff', title: '1st Year-End Gathering', date: '2024. 12.', summary: '외부 data/archive-data.js 연결 전 기본 데이터입니다.', highlights: [], miniGames: [], gameResults: [], artifacts: [], photos: [], links: [] },
+      { id: '2025', tabLabel: '2nd year-end(2025)', accentColor: '#d4af37', title: '2nd Year-End Gathering', date: '2025. 12.', summary: '외부 data/archive-data.js 연결 전 기본 데이터입니다.', highlights: [], miniGames: [], gameResults: [], artifacts: [], photos: [], links: [] },
       {
-        id: '2024',
-        tabLabel: '1st year-end(2024)',
-        accentColor: '#ffffff',
-        themeImage: {
-          src: './assets/2024/theme.webp',
-          alt: '2024 첫 번째 송년회 메인 테마',
-          layout: 'banner',
-          fit: 'cover',
-          position: 'center'
-        },
-        title: '1st Year-End Gathering',
-        date: '2024. 12.',
-        location: '장소 정보 입력',
-        summary: '첫 번째 송년회 모임의 전체 분위기나 간단한 한 줄 요약을 적는 영역입니다.',
-        highlights: [
-          { label: '진행 프로그램', value: '오프닝 토크 및 연말 미니게임' },
-          { label: '하이라이트', value: '첫 송년회 기념 시상 및 단체 촬영' }
-        ],
-        gameResults: [
-          {
-            title: '연말 종합 미니게임 결과',
-            subtitle: '라운드 합산 점수 기준',
-            winner: 'Player A',
-            columns: ['순위', '참가자', '합산 점수', '비고'],
-            rows: [
-              ['1위', 'Player A', '28 pt', '초대 우승'],
-              ['2위', 'Player B', '24 pt', '-'],
-              ['3위', 'Player C', '21 pt', '-']
-            ]
-          }
-        ],
-        artifacts: [
-          {
-            title: '1st 송년회 기념 티켓',
-            category: '기념 굿즈',
-            badge: '1ST EDITION',
-            code: '2024-01',
-            ratio: 'landscape',
-            src: './assets/2024/artifacts/ticket-front.webp',
-            backSrc: './assets/2024/artifacts/ticket-back.webp',
-            description: '첫 연말 모임 참석자에게 배부된 양면 기념 티켓 그래픽입니다.',
-            specs: ['가로형 티켓', '양면 인쇄', '참석자 전원 배포']
-          }
-        ],
-        photos: [
-          { src: './assets/2024/photo-01.webp', caption: '2024 모임 스냅샷 1' },
-          { src: './assets/2024/photo-02.webp', caption: '2024 모임 스냅샷 2' }
-        ],
-        links: []
-      },
-      {
-        id: '2025',
-        tabLabel: '2nd year-end(2025)',
-        accentColor: '#d4af37',
-        themeImage: {
-          src: './assets/2025/theme.webp',
-          alt: '2025 두 번째 송년회 메인 테마',
-          layout: 'overlay',
-          fit: 'cover',
-          position: 'center'
-        },
-        title: '2nd Year-End Gathering',
-        date: '2025. 12.',
-        location: '장소 정보 입력',
-        summary: '두 번째 송년회 모임 요약 및 이벤트·제작물 기록을 작성하는 영역입니다.',
-        highlights: [
-          { label: '진행 프로그램', value: '팀 대항전 및 경품 추첨 이벤트' },
-          { label: '기념 굿즈 / 자료', value: '2025 커스텀 카드 세트 및 스페셜 프로모 카드 배포' }
-        ],
-        gameResults: [
-          {
-            title: '팀 대항 매치 결과표',
-            subtitle: '총 3라운드 승점 합산',
-            winner: 'TEAM GOLD',
-            columns: ['순위', '팀명', '1R', '2R', '3R', '총점'],
-            rows: [
-              { highlight: true, cells: ['1위', 'TEAM GOLD', '10', '15', '20', '45 pt'] },
-              ['2위', 'TEAM BLACK', '15', '10', '12', '37 pt']
-            ]
-          }
-        ],
-        artifacts: [
-          {
-            title: '2025 스페셜 프로모 카드 세트',
-            category: '프로모 카드',
-            badge: '4 CARDS',
-            code: 'PROMO-2025',
-            ratio: 'card',
-            src: './assets/2025/promos/promo-gold.webp',
-            description: '파일명이 일련번호가 아닌 여러 장의 프로모 카드를 개별 지정해 바인더로 묶은 예시입니다.',
-            specs: ['63 × 88mm', '총 4종', '바인더 · 슬라이드 · 줌 지원'],
-            cardSet: {
-              commonBackSrc: './assets/2025/promos/back.webp',
-              cards: [
-                { src: './assets/2025/promos/promo-gold.webp',     code: 'PR-01', name: '골드 엠블럼 프로모',      rarity: 'PROMO' },
-                { src: './assets/2025/promos/promo-crimson.webp',  code: 'PR-02', name: '크림슨 크레스트 프로모',   rarity: 'SAR' },
-                { src: './assets/2025/promos/promo-obsidian.webp', code: 'PR-03', name: '옵시디언 아트워크 프로모', rarity: 'SR' },
-                { src: './assets/2025/promos/promo-silver.webp',   code: 'PR-04', name: '실버 아카이브 프로모',    rarity: 'AR' }
-              ]
-            }
-          }
-        ],
-        photos: [
-          { src: './assets/2025/photo-01.webp', caption: '2025 모임 스냅샷 1' },
-          { src: './assets/2025/photo-02.webp', caption: '2025 모임 스냅샷 2' }
-        ],
-        links: []
-      },
-      {
-        id: '2026',
-        tabLabel: '3rd year-end(2026)',
-        accentColor: '#e11d48',
-        themeImage: {
-          src: './assets/2026/theme.webp',
-          alt: '2026 세 번째 송년회 메인 포스터',
-          layout: 'poster',
-          fit: 'cover',
-          position: 'center'
-        },
-        title: '3rd Year-End Gathering',
-        date: '2026. 12.',
-        location: '장소 정보 입력',
-        summary: '세 번째 송년회 모임의 게임 스코어 기록과 정규 카드 컬렉션, 스페셜 프로모 카드 세트, 패키지 제작물을 아카이빙하는 영역입니다.',
-        highlights: [
-          { label: '메인 이벤트', value: '포인트 스코어 매치 및 카드 교환전' },
-          { label: '배포 제작물', value: '정규 카드 컬렉션 · 스페셜 프로모 세트 · 타워 패키지 · ID 카드' }
-        ],
-        gameResults: [
-          {
-            title: '메인 포인트 매치 최종 결과',
-            subtitle: '일반 카드(3점) · 특별 카드(5점) 교환 내역 및 최종 획득 점수 기준',
-            winner: 'Player 01',
-            columns: ['순위', '참가자', '총 획득 점수', '일반 카드 (3pt)', '특별 카드 (5pt)', '비고'],
-            rows: [
-              { highlight: true, cells: ['1위', 'Player 01', '43 pt', '4장', '6장', '최고 득점 우승'] },
-              ['2위', 'Player 02', '38 pt', '6장', '4장', '-'],
-              ['3위', 'Player 03', '34 pt', '3장', '5장', '-']
-            ]
-          }
-        ],
-        artifacts: [
-          {
-            title: '2026 송년회 정규 카드 컬렉션',
-            category: '카드',
-            badge: '24 CARDS',
-            code: 'SET-2026',
-            ratio: 'card',
-            src: './assets/2026/cards/001.webp',
-            description: '송년회 메인 카드 팩에 수록된 전체 정규 카드 컬렉션입니다.',
-            specs: ['63 × 88mm', '총 24종', '바인더 · 슬라이드 · 300% 줌'],
-            cardSet: {
-              folder: './assets/2026/cards',
-              count: 24,
-              pad: 3,
-              ext: 'webp',
-              commonBackSrc: './assets/2026/cards/back.webp',
-              metaByNumber: {
-                1: { code: 'COL-001', name: '오프닝 키 비주얼 카드', rarity: 'SAR' },
-                2: { code: 'COL-002', name: '메인 컬렉션 카드 A',   rarity: 'SR' },
-                3: { code: 'COL-003', name: '메인 컬렉션 카드 B',   rarity: 'SR' },
-                4: { code: 'COL-004', name: '이벤트 일러스트 카드', rarity: 'AR' }
-              }
-            }
-          },
-          {
-            title: '2026 스페셜 프로모션 카드 세트',
-            category: '프로모 카드',
-            badge: '8 CARDS',
-            code: 'PROMO-2026',
-            ratio: 'card',
-            src: './assets/2026/promos/001.webp',
-            description: '별도 프로모 팩 및 스페셜 에디션으로 제작된 프로모션 카드 모음입니다.',
-            specs: ['63 × 88mm', '총 8종', '전용 뒷면 적용', '바인더 · 슬라이드 · 300% 줌'],
-            cardSet: {
-              folder: './assets/2026/promos',
-              count: 8,
-              pad: 3,
-              ext: 'webp',
-              commonBackSrc: './assets/2026/promos/back.webp',
-              metaByNumber: {
-                1: { code: 'PR-001', name: '스페셜 프로모 카드 01', rarity: 'PROMO' },
-                2: { code: 'PR-002', name: '스페셜 에디션 프로모 02', rarity: 'SAR' },
-                3: { code: 'PR-003', name: '스페셜 프로모 카드 03', rarity: 'SR' }
-              }
-            }
-          },
-          {
-            title: '부스터 타워 패키지 박스',
-            category: '패키지',
-            badge: 'PACKAGE',
-            code: 'PKG-2026',
-            ratio: 'square',
-            src: './assets/2026/artifacts/package-box.webp',
-            description: '카드 팩 수납 및 현장 개봉 이벤트를 위해 설계한 전용 박스 패키지입니다.',
-            specs: ['커스텀 전개도', '상단 지퍼 개봉형']
-          }
-        ],
-        photos: [
-          { src: './assets/2026/photo-01.webp', caption: '2026 모임 스냅샷 1' },
-          { src: './assets/2026/photo-02.webp', caption: '2026 모임 스냅샷 2' },
-          { src: './assets/2026/photo-03.webp', caption: '2026 모임 스냅샷 3' }
-        ],
-        links: []
+        id: '2026', tabLabel: '3rd year-end(2026)', accentColor: '#e11d48', title: '3rd Year-End Gathering', date: '2026. 12.',
+        summary: '외부 data/archive-data.js 연결 전 기본 데이터입니다.',
+        highlights: [],
+        miniGames: [{ title: '1라운드 — 슬라이드 스피드 퀴즈', buttonLabel: '1라운드 슬라이드 퀴즈 시작', badge: 'ROUND 1', timerSec: 5, slideSet: { folder: './assets/2026/minigames/round1', totalSlides: 12, introSlides: 2, mode: 'qa-pair', prefix: '슬라이드', pad: 0, ext: 'webp' } }],
+        gameResults: [], artifacts: [], photos: [], links: []
       }
     ];
 
@@ -2009,8 +410,6 @@
     const panelContainerEl = document.getElementById('panelContainer');
     const diagnosticBannerEl = document.getElementById('diagnosticBanner');
     const diagnosticTextEl = document.getElementById('diagnosticText');
-
-    // 다량 카드 모달 DOM
     const deckModalEl = document.getElementById('deckModal');
     const deckModalTitleEl = document.getElementById('deckModalTitle');
     const deckModalCountEl = document.getElementById('deckModalCount');
@@ -2021,7 +420,6 @@
     const binderSearchInput = document.getElementById('binderSearchInput');
     const binderRarityBar = document.getElementById('binderRarityBar');
     const binderGrid = document.getElementById('binderGrid');
-
     const slideCounterEl = document.getElementById('slideCounter');
     const slideCardNameEl = document.getElementById('slideCardName');
     const slideCardRarityEl = document.getElementById('slideCardRarity');
@@ -2040,17 +438,19 @@
     const slideNextBtn = document.getElementById('slideNextBtn');
     const slideFilmstrip = document.getElementById('slideFilmstrip');
 
-    // 스냅샷 & 미디어 인터랙티브 라이트박스 DOM
     const lightboxEl = document.getElementById('lightbox');
     const lbCounterEl = document.getElementById('lbCounter');
     const lbGroupTitleEl = document.getElementById('lbGroupTitle');
+    const lbZoomGroupEl = document.getElementById('lbZoomGroup');
     const lbZoomOutBtn = document.getElementById('lbZoomOutBtn');
     const lbZoomReadoutEl = document.getElementById('lbZoomReadout');
     const lbZoomInBtn = document.getElementById('lbZoomInBtn');
     const lbZoomResetBtn = document.getElementById('lbZoomResetBtn');
+    const lbExternalBtn = document.getElementById('lbExternalBtn');
     const lightboxStage = document.getElementById('lightboxStage');
     const lightboxMover = document.getElementById('lightboxMover');
     const lightboxImgEl = document.getElementById('lightboxImg');
+    const lightboxVideoWrap = document.getElementById('lightboxVideoWrap');
     const lightboxPlaceholderEl = document.getElementById('lightboxPlaceholder');
     const lbPhTitleEl = document.getElementById('lbPhTitle');
     const lbPhPathEl = document.getElementById('lbPhPath');
@@ -2060,437 +460,429 @@
     const lightboxCaptionEl = document.getElementById('lightboxCaption');
     const lightboxFilmstrip = document.getElementById('lightboxFilmstrip');
 
-    let activeDataset = [];
-    let activeDefaultTab = 'latest';
+    let activeDataset = [], activeDefaultTab = 'latest', currentActiveTabId = '';
+    const driveFolderCache = new Map();
 
-    // 다량 카드 바인더 뷰어 상태
-    const deckState = {
-      isOpen: false,
-      mode: 'grid',
-      title: '',
-      cards: [],
-      currentIndex: 0,
-      isBack: false,
-      zoom: 1,
-      panX: 0,
-      panY: 0,
-      swipeOffsetX: 0,
-      rarityFilter: 'ALL',
-      searchQuery: '',
-      pointers: new Map(),
-      dragging: false,
-      pinching: false,
-      pinchStartDist: 0,
-      pinchStartZoom: 1,
-      startX: 0,
-      startY: 0,
-      originPanX: 0,
-      originPanY: 0
-    };
-
-    // 스냅샷 & 이미지 라이트박스 상태
-    const lbState = {
-      isOpen: false,
-      groupTitle: 'Gallery',
-      items: [],
-      index: 0,
-      zoom: 1,
-      panX: 0,
-      panY: 0,
-      swipeOffsetX: 0,
-      pointers: new Map(),
-      dragging: false,
-      pinching: false,
-      pinchStartDist: 0,
-      pinchStartZoom: 1,
-      startX: 0,
-      startY: 0,
-      originPanX: 0,
-      originPanY: 0,
-      movedDist: 0,
-      downOnBackdrop: false,
-      lastTapTime: 0,
-      lastTapX: 0,
-      lastTapY: 0
-    };
+    const deckState = { isOpen: false, mode: 'grid', title: '', cards: [], currentIndex: 0, isBack: false, zoom: 1, panX: 0, panY: 0, swipeOffsetX: 0, rarityFilter: 'ALL', searchQuery: '', pointers: new Map(), dragging: false, pinching: false, pinchStartDist: 0, pinchStartZoom: 1, startX: 0, startY: 0, originPanX: 0, originPanY: 0 };
+    const lbState = { isOpen: false, groupTitle: 'Gallery', items: [], index: 0, zoom: 1, panX: 0, panY: 0, swipeOffsetX: 0, pointers: new Map(), dragging: false, pinching: false, pinchStartDist: 0, pinchStartZoom: 1, startX: 0, startY: 0, originPanX: 0, originPanY: 0, movedDist: 0, downOnBackdrop: false, lastTapTime: 0, lastTapX: 0, lastTapY: 0 };
 
     function escapeHtml(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
-    function syncBodyScrollLock() {
-      document.body.style.overflow = (deckState.isOpen || lbState.isOpen) ? 'hidden' : '';
-    }
-
+    function syncBodyScrollLock() { document.body.style.overflow = (deckState.isOpen || lbState.isOpen) ? 'hidden' : ''; }
     function showDiagnostic(title, detail, isError = false) {
       diagnosticTextEl.innerHTML = `<strong>${escapeHtml(title)}</strong><span>${escapeHtml(detail)}</span>`;
       diagnosticBannerEl.classList.toggle('is-error', isError);
       diagnosticBannerEl.classList.add('is-visible');
     }
-
-    document.getElementById('diagnosticClose').addEventListener('click', () => {
-      diagnosticBannerEl.classList.remove('is-visible');
-    });
+    document.getElementById('diagnosticClose').addEventListener('click', () => diagnosticBannerEl.classList.remove('is-visible'));
 
     function normalizeThemeImage(theme, fallbackAlt) {
       if (!theme) return null;
-      if (typeof theme === 'string') {
-        return { src: theme, alt: fallbackAlt, layout: 'banner', fit: 'cover', position: 'center' };
-      }
+      if (typeof theme === 'string') return { src: theme, alt: fallbackAlt, layout: 'banner', fit: 'cover', position: 'center' };
       if (!theme.src) return null;
-      const validLayouts = ['banner', 'overlay', 'poster'];
-      return {
-        src: theme.src,
-        alt: theme.alt || fallbackAlt,
-        layout: validLayouts.includes(theme.layout) ? theme.layout : 'banner',
-        fit: theme.fit === 'contain' ? 'contain' : 'cover',
-        position: theme.position || 'center'
-      };
+      const valid = ['banner', 'overlay', 'poster'];
+      return { src: theme.src, alt: theme.alt || fallbackAlt, layout: valid.includes(theme.layout) ? theme.layout : 'banner', fit: theme.fit === 'contain' ? 'contain' : 'cover', position: theme.position || 'center' };
+    }
+    function normalizeRatio(ratio) { return ['card', 'square', 'landscape', 'portrait'].includes(ratio) ? ratio : 'square'; }
+
+    function extractDriveId(urlOrId = '') {
+      const str = String(urlOrId).trim();
+      const m = str.match(/\/file\/d\/([^/?#]+)/) || str.match(/\/folders\/([^/?#]+)/) || str.match(/[?&]id=([^&#]+)/);
+      if (m) return m[1];
+      return /^[a-zA-Z0-9_-]{18,}$/.test(str) ? str : '';
     }
 
-    function normalizeRatio(ratio) {
-      const valid = ['card', 'square', 'landscape', 'portrait'];
-      return valid.includes(ratio) ? ratio : 'square';
-    }
+    function parseMediaItem(raw, fallbackIdx = 0) {
+      const obj = typeof raw === 'string' ? { src: raw, caption: '' } : raw;
+      if (!obj || !obj.src) return null;
+      const src = String(obj.src).trim(), caption = obj.caption !== undefined ? obj.caption : '', customThumb = obj.thumb || obj.poster || '';
+      let ratio = obj.ratio || '16:9';
 
-    // 스냅샷 목록 생성 (기존 photos 배열 + 선택형 photoSet 폴더 자동 매핑 모두 지원)
-    function resolvePhotos(data) {
-      const list = [];
-      if (Array.isArray(data.photos)) {
-        data.photos.forEach((p, i) => {
-          if (!p) return;
-          if (typeof p === 'string') {
-            list.push({ src: p, caption: `스냅샷 ${i + 1}` });
-          } else if (p.src) {
-            list.push({ src: p.src, caption: p.caption || '' });
-          }
-        });
+      if (obj.type === 'image' && (/drive\.google\.com/i.test(src) || /^[a-zA-Z0-9_-]{18,}$/.test(src))) {
+        const id = extractDriveId(src), isSample = !id || /^SAMPLE_|파일_?ID|사진_?ID|YOUR_/i.test(id);
+        return {
+          kind: 'image', isVideo: false, isSample, driveId: id,
+          src: isSample ? src : `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w2000`,
+          fallbackSrc: isSample ? '' : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w2000`,
+          thumb: customThumb || (isSample ? '' : `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`),
+          thumbFallback: isSample ? '' : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w800`,
+          externalUrl: isSample ? '' : `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`, caption
+        };
       }
-      if (data.photoSet && Number(data.photoSet.count) > 0) {
-        const ps = data.photoSet;
-        const count = Number(ps.count);
-        const start = ps.start !== undefined ? Number(ps.start) : 1;
-        const pad = ps.pad !== undefined ? Number(ps.pad) : 2;
-        const folder = String(ps.folder || '').replace(/\/$/, '');
-        const prefix = ps.prefix !== undefined ? ps.prefix : 'photo-';
-        const ext = String(ps.ext || 'webp').replace(/^\./, '');
-        const captions = ps.captionsByNumber || {};
+      if (obj.type !== 'image' && (obj.type === 'drive' || /drive\.google\.com/i.test(src))) {
+        const id = extractDriveId(src), isSample = !id || /^SAMPLE_|파일_?ID|영상_?ID|YOUR_/i.test(id);
+        return {
+          kind: 'drive', isVideo: true, isSample, driveId: id, src,
+          embedUrl: isSample ? '' : `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`,
+          externalUrl: isSample ? '' : `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`,
+          thumb: customThumb || (isSample ? '' : `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`),
+          thumbFallback: isSample ? '' : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w800`,
+          caption, ratio, providerLabel: 'DRIVE VIDEO'
+        };
+      }
+      if (obj.type === 'youtube' || /youtu\.be\/|youtube\.com\//i.test(src)) {
+        const mShort = src.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/i);
+        const mAny = mShort || src.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i) || src.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]+)/i) || src.match(/[?&]v=([a-zA-Z0-9_-]+)/i);
+        const ytId = mAny ? mAny[1] : '', isShorts = Boolean(mShort);
+        if (!obj.ratio && isShorts) ratio = '9:16';
+        const isSample = !ytId || /^SAMPLE_|VIDEO_?ID|YOUR_/i.test(ytId);
+        return {
+          kind: 'youtube', isVideo: true, isSample, ytId, src,
+          embedUrl: isSample ? '' : `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&playsinline=1`,
+          externalUrl: isSample ? '' : `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`,
+          thumb: customThumb || (isSample ? '' : `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`),
+          caption, ratio, providerLabel: isShorts ? 'SHORTS' : 'YOUTUBE'
+        };
+      }
+      if (obj.type === 'video' || /\.(mp4|webm|ogg|mov|m4v)(\?.*|#.*)?$/i.test(src)) {
+        return { kind: 'video', isVideo: true, isSample: false, src, embedUrl: src, externalUrl: src, thumb: customThumb || '', caption, ratio, providerLabel: 'VIDEO' };
+      }
+      return { kind: 'image', isVideo: false, isSample: false, src, thumb: customThumb || src, caption };
+    }
+
+    function parsePhotoSetLinks(ps, startOffset = 0) {
+      const results = [], defaultDriveType = (ps.defaultType === 'video' || ps.defaultType === 'drive') ? 'drive' : 'image';
+      const defaultCap = ps.defaultCaption || '', captionsMap = ps.captionsByNumber || {}, rawLines = [];
+      if (typeof ps.bulkLinks === 'string' && ps.bulkLinks.trim()) {
+        ps.bulkLinks.split(/\r?\n/).forEach(l => { const t = l.trim(); if (t && !t.startsWith('//') && !t.startsWith('#')) rawLines.push(t); });
+      }
+      if (Array.isArray(ps.links)) ps.links.forEach(e => { if (e) rawLines.push(e); });
+
+      rawLines.forEach((entry, idx) => {
+        const seq = idx + 1;
+        if (typeof entry === 'object') {
+          const itemType = entry.type || (/drive\.google\.com/i.test(entry.src || '') ? defaultDriveType : undefined);
+          const p = parseMediaItem({ ...entry, type: itemType, caption: entry.caption !== undefined ? entry.caption : (captionsMap[seq] || (defaultCap ? `${defaultCap} ${seq}` : '')) }, startOffset + idx);
+          if (p) results.push(p);
+          return;
+        }
+        let line = String(entry).trim(), explicitType = '', explicitRatio = ps.ratio || '';
+        const tagMatch = line.match(/^\[(video|영상|세로영상|drive|image|사진)(?::([0-9]+:[0-9]+|vertical))?\]\s*/i);
+        if (tagMatch) {
+          const w = tagMatch[1].toLowerCase(), r = tagMatch[2] || '';
+          line = line.slice(tagMatch[0].length).trim();
+          if (w === 'image' || w === '사진') explicitType = 'image';
+          else {
+            explicitType = /drive\.google\.com/i.test(line) ? 'drive' : 'video';
+            if (w === '세로영상' || r === 'vertical' || r === '9:16') explicitRatio = '9:16';
+            else if (r) explicitRatio = r;
+          }
+        }
+        let urlPart = line, inlineCap = '';
+        const pipe = line.indexOf('|');
+        if (pipe !== -1) { urlPart = line.slice(0, pipe).trim(); inlineCap = line.slice(pipe + 1).trim(); }
+        if (!urlPart) return;
+        const finalType = explicitType || (/drive\.google\.com/i.test(urlPart) ? defaultDriveType : '');
+        const p = parseMediaItem({ src: urlPart, type: finalType || undefined, ratio: explicitRatio || undefined, caption: inlineCap || captionsMap[seq] || (defaultCap ? `${defaultCap} ${seq}` : '') }, startOffset + idx);
+        if (p) results.push(p);
+      });
+      return results;
+    }
+
+    function isPhotoSetBlock(e) {
+      return Boolean(e && typeof e === 'object' && !Array.isArray(e) && (Number(e.count) > 0 || e.bulkLinks || Array.isArray(e.links) || e.driveFolderUrl || e.driveFolderId));
+    }
+
+    function collectAllPhotoSetTasks(data) {
+      const tasks = [], topSets = !data.photoSet ? [] : (Array.isArray(data.photoSet) ? data.photoSet : [data.photoSet]);
+      topSets.forEach((ps, idx) => { if (isPhotoSetBlock(ps)) tasks.push({ ps, key: `${data.id}::top-${idx}` }); });
+      if (Array.isArray(data.photos)) data.photos.forEach((p, idx) => { if (isPhotoSetBlock(p)) tasks.push({ ps: p, key: `${data.id}::inline-${idx}` }); });
+      return tasks;
+    }
+
+    function expandSinglePhotoSet(ps, blockKey, list) {
+      if (!ps) return;
+      if (Number(ps.count) > 0) {
+        const count = Number(ps.count), start = ps.start !== undefined ? Number(ps.start) : 1, pad = ps.pad !== undefined ? Number(ps.pad) : 2;
+        const folder = String(ps.folder || '').replace(/\/$/, ''), prefix = ps.prefix !== undefined ? ps.prefix : 'photo-', ext = String(ps.ext || 'webp').replace(/^\./, ''), caps = ps.captionsByNumber || {};
         for (let i = 0; i < count; i++) {
-          const num = start + i;
-          const numStr = pad > 0 ? String(num).padStart(pad, '0') : String(num);
-          list.push({
-            src: `${folder}/${prefix}${numStr}.${ext}`,
-            caption: captions[num] || captions[numStr] || (ps.defaultCaption ? `${ps.defaultCaption} ${num}` : '')
-          });
+          const num = start + i, numStr = pad > 0 ? String(num).padStart(pad, '0') : String(num);
+          const p = parseMediaItem({ src: `${folder}/${prefix}${numStr}.${ext}`, caption: caps[num] || caps[numStr] || (ps.defaultCaption ? `${ps.defaultCaption} ${num}` : '') }, list.length);
+          if (p) list.push(p);
         }
       }
+      if (ps.bulkLinks || Array.isArray(ps.links)) parsePhotoSetLinks(ps, list.length).forEach(it => list.push(it));
+      const folderId = extractDriveId(ps.driveFolderUrl || ps.driveFolderId || '');
+      if (folderId) {
+        const cached = driveFolderCache.get(`${blockKey}::${folderId}`);
+        if (Array.isArray(cached)) cached.forEach(it => list.push(it));
+      }
+    }
+
+    function resolvePhotos(data) {
+      const list = [], topSets = !data.photoSet ? [] : (Array.isArray(data.photoSet) ? data.photoSet : [data.photoSet]);
+      topSets.forEach((ps, idx) => { if (isPhotoSetBlock(ps) && (ps.position === 'before' || ps.position === 'first')) expandSinglePhotoSet(ps, `${data.id}::top-${idx}`, list); });
+      if (Array.isArray(data.photos)) {
+        data.photos.forEach((p, idx) => {
+          if (isPhotoSetBlock(p)) expandSinglePhotoSet(p, `${data.id}::inline-${idx}`, list);
+          else { const parsed = parseMediaItem(p, list.length); if (parsed) list.push(parsed); }
+        });
+      }
+      topSets.forEach((ps, idx) => { if (isPhotoSetBlock(ps) && ps.position !== 'before' && ps.position !== 'first') expandSinglePhotoSet(ps, `${data.id}::top-${idx}`, list); });
       return list;
     }
 
-    // 다량 카드 목록 생성 (자동 번호 매핑 + 개별 cards 배열 지원)
+    function hasPendingDriveFolder(data) {
+      return collectAllPhotoSetTasks(data).some(({ ps, key }) => {
+        const fid = extractDriveId(ps.driveFolderUrl || ps.driveFolderId || '');
+        return fid && !/^SAMPLE_|폴더_?ID|YOUR_/i.test(fid) && (ps.gasWebAppUrl || ps.driveApiKey) && !driveFolderCache.has(`${key}::${fid}`);
+      });
+    }
+
+    async function loadDriveFolderPhotoSets(data) {
+      const pending = [];
+      collectAllPhotoSetTasks(data).forEach(({ ps, key }) => {
+        const fid = extractDriveId(ps.driveFolderUrl || ps.driveFolderId || '');
+        if (!fid || /^SAMPLE_|폴더_?ID|YOUR_/i.test(fid) || (!ps.gasWebAppUrl && !ps.driveApiKey)) return;
+        const cacheKey = `${key}::${fid}`;
+        if (!driveFolderCache.has(cacheKey)) pending.push({ ps, fid, cacheKey });
+      });
+      if (!pending.length) return;
+      const statusBox = document.getElementById('gallerySyncStatus');
+      if (statusBox) { statusBox.hidden = false; statusBox.classList.remove('is-error'); statusBox.textContent = '구글 드라이브 공유 폴더에서 사진·동영상 목록을 불러오는 중입니다...'; }
+
+      let hasError = '';
+      for (const { ps, fid, cacheKey } of pending) {
+        try {
+          let files = [];
+          if (ps.gasWebAppUrl) {
+            const sep = ps.gasWebAppUrl.indexOf('?') === -1 ? '?' : '&';
+            const res = await fetch(`${ps.gasWebAppUrl}${sep}folderId=${encodeURIComponent(fid)}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (json.error) throw new Error(json.error);
+            files = Array.isArray(json.files) ? json.files : [];
+          } else if (ps.driveApiKey) {
+            const q = encodeURIComponent(`'${fid}' in parents and trashed = false`);
+            const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=${encodeURIComponent('files(id,name,mimeType,videoMediaMetadata)')}&orderBy=name&pageSize=200&key=${encodeURIComponent(ps.driveApiKey)}`);
+            if (!res.ok) throw new Error(`Drive API HTTP ${res.status}`);
+            const json = await res.json();
+            files = Array.isArray(json.files) ? json.files : [];
+          }
+          const mapped = [];
+          files.forEach((f, idx) => {
+            const mime = String(f.mimeType || '').toLowerCase(), isImg = mime.startsWith('image/'), isVid = mime.startsWith('video/');
+            if (!isImg && !isVid) return;
+            const caption = ps.useFileNameAsCaption ? String(f.name || '').replace(/\.[^.]+$/, '') : (ps.defaultCaption ? `${ps.defaultCaption} ${idx + 1}` : '');
+            let ratio = ps.ratio || '16:9';
+            if (isVid && f.videoMediaMetadata && f.videoMediaMetadata.height > f.videoMediaMetadata.width) ratio = '9:16';
+            const p = parseMediaItem({ src: `https://drive.google.com/file/d/${f.id}/view`, type: isImg ? 'image' : 'drive', ratio, caption }, idx);
+            if (p) mapped.push(p);
+          });
+          driveFolderCache.set(cacheKey, mapped);
+        } catch (err) { hasError = (err && err.message) ? err.message : '폴더 조회 실패'; }
+      }
+      if (currentActiveTabId !== data.id) return;
+      if (hasError) {
+        const st = document.getElementById('gallerySyncStatus');
+        if (st) { st.hidden = false; st.classList.add('is-error'); st.textContent = `구글 드라이브 폴더 동기화 오류: ${hasError}`; }
+      } else renderPanel(data.id);
+    }
+
     function resolveCardSet(cardSet) {
       if (!cardSet) return [];
       const commonBack = cardSet.commonBackSrc || '';
-
       if (Array.isArray(cardSet.cards) && cardSet.cards.length > 0) {
         return cardSet.cards.map((c, i) => {
           const numStr = String(i + 1).padStart(3, '0');
-          return {
-            index: i,
-            numLabel: numStr,
-            code: c.code || `NO. ${numStr}`,
-            name: c.name || `Card #${numStr}`,
-            rarity: c.rarity || '',
-            src: c.src || '',
-            backSrc: c.backSrc !== undefined ? c.backSrc : commonBack
-          };
+          return { index: i, numLabel: numStr, code: c.code || `NO. ${numStr}`, name: c.name || `Card #${numStr}`, rarity: c.rarity || '', src: c.src || '', backSrc: c.backSrc !== undefined ? c.backSrc : commonBack };
         });
       }
-
       const count = Number(cardSet.count) || 0;
       if (count <= 0) return [];
-
-      const pad = cardSet.pad !== undefined ? Number(cardSet.pad) : 3;
-      const start = cardSet.start !== undefined ? Number(cardSet.start) : 1;
-      const folder = String(cardSet.folder || '').replace(/\/$/, '');
-      const prefix = cardSet.prefix || '';
-      const ext = String(cardSet.ext || 'webp').replace(/^\./, '');
-      const metaMap = cardSet.metaByNumber || {};
-
+      const pad = cardSet.pad !== undefined ? Number(cardSet.pad) : 3, start = cardSet.start !== undefined ? Number(cardSet.start) : 1;
+      const folder = String(cardSet.folder || '').replace(/\/$/, ''), prefix = cardSet.prefix || '', ext = String(cardSet.ext || 'webp').replace(/^\./, ''), metaMap = cardSet.metaByNumber || {};
       const list = [];
       for (let i = 0; i < count; i++) {
-        const num = start + i;
-        const numStr = pad > 0 ? String(num).padStart(pad, '0') : String(num);
-        const meta = metaMap[num] || metaMap[numStr] || {};
-        list.push({
-          index: i,
-          numLabel: numStr,
-          code: meta.code || `NO. ${numStr}`,
-          name: meta.name || `Card #${numStr}`,
-          rarity: meta.rarity || '',
-          src: meta.src || `${folder}/${prefix}${numStr}.${ext}`,
-          backSrc: meta.backSrc !== undefined ? meta.backSrc : commonBack
-        });
+        const num = start + i, numStr = pad > 0 ? String(num).padStart(pad, '0') : String(num), meta = metaMap[num] || metaMap[numStr] || {};
+        list.push({ index: i, numLabel: numStr, code: meta.code || `NO. ${numStr}`, name: meta.name || `Card #${numStr}`, rarity: meta.rarity || '', src: meta.src || `${folder}/${prefix}${numStr}.${ext}`, backSrc: meta.backSrc !== undefined ? meta.backSrc : commonBack });
       }
       return list;
     }
 
     function getInitialTabId() {
       const hashId = window.location.hash.replace('#', '');
-      if (activeDataset.some(item => item.id === hashId)) return hashId;
+      if (activeDataset.some(it => it.id === hashId)) return hashId;
       if (activeDefaultTab === 'first') return activeDataset[0].id;
       if (activeDefaultTab === 'latest') return activeDataset[activeDataset.length - 1].id;
-      return activeDataset.some(item => item.id === activeDefaultTab)
-        ? activeDefaultTab
-        : activeDataset[activeDataset.length - 1].id;
+      return activeDataset.some(it => it.id === activeDefaultTab) ? activeDefaultTab : activeDataset[activeDataset.length - 1].id;
     }
 
     function bindManagedImage(img) {
       const wrapper = img.closest('.theme-media, .photo-thumb, .artifact-frame, .binder-card-thumb');
       const stage = img.closest('.artifact-stage');
-
-      const markLoaded = () => {
-        img.style.display = 'block';
-        if (wrapper) wrapper.classList.remove('is-missing');
-        if (stage) stage.classList.remove('is-stage-missing');
-      };
-
+      const markLoaded = () => { img.style.display = 'block'; if (wrapper) wrapper.classList.remove('is-missing'); if (stage) stage.classList.remove('is-stage-missing'); };
       const markMissing = () => {
-        img.style.display = 'none';
-        if (wrapper) wrapper.classList.add('is-missing');
-        if (stage) stage.classList.add('is-stage-missing');
+        const altSrc = img.dataset.fallbackSrc;
+        if (altSrc && !img.dataset.retried) { img.dataset.retried = '1'; img.src = altSrc; return; }
+        img.style.display = 'none'; if (wrapper) wrapper.classList.add('is-missing'); if (stage) stage.classList.add('is-stage-missing');
       };
-
+      if (!img.getAttribute('src')) { markMissing(); return; }
       img.addEventListener('load', markLoaded);
       img.addEventListener('error', markMissing);
-
-      if (img.complete) {
-        if (img.naturalWidth === 0) markMissing();
-        else markLoaded();
-      }
+      if (img.complete) { if (img.naturalWidth === 0) markMissing(); else markLoaded(); }
     }
 
     function getPointerDistance(map) {
       const pts = Array.from(map.values());
-      if (pts.length < 2) return 0;
-      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      return pts.length < 2 ? 0 : Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
     }
 
-    /* =========================================================
-       스냅샷 & 미디어 인터랙티브 라이트박스 로직
-       (방향키 · 좌우밀기 스와이프 · 최대 400% 확대 · 드래그 이동)
-       ========================================================= */
-    function openLightbox(itemsOrSrc, startIndexOrCaption = 0, groupTitle = 'Gallery') {
-      let items = [];
-      let startIndex = 0;
+    /* 라이트박스 (스냅샷 확대·드래그·스와이프 + 구글 드라이브/유튜브 동영상 재생) */
+    function stopLightboxVideo() {
+      const vid = lightboxVideoWrap.querySelector('video');
+      if (vid) { try { vid.pause(); } catch (_) {} }
+      lightboxVideoWrap.innerHTML = ''; lightboxVideoWrap.hidden = true; lightboxVideoWrap.classList.remove('is-vertical');
+    }
 
+    function openLightbox(itemsOrSrc, startIndexOrCaption = 0, groupTitle = 'Gallery') {
+      let items = [], startIndex = 0;
       if (typeof itemsOrSrc === 'string') {
-        items = [{ src: itemsOrSrc, caption: typeof startIndexOrCaption === 'string' ? startIndexOrCaption : '' }];
-        startIndex = 0;
+        const p = parseMediaItem({ src: itemsOrSrc, caption: typeof startIndexOrCaption === 'string' ? startIndexOrCaption : '' }, 0);
+        if (p) items = [p];
       } else if (Array.isArray(itemsOrSrc)) {
-        items = itemsOrSrc.filter(it => it && it.src);
+        items = itemsOrSrc.map((it, i) => (it && it.kind) ? it : parseMediaItem(it, i)).filter(Boolean);
         startIndex = Number(startIndexOrCaption) || 0;
       }
-
       if (!items.length) return;
-
-      lbState.isOpen = true;
-      lbState.groupTitle = groupTitle;
-      lbState.items = items;
+      lbState.isOpen = true; lbState.groupTitle = groupTitle; lbState.items = items;
       lbState.index = Math.min(items.length - 1, Math.max(0, startIndex));
-      lbState.pointers.clear();
-      lbState.dragging = false;
-      lbState.pinching = false;
+      lbState.pointers.clear(); lbState.dragging = false; lbState.pinching = false;
 
       const isSingle = items.length <= 1;
       lightboxEl.classList.toggle('is-single', isSingle);
-      lbPrevBtn.hidden = isSingle;
-      lbNextBtn.hidden = isSingle;
-      lightboxFilmstrip.hidden = isSingle;
+      lbPrevBtn.hidden = isSingle; lbNextBtn.hidden = isSingle; lightboxFilmstrip.hidden = isSingle;
       lbGroupTitleEl.textContent = groupTitle;
-      lbHintEl.textContent = isSingle
-        ? '휠·더블클릭(핀치)으로 확대 / 확대 상태에서 드래그하여 이동'
-        : '휠·더블클릭(핀치)으로 확대 / 확대 시 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기';
-
-      renderLbFilmstrip();
-      resetLbZoom();
-      updateLbView();
-
-      lightboxEl.classList.add('is-open');
-      syncBodyScrollLock();
+      renderLbFilmstrip(); resetLbZoom(); updateLbView();
+      lightboxEl.classList.add('is-open'); syncBodyScrollLock();
     }
 
     function closeLightbox() {
-      lbState.isOpen = false;
-      lbState.pointers.clear();
-      lbState.dragging = false;
-      lbState.pinching = false;
-      lightboxStage.classList.remove('is-dragging');
-      lightboxEl.classList.remove('is-open');
-      lightboxImgEl.removeAttribute('src');
-      syncBodyScrollLock();
+      stopLightboxVideo(); lbState.isOpen = false; lbState.pointers.clear(); lbState.dragging = false; lbState.pinching = false;
+      lightboxStage.classList.remove('is-dragging', 'is-video-slide'); lightboxEl.classList.remove('is-open');
+      lightboxImgEl.removeAttribute('src'); syncBodyScrollLock();
     }
 
     function renderLbFilmstrip() {
-      if (lbState.items.length <= 1) {
-        lightboxFilmstrip.innerHTML = '';
-        return;
-      }
+      if (lbState.items.length <= 1) { lightboxFilmstrip.innerHTML = ''; return; }
       lightboxFilmstrip.innerHTML = lbState.items.map((item, idx) => {
-        const numStr = String(idx + 1).padStart(2, '0');
-        return `
-          <button type="button" class="lb-thumb" data-lb-idx="${idx}" title="${escapeHtml(item.caption || ('스냅샷 ' + (idx + 1)))}">
-            <span>${numStr}</span>
-            <img src="${escapeHtml(item.src)}" alt="" loading="lazy" onerror="this.remove()">
-          </button>
-        `;
+        const thumbSrc = item.thumb || (!item.isVideo ? item.src : '');
+        return `<button type="button" class="lb-thumb" data-lb-idx="${idx}" title="${escapeHtml(item.caption || ('항목 ' + (idx + 1)))}">
+          <span>${String(idx + 1).padStart(2, '0')}</span>
+          ${thumbSrc ? `<img src="${escapeHtml(thumbSrc)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          ${item.isVideo ? `<span class="lb-thumb-play">▶</span>` : ''}
+        </button>`;
       }).join('');
     }
 
     function applyLbTransform() {
-      const tx = lbState.panX + lbState.swipeOffsetX;
-      const ty = lbState.panY;
-      lightboxMover.style.transform = `translate(${tx}px, ${ty}px) scale(${lbState.zoom})`;
+      lightboxMover.style.transform = `translate(${lbState.panX + lbState.swipeOffsetX}px, ${lbState.panY}px) scale(${lbState.zoom})`;
       lbZoomReadoutEl.textContent = `${Math.round(lbState.zoom * 100)}%`;
-      lbZoomOutBtn.disabled = lbState.zoom <= 1;
-      lbZoomInBtn.disabled = lbState.zoom >= 4;
+      lbZoomOutBtn.disabled = lbState.zoom <= 1; lbZoomInBtn.disabled = lbState.zoom >= 4;
     }
 
     function setLbZoom(nextZoom) {
-      const clamped = Math.min(4, Math.max(1, Math.round(nextZoom * 100) / 100));
-      lbState.zoom = clamped;
+      const cur = lbState.items[lbState.index];
+      if (cur && cur.isVideo) return;
+      lbState.zoom = Math.min(4, Math.max(1, Math.round(nextZoom * 100) / 100));
       lbState.swipeOffsetX = 0;
-      if (clamped === 1) {
-        lbState.panX = 0;
-        lbState.panY = 0;
-      }
+      if (lbState.zoom === 1) { lbState.panX = 0; lbState.panY = 0; }
       applyLbTransform();
     }
-
-    function resetLbZoom() {
-      lbState.zoom = 1;
-      lbState.panX = 0;
-      lbState.panY = 0;
-      lbState.swipeOffsetX = 0;
-      applyLbTransform();
-    }
+    function resetLbZoom() { lbState.zoom = 1; lbState.panX = 0; lbState.panY = 0; lbState.swipeOffsetX = 0; applyLbTransform(); }
 
     function updateLbView() {
       const item = lbState.items[lbState.index];
       if (!item) return;
-
-      const total = lbState.items.length;
+      stopLightboxVideo();
+      const total = lbState.items.length, isSingle = total <= 1;
       lbCounterEl.textContent = `${lbState.index + 1} / ${total}`;
       lightboxCaptionEl.textContent = item.caption || '';
+      lbPrevBtn.disabled = lbState.index <= 0; lbNextBtn.disabled = lbState.index >= total - 1;
 
-      lbPrevBtn.disabled = lbState.index <= 0;
-      lbNextBtn.disabled = lbState.index >= total - 1;
+      if (item.externalUrl && !item.isSample) { lbExternalBtn.href = item.externalUrl; lbExternalBtn.hidden = false; }
+      else lbExternalBtn.hidden = true;
 
-      lbPhTitleEl.textContent = item.caption || `SNAPSHOT #${lbState.index + 1}`;
-      lbPhPathEl.textContent = item.src;
-
-      lightboxPlaceholderEl.hidden = true;
-      lightboxImgEl.style.display = 'block';
-      lightboxImgEl.alt = item.caption || '';
-      lightboxImgEl.src = item.src;
-
+      if (item.isVideo) {
+        lightboxStage.classList.add('is-video-slide'); lbZoomGroupEl.hidden = true;
+        lightboxImgEl.style.display = 'none'; lightboxImgEl.removeAttribute('src'); lightboxPlaceholderEl.hidden = true;
+        lightboxVideoWrap.classList.toggle('is-vertical', item.ratio === '9:16' || item.ratio === 'vertical');
+        lightboxVideoWrap.hidden = false;
+        if (item.isSample) {
+          lightboxVideoWrap.innerHTML = `<div class="lb-video-sample-guide"><strong>외부 링크 동영상 슬롯 예시</strong><p>구글 드라이브 공유 링크('링크가 있는 모든 사용자')를 <code>src</code>에 넣으면 내장 플레이어가 실행됩니다.</p><code>${escapeHtml(item.src)}</code></div>`;
+        } else if (item.kind === 'drive' || item.kind === 'youtube') {
+          lightboxVideoWrap.innerHTML = `<iframe src="${escapeHtml(item.embedUrl)}" title="${escapeHtml(item.caption || 'Video')}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          lightboxVideoWrap.innerHTML = `<video src="${escapeHtml(item.embedUrl)}" ${item.thumb ? `poster="${escapeHtml(item.thumb)}"` : ''} controls playsinline preload="metadata"></video>`;
+        }
+        lbHintEl.textContent = isSingle ? '재생이 제한될 경우 상단 [새 탭에서 열기 ↗]를 눌러주세요' : '좌우 버튼(◀·▶)·방향키·하단 썸네일로 이동 / 재생 제한 시 [새 탭에서 열기 ↗]';
+      } else {
+        lightboxStage.classList.remove('is-video-slide'); lbZoomGroupEl.hidden = false;
+        lbPhTitleEl.textContent = item.caption || `SNAPSHOT #${lbState.index + 1}`;
+        lbPhPathEl.textContent = item.src;
+        lightboxPlaceholderEl.hidden = true;
+        delete lightboxImgEl.dataset.retried;
+        lightboxImgEl.dataset.fallbackSrc = item.fallbackSrc || '';
+        lightboxImgEl.style.display = 'block'; lightboxImgEl.alt = item.caption || ''; lightboxImgEl.src = item.src;
+        lbHintEl.textContent = isSingle ? '휠·더블클릭(핀치)으로 확대 / 확대 시 드래그 이동' : '휠·더블클릭(핀치)으로 확대 / 확대 시 드래그 이동 / 좌우 밀기·방향키(←·→)로 넘기기';
+      }
       lightboxFilmstrip.querySelectorAll('.lb-thumb').forEach((btn, idx) => {
         const active = idx === lbState.index;
         btn.classList.toggle('is-current', active);
-        if (active) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+        if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
     }
 
     lightboxImgEl.addEventListener('load', () => {
-      lightboxImgEl.style.display = 'block';
-      lightboxPlaceholderEl.hidden = true;
+      const cur = lbState.items[lbState.index];
+      if (cur && !cur.isVideo) { lightboxImgEl.style.display = 'block'; lightboxPlaceholderEl.hidden = true; }
     });
-
     lightboxImgEl.addEventListener('error', () => {
-      if (!lbState.isOpen) return;
-      lightboxImgEl.style.display = 'none';
-      lightboxPlaceholderEl.hidden = false;
+      const cur = lbState.items[lbState.index];
+      if (!lbState.isOpen || !cur || cur.isVideo) return;
+      const altSrc = lightboxImgEl.dataset.fallbackSrc;
+      if (altSrc && !lightboxImgEl.dataset.retried) { lightboxImgEl.dataset.retried = '1'; lightboxImgEl.src = altSrc; return; }
+      lightboxImgEl.style.display = 'none'; lightboxPlaceholderEl.hidden = false;
     });
 
     function goLbAt(nextIdx) {
-      if (nextIdx < 0 || nextIdx >= lbState.items.length) {
-        lbState.swipeOffsetX = 0;
-        applyLbTransform();
-        return;
-      }
-      lbState.index = nextIdx;
-      resetLbZoom();
-      updateLbView();
+      if (nextIdx < 0 || nextIdx >= lbState.items.length) { lbState.swipeOffsetX = 0; applyLbTransform(); return; }
+      lbState.index = nextIdx; resetLbZoom(); updateLbView();
     }
 
-    // 라이트박스 상단/하단 버튼 컨트롤
     document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
     lbZoomInBtn.addEventListener('click', () => setLbZoom(lbState.zoom + 0.5));
     lbZoomOutBtn.addEventListener('click', () => setLbZoom(lbState.zoom - 0.5));
     lbZoomResetBtn.addEventListener('click', resetLbZoom);
-
-    lbPrevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goLbAt(lbState.index - 1);
-    });
-
-    lbNextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goLbAt(lbState.index + 1);
-    });
-
-    lightboxFilmstrip.addEventListener('click', (e) => {
-      const btn = e.target.closest('.lb-thumb');
-      if (!btn) return;
-      goLbAt(Number(btn.dataset.lbIdx));
-    });
-
-    // 마우스 휠 확대·축소 (100% ~ 400%)
+    lbPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); goLbAt(lbState.index - 1); });
+    lbNextBtn.addEventListener('click', (e) => { e.stopPropagation(); goLbAt(lbState.index + 1); });
+    lightboxFilmstrip.addEventListener('click', (e) => { const b = e.target.closest('.lb-thumb'); if (b) goLbAt(Number(b.dataset.lbIdx)); });
     lightboxStage.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.25 : -0.25;
-      setLbZoom(lbState.zoom + delta);
+      const cur = lbState.items[lbState.index];
+      if (cur && cur.isVideo) return;
+      e.preventDefault(); setLbZoom(lbState.zoom + (e.deltaY < 0 ? 0.25 : -0.25));
     }, { passive: false });
-
-    // 데스크톱 더블클릭 200% 확대 토글
     lightboxStage.addEventListener('dblclick', (e) => {
-      if (e.target.closest('button')) return;
-      if (Date.now() - lbState.lastTapTime < 350) return;
+      const cur = lbState.items[lbState.index];
+      if ((cur && cur.isVideo) || e.target.closest('button, video, iframe') || Date.now() - lbState.lastTapTime < 350) return;
       setLbZoom(lbState.zoom > 1 ? 1 : 2);
     });
 
-    // 포인터 제스처: 1배율 좌우밀기(스와이프) + 확대 상태 드래그 이동 + 모바일 두 손가락 핀치 줌
     lightboxStage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-
+      if (e.target.closest('button, video, iframe')) return;
+      const cur = lbState.items[lbState.index], isVid = Boolean(cur && cur.isVideo);
       lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       lightboxStage.setPointerCapture(e.pointerId);
-
       if (lbState.pointers.size === 1) {
-        lbState.downOnBackdrop = (e.target === lightboxStage);
-        lbState.movedDist = 0;
-        lbState.dragging = true;
-        lbState.pinching = false;
-        lbState.startX = e.clientX;
-        lbState.startY = e.clientY;
-        lbState.originPanX = lbState.panX;
-        lbState.originPanY = lbState.panY;
-        lbState.swipeOffsetX = 0;
+        lbState.downOnBackdrop = (e.target === lightboxStage); lbState.movedDist = 0;
+        lbState.dragging = true; lbState.pinching = false;
+        lbState.startX = e.clientX; lbState.startY = e.clientY;
+        lbState.originPanX = lbState.panX; lbState.originPanY = lbState.panY; lbState.swipeOffsetX = 0;
         lightboxStage.classList.add('is-dragging');
-      } else if (lbState.pointers.size === 2) {
-        lbState.downOnBackdrop = false;
-        lbState.movedDist = 999;
-        lbState.dragging = false;
-        lbState.pinching = true;
-        lbState.swipeOffsetX = 0;
-        lbState.pinchStartDist = getPointerDistance(lbState.pointers);
-        lbState.pinchStartZoom = lbState.zoom;
+      } else if (lbState.pointers.size === 2 && !isVid) {
+        lbState.downOnBackdrop = false; lbState.movedDist = 999; lbState.dragging = false; lbState.pinching = true;
+        lbState.swipeOffsetX = 0; lbState.pinchStartDist = getPointerDistance(lbState.pointers); lbState.pinchStartZoom = lbState.zoom;
         lightboxStage.classList.add('is-dragging');
       }
     });
@@ -2498,497 +890,227 @@
     lightboxStage.addEventListener('pointermove', (e) => {
       if (!lbState.pointers.has(e.pointerId)) return;
       lbState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      if (lbState.pinching && lbState.pointers.size >= 2) {
-        const dist = getPointerDistance(lbState.pointers);
-        if (lbState.pinchStartDist > 0) {
-          setLbZoom(lbState.pinchStartZoom * (dist / lbState.pinchStartDist));
-        }
+      const cur = lbState.items[lbState.index], isVid = Boolean(cur && cur.isVideo);
+      if (!isVid && lbState.pinching && lbState.pointers.size >= 2) {
+        const d = getPointerDistance(lbState.pointers);
+        if (lbState.pinchStartDist > 0) setLbZoom(lbState.pinchStartZoom * (d / lbState.pinchStartDist));
         return;
       }
-
       if (!lbState.dragging || lbState.pointers.size !== 1) return;
-
-      const dx = e.clientX - lbState.startX;
-      const dy = e.clientY - lbState.startY;
+      const dx = e.clientX - lbState.startX, dy = e.clientY - lbState.startY;
       lbState.movedDist = Math.max(lbState.movedDist, Math.hypot(dx, dy));
-
-      if (lbState.zoom > 1) {
-        lbState.panX = lbState.originPanX + dx;
-        lbState.panY = lbState.originPanY + dy;
-        applyLbTransform();
-      } else if (lbState.items.length > 1) {
-        const atEdge = (lbState.index === 0 && dx > 0) || (lbState.index === lbState.items.length - 1 && dx < 0);
-        lbState.swipeOffsetX = atEdge ? dx * 0.25 : dx;
-        applyLbTransform();
+      if (!isVid && lbState.zoom > 1) { lbState.panX = lbState.originPanX + dx; lbState.panY = lbState.originPanY + dy; applyLbTransform(); }
+      else if (lbState.items.length > 1) {
+        const edge = (lbState.index === 0 && dx > 0) || (lbState.index === lbState.items.length - 1 && dx < 0);
+        lbState.swipeOffsetX = edge ? dx * 0.25 : dx; applyLbTransform();
       }
     });
 
     function finishLbPointer(e) {
       if (!lbState.pointers.has(e.pointerId)) return;
       lbState.pointers.delete(e.pointerId);
-
-      // 두 손가락 핀치 중 한 손가락만 뗀 경우 자연스럽게 드래그 기준점 갱신
+      const cur = lbState.items[lbState.index], isVid = Boolean(cur && cur.isVideo);
       if (lbState.pointers.size === 1) {
         const rem = lbState.pointers.values().next().value;
-        lbState.pinching = false;
-        lbState.dragging = true;
-        lbState.startX = rem.x;
-        lbState.startY = rem.y;
-        lbState.originPanX = lbState.panX;
-        lbState.originPanY = lbState.panY;
-        return;
+        lbState.pinching = false; lbState.dragging = true; lbState.startX = rem.x; lbState.startY = rem.y;
+        lbState.originPanX = lbState.panX; lbState.originPanY = lbState.panY; return;
       }
-
       if (lbState.pointers.size === 0) {
         const wasDragging = lbState.dragging;
-        lbState.dragging = false;
-        lbState.pinching = false;
-        lightboxStage.classList.remove('is-dragging');
-
-        // 1배율 좌우밀기 스와이프 판정
+        lbState.dragging = false; lbState.pinching = false; lightboxStage.classList.remove('is-dragging');
         if (wasDragging && lbState.zoom === 1 && e.type === 'pointerup') {
-          const dx = e.clientX - lbState.startX;
-          const dy = Math.abs(e.clientY - lbState.startY);
+          const dx = e.clientX - lbState.startX, dy = Math.abs(e.clientY - lbState.startY);
           lbState.swipeOffsetX = 0;
-
           if (lbState.items.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > dy) {
-            if (dx < 0 && lbState.index < lbState.items.length - 1) {
-              goLbAt(lbState.index + 1);
-              return;
-            }
-            if (dx > 0 && lbState.index > 0) {
-              goLbAt(lbState.index - 1);
-              return;
-            }
+            if (dx < 0 && lbState.index < lbState.items.length - 1) { goLbAt(lbState.index + 1); return; }
+            if (dx > 0 && lbState.index > 0) { goLbAt(lbState.index - 1); return; }
           }
           applyLbTransform();
-        } else {
-          lbState.swipeOffsetX = 0;
-          applyLbTransform();
-        }
-
-        // 모바일 터치 더블탭 확대/축소 및 빈 배경 탭 닫기 처리
+        } else { lbState.swipeOffsetX = 0; applyLbTransform(); }
         if (e.type === 'pointerup' && lbState.movedDist < 8) {
-          if (e.pointerType === 'touch' && !lbState.downOnBackdrop) {
-            const now = Date.now();
-            const nearPrev = Math.hypot(e.clientX - lbState.lastTapX, e.clientY - lbState.lastTapY) < 32;
-            if (now - lbState.lastTapTime < 280 && nearPrev) {
-              setLbZoom(lbState.zoom > 1 ? 1 : 2);
-              lbState.lastTapTime = now;
-              return;
-            }
-            lbState.lastTapTime = now;
-            lbState.lastTapX = e.clientX;
-            lbState.lastTapY = e.clientY;
-          } else if (lbState.downOnBackdrop && lbState.zoom === 1) {
-            closeLightbox();
-          }
+          if (!isVid && e.pointerType === 'touch' && !lbState.downOnBackdrop) {
+            const now = Date.now(), near = Math.hypot(e.clientX - lbState.lastTapX, e.clientY - lbState.lastTapY) < 32;
+            if (now - lbState.lastTapTime < 280 && near) { setLbZoom(lbState.zoom > 1 ? 1 : 2); lbState.lastTapTime = now; return; }
+            lbState.lastTapTime = now; lbState.lastTapX = e.clientX; lbState.lastTapY = e.clientY;
+          } else if (lbState.downOnBackdrop && lbState.zoom === 1) closeLightbox();
         }
       }
     }
-
     lightboxStage.addEventListener('pointerup', finishLbPointer);
     lightboxStage.addEventListener('pointercancel', finishLbPointer);
 
-    /* =========================================================
-       다량 카드 바인더 / 슬라이드 / 확대 모달 로직
-       ========================================================= */
+    /* 다량 카드 바인더 모달 */
     function openDeckModal(artifactItem) {
       const cards = resolveCardSet(artifactItem.cardSet);
       if (!cards.length) return;
-
-      deckState.isOpen = true;
-      deckState.title = artifactItem.title || 'Card Collection';
-      deckState.cards = cards;
-      deckState.currentIndex = 0;
-      deckState.isBack = false;
-      deckState.rarityFilter = 'ALL';
-      deckState.searchQuery = '';
-      deckState.pointers.clear();
-      binderSearchInput.value = '';
-
-      deckModalTitleEl.textContent = deckState.title;
-      deckModalCountEl.textContent = `총 ${cards.length}장`;
-
-      renderBinderRarityChips();
-      renderBinderGrid();
-      renderFilmstrip();
-      setDeckMode('grid');
-
-      deckModalEl.classList.add('is-open');
-      syncBodyScrollLock();
+      deckState.isOpen = true; deckState.title = artifactItem.title || 'Card Collection'; deckState.cards = cards;
+      deckState.currentIndex = 0; deckState.isBack = false; deckState.rarityFilter = 'ALL'; deckState.searchQuery = '';
+      deckState.pointers.clear(); binderSearchInput.value = '';
+      deckModalTitleEl.textContent = deckState.title; deckModalCountEl.textContent = `총 ${cards.length}장`;
+      renderBinderRarityChips(); renderBinderGrid(); renderFilmstrip(); setDeckMode('grid');
+      deckModalEl.classList.add('is-open'); syncBodyScrollLock();
     }
-
     function closeDeckModal() {
-      deckState.isOpen = false;
-      deckState.pointers.clear();
-      deckState.dragging = false;
-      deckState.pinching = false;
-      slideStageWrap.classList.remove('is-dragging');
-      deckModalEl.classList.remove('is-open');
-      syncBodyScrollLock();
+      deckState.isOpen = false; deckState.pointers.clear(); deckState.dragging = false; deckState.pinching = false;
+      slideStageWrap.classList.remove('is-dragging'); deckModalEl.classList.remove('is-open'); syncBodyScrollLock();
     }
-
     function setDeckMode(mode) {
-      deckState.mode = mode;
-      const isGrid = mode === 'grid';
-      modeGridBtn.classList.toggle('is-active', isGrid);
-      modeSlideBtn.classList.toggle('is-active', !isGrid);
-      deckGridView.hidden = !isGrid;
-      deckSlideView.hidden = isGrid;
-
-      if (!isGrid) {
-        resetSlideZoom();
-        updateSlideView();
-      }
+      deckState.mode = mode; const isGrid = mode === 'grid';
+      modeGridBtn.classList.toggle('is-active', isGrid); modeSlideBtn.classList.toggle('is-active', !isGrid);
+      deckGridView.hidden = !isGrid; deckSlideView.hidden = isGrid;
+      if (!isGrid) { resetSlideZoom(); updateSlideView(); }
     }
-
     function renderBinderRarityChips() {
       const rarities = [...new Set(deckState.cards.map(c => c.rarity).filter(Boolean))];
-      if (!rarities.length) {
-        binderRarityBar.innerHTML = '';
-        return;
-      }
-
-      binderRarityBar.innerHTML = `
-        <button type="button" class="filter-chip" data-rarity="ALL" aria-pressed="true">전체 등급</button>
-        ${rarities.map(r => `
-          <button type="button" class="filter-chip" data-rarity="${escapeHtml(r)}" aria-pressed="false">${escapeHtml(r)}</button>
-        `).join('')}
-      `;
+      binderRarityBar.innerHTML = rarities.length ? `<button type="button" class="filter-chip" data-rarity="ALL" aria-pressed="true">전체 등급</button>` + rarities.map(r => `<button type="button" class="filter-chip" data-rarity="${escapeHtml(r)}" aria-pressed="false">${escapeHtml(r)}</button>`).join('') : '';
     }
-
     function renderBinderGrid() {
       binderGrid.innerHTML = deckState.cards.map((c, idx) => `
-        <div
-          class="binder-item"
-          data-card-idx="${idx}"
-          data-rarity="${escapeHtml(c.rarity)}"
-          data-search="${escapeHtml((c.code + ' ' + c.name + ' ' + c.rarity).toLowerCase())}"
-        >
+        <div class="binder-item" data-card-idx="${idx}" data-rarity="${escapeHtml(c.rarity)}" data-search="${escapeHtml((c.code + ' ' + c.name + ' ' + c.rarity).toLowerCase())}">
           <div class="binder-card-thumb">
             <img class="managed-img" src="${escapeHtml(c.src)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
-            <div class="media-placeholder">
-              <strong>${escapeHtml(c.code)}</strong>
-              <span>${escapeHtml(c.src)}</span>
-            </div>
+            <div class="media-placeholder"><strong>${escapeHtml(c.code)}</strong><span>${escapeHtml(c.src)}</span></div>
           </div>
-          <div class="binder-item-meta">
-            <span class="binder-item-code">${escapeHtml(c.code)}</span>
-            ${c.rarity ? `<span class="binder-item-rarity">${escapeHtml(c.rarity)}</span>` : ''}
-          </div>
+          <div class="binder-item-meta"><span class="binder-item-code">${escapeHtml(c.code)}</span>${c.rarity ? `<span class="binder-item-rarity">${escapeHtml(c.rarity)}</span>` : ''}</div>
           <div class="binder-item-name">${escapeHtml(c.name)}</div>
-        </div>
-      `).join('');
-
+        </div>`).join('');
       binderGrid.querySelectorAll('.managed-img').forEach(bindManagedImage);
       applyBinderFilter();
     }
-
     function applyBinderFilter() {
-      const q = deckState.searchQuery.trim().toLowerCase();
-      const r = deckState.rarityFilter;
-      let visibleCount = 0;
-
+      const q = deckState.searchQuery.trim().toLowerCase(), r = deckState.rarityFilter;
+      let vis = 0;
       binderGrid.querySelectorAll('.binder-item').forEach(el => {
-        const matchRarity = r === 'ALL' || el.dataset.rarity === r;
-        const matchSearch = !q || el.dataset.search.indexOf(q) !== -1;
-        const show = matchRarity && matchSearch;
-        el.hidden = !show;
-        if (show) visibleCount++;
+        const show = (r === 'ALL' || el.dataset.rarity === r) && (!q || el.dataset.search.indexOf(q) !== -1);
+        el.hidden = !show; if (show) vis++;
       });
-
-      deckModalCountEl.textContent = visibleCount === deckState.cards.length
-        ? `총 ${deckState.cards.length}장`
-        : `${visibleCount} / ${deckState.cards.length}장 표시 중`;
+      deckModalCountEl.textContent = vis === deckState.cards.length ? `총 ${deckState.cards.length}장` : `${vis} / ${deckState.cards.length}장 표시 중`;
     }
-
     function renderFilmstrip() {
-      slideFilmstrip.innerHTML = deckState.cards.map((c, idx) => `
-        <button type="button" class="film-thumb" data-film-idx="${idx}" title="${escapeHtml(c.code + ' ' + c.name)}">
-          <span>${escapeHtml(c.numLabel)}</span>
-          <img src="${escapeHtml(c.src)}" alt="" loading="lazy" onerror="this.remove()">
-        </button>
-      `).join('');
+      slideFilmstrip.innerHTML = deckState.cards.map((c, idx) => `<button type="button" class="film-thumb" data-film-idx="${idx}" title="${escapeHtml(c.code + ' ' + c.name)}"><span>${escapeHtml(c.numLabel)}</span><img src="${escapeHtml(c.src)}" alt="" loading="lazy" onerror="this.remove()"></button>`).join('');
     }
-
     function applySlideTransform() {
-      const tx = deckState.panX + deckState.swipeOffsetX;
-      slideCardMover.style.transform = `translate(${tx}px, ${deckState.panY}px) scale(${deckState.zoom})`;
+      slideCardMover.style.transform = `translate(${deckState.panX + deckState.swipeOffsetX}px, ${deckState.panY}px) scale(${deckState.zoom})`;
       zoomReadoutEl.textContent = `${Math.round(deckState.zoom * 100)}%`;
-      zoomOutBtn.disabled = deckState.zoom <= 1;
-      zoomInBtn.disabled = deckState.zoom >= 3;
+      zoomOutBtn.disabled = deckState.zoom <= 1; zoomInBtn.disabled = deckState.zoom >= 3;
     }
-
-    function setSlideZoom(nextZoom) {
-      const clamped = Math.min(3, Math.max(1, Math.round(nextZoom * 100) / 100));
-      deckState.zoom = clamped;
-      deckState.swipeOffsetX = 0;
-      if (clamped === 1) {
-        deckState.panX = 0;
-        deckState.panY = 0;
-      }
+    function setSlideZoom(z) {
+      deckState.zoom = Math.min(3, Math.max(1, Math.round(z * 100) / 100)); deckState.swipeOffsetX = 0;
+      if (deckState.zoom === 1) { deckState.panX = 0; deckState.panY = 0; }
       applySlideTransform();
     }
-
-    function resetSlideZoom() {
-      deckState.zoom = 1;
-      deckState.panX = 0;
-      deckState.panY = 0;
-      deckState.swipeOffsetX = 0;
-      applySlideTransform();
-    }
-
+    function resetSlideZoom() { deckState.zoom = 1; deckState.panX = 0; deckState.panY = 0; deckState.swipeOffsetX = 0; applySlideTransform(); }
     function updateSlideView() {
       const card = deckState.cards[deckState.currentIndex];
       if (!card) return;
-
       const total = deckState.cards.length;
       slideCounterEl.textContent = `${deckState.currentIndex + 1} / ${total}`;
       slideCardNameEl.textContent = `${card.code} · ${card.name}`;
-
-      if (card.rarity) {
-        slideCardRarityEl.textContent = card.rarity;
-        slideCardRarityEl.hidden = false;
-      } else {
-        slideCardRarityEl.hidden = true;
-      }
-
-      if (card.backSrc) {
-        slideFlipBtn.hidden = false;
-        slideFlipBtn.textContent = deckState.isBack ? '앞면 보기 ⇄' : '뒷면 보기 ⇄';
-      } else {
-        slideFlipBtn.hidden = true;
-        deckState.isBack = false;
-      }
-
+      slideCardRarityEl.textContent = card.rarity || ''; slideCardRarityEl.hidden = !card.rarity;
+      if (card.backSrc) { slideFlipBtn.hidden = false; slideFlipBtn.textContent = deckState.isBack ? '앞면 보기 ⇄' : '뒷면 보기 ⇄'; }
+      else { slideFlipBtn.hidden = true; deckState.isBack = false; }
       const targetSrc = deckState.isBack && card.backSrc ? card.backSrc : card.src;
-      const sideLabel = deckState.isBack ? 'BACK' : 'FRONT';
-
-      slidePhTitle.textContent = `${card.code} (${sideLabel})`;
-      slidePhPath.textContent = targetSrc;
-      slideCardFrame.classList.remove('is-missing');
-      slideCardImg.style.display = 'block';
-      slideCardImg.src = targetSrc;
-      slideCardImg.alt = card.name;
-
-      slidePrevBtn.disabled = deckState.currentIndex <= 0;
-      slideNextBtn.disabled = deckState.currentIndex >= total - 1;
-
+      slidePhTitle.textContent = `${card.code} (${deckState.isBack ? 'BACK' : 'FRONT'})`; slidePhPath.textContent = targetSrc;
+      slideCardFrame.classList.remove('is-missing'); slideCardImg.style.display = 'block'; slideCardImg.src = targetSrc; slideCardImg.alt = card.name;
+      slidePrevBtn.disabled = deckState.currentIndex <= 0; slideNextBtn.disabled = deckState.currentIndex >= total - 1;
       slideFilmstrip.querySelectorAll('.film-thumb').forEach((btn, idx) => {
         const active = idx === deckState.currentIndex;
         btn.classList.toggle('is-current', active);
-        if (active) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+        if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
     }
-
-    slideCardImg.addEventListener('load', () => {
-      slideCardImg.style.display = 'block';
-      slideCardFrame.classList.remove('is-missing');
-    });
-
-    slideCardImg.addEventListener('error', () => {
-      slideCardImg.style.display = 'none';
-      slideCardFrame.classList.add('is-missing');
-    });
-
+    slideCardImg.addEventListener('load', () => { slideCardImg.style.display = 'block'; slideCardFrame.classList.remove('is-missing'); });
+    slideCardImg.addEventListener('error', () => { slideCardImg.style.display = 'none'; slideCardFrame.classList.add('is-missing'); });
     function goSlideAt(nextIdx) {
-      if (nextIdx < 0 || nextIdx >= deckState.cards.length) {
-        deckState.swipeOffsetX = 0;
-        applySlideTransform();
-        return;
-      }
-      deckState.currentIndex = nextIdx;
-      deckState.isBack = false;
-      resetSlideZoom();
-      updateSlideView();
+      if (nextIdx < 0 || nextIdx >= deckState.cards.length) { deckState.swipeOffsetX = 0; applySlideTransform(); return; }
+      deckState.currentIndex = nextIdx; deckState.isBack = false; resetSlideZoom(); updateSlideView();
     }
 
     modeGridBtn.addEventListener('click', () => setDeckMode('grid'));
     modeSlideBtn.addEventListener('click', () => setDeckMode('slide'));
     document.getElementById('deckCloseBtn').addEventListener('click', closeDeckModal);
-
-    binderSearchInput.addEventListener('input', () => {
-      deckState.searchQuery = binderSearchInput.value;
-      applyBinderFilter();
-    });
-
+    binderSearchInput.addEventListener('input', () => { deckState.searchQuery = binderSearchInput.value; applyBinderFilter(); });
     binderRarityBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-chip');
-      if (!btn) return;
+      const btn = e.target.closest('.filter-chip'); if (!btn) return;
       deckState.rarityFilter = btn.dataset.rarity;
-      binderRarityBar.querySelectorAll('.filter-chip').forEach(chip => {
-        chip.setAttribute('aria-pressed', String(chip === btn));
-      });
+      binderRarityBar.querySelectorAll('.filter-chip').forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
       applyBinderFilter();
     });
-
     document.querySelector('.density-group').addEventListener('click', (e) => {
-      const btn = e.target.closest('.density-btn');
-      if (!btn) return;
+      const btn = e.target.closest('.density-btn'); if (!btn) return;
       document.querySelectorAll('.density-btn').forEach(b => b.classList.toggle('is-active', b === btn));
       binderGrid.classList.remove('density-compact', 'density-large');
       if (btn.dataset.density === 'compact') binderGrid.classList.add('density-compact');
       if (btn.dataset.density === 'large') binderGrid.classList.add('density-large');
     });
-
     binderGrid.addEventListener('click', (e) => {
-      const item = e.target.closest('.binder-item');
-      if (!item) return;
-      deckState.currentIndex = Number(item.dataset.cardIdx);
-      deckState.isBack = false;
-      setDeckMode('slide');
+      const it = e.target.closest('.binder-item'); if (!it) return;
+      deckState.currentIndex = Number(it.dataset.cardIdx); deckState.isBack = false; setDeckMode('slide');
     });
-
-    slidePrevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goSlideAt(deckState.currentIndex - 1);
-    });
-
-    slideNextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goSlideAt(deckState.currentIndex + 1);
-    });
-
-    slideFlipBtn.addEventListener('click', () => {
-      deckState.isBack = !deckState.isBack;
-      updateSlideView();
-    });
-
+    slidePrevBtn.addEventListener('click', (e) => { e.stopPropagation(); goSlideAt(deckState.currentIndex - 1); });
+    slideNextBtn.addEventListener('click', (e) => { e.stopPropagation(); goSlideAt(deckState.currentIndex + 1); });
+    slideFlipBtn.addEventListener('click', () => { deckState.isBack = !deckState.isBack; updateSlideView(); });
     zoomInBtn.addEventListener('click', () => setSlideZoom(deckState.zoom + 0.5));
     zoomOutBtn.addEventListener('click', () => setSlideZoom(deckState.zoom - 0.5));
     zoomResetBtn.addEventListener('click', resetSlideZoom);
-
-    slideFilmstrip.addEventListener('click', (e) => {
-      const thumb = e.target.closest('.film-thumb');
-      if (!thumb) return;
-      goSlideAt(Number(thumb.dataset.filmIdx));
-    });
-
-    slideStageWrap.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.25 : -0.25;
-      setSlideZoom(deckState.zoom + delta);
-    }, { passive: false });
-
-    slideStageWrap.addEventListener('dblclick', (e) => {
-      if (e.target.closest('button')) return;
-      setSlideZoom(deckState.zoom > 1 ? 1 : 2);
-    });
+    slideFilmstrip.addEventListener('click', (e) => { const t = e.target.closest('.film-thumb'); if (t) goSlideAt(Number(t.dataset.filmIdx)); });
+    slideStageWrap.addEventListener('wheel', (e) => { e.preventDefault(); setSlideZoom(deckState.zoom + (e.deltaY < 0 ? 0.25 : -0.25)); }, { passive: false });
+    slideStageWrap.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) setSlideZoom(deckState.zoom > 1 ? 1 : 2); });
 
     slideStageWrap.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
-      deckState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      slideStageWrap.setPointerCapture(e.pointerId);
-
+      deckState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); slideStageWrap.setPointerCapture(e.pointerId);
       if (deckState.pointers.size === 1) {
-        deckState.dragging = true;
-        deckState.pinching = false;
-        deckState.startX = e.clientX;
-        deckState.startY = e.clientY;
-        deckState.originPanX = deckState.panX;
-        deckState.originPanY = deckState.panY;
-        deckState.swipeOffsetX = 0;
-        slideStageWrap.classList.add('is-dragging');
+        deckState.dragging = true; deckState.pinching = false; deckState.startX = e.clientX; deckState.startY = e.clientY;
+        deckState.originPanX = deckState.panX; deckState.originPanY = deckState.panY; deckState.swipeOffsetX = 0; slideStageWrap.classList.add('is-dragging');
       } else if (deckState.pointers.size === 2) {
-        deckState.dragging = false;
-        deckState.pinching = true;
-        deckState.swipeOffsetX = 0;
-        deckState.pinchStartDist = getPointerDistance(deckState.pointers);
-        deckState.pinchStartZoom = deckState.zoom;
-        slideStageWrap.classList.add('is-dragging');
+        deckState.dragging = false; deckState.pinching = true; deckState.swipeOffsetX = 0;
+        deckState.pinchStartDist = getPointerDistance(deckState.pointers); deckState.pinchStartZoom = deckState.zoom; slideStageWrap.classList.add('is-dragging');
       }
     });
-
     slideStageWrap.addEventListener('pointermove', (e) => {
       if (!deckState.pointers.has(e.pointerId)) return;
       deckState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
       if (deckState.pinching && deckState.pointers.size >= 2) {
-        const dist = getPointerDistance(deckState.pointers);
-        if (deckState.pinchStartDist > 0) {
-          setSlideZoom(deckState.pinchStartZoom * (dist / deckState.pinchStartDist));
-        }
+        const d = getPointerDistance(deckState.pointers);
+        if (deckState.pinchStartDist > 0) setSlideZoom(deckState.pinchStartZoom * (d / deckState.pinchStartDist));
         return;
       }
-
       if (!deckState.dragging || deckState.pointers.size !== 1) return;
-
-      const dx = e.clientX - deckState.startX;
-      const dy = e.clientY - deckState.startY;
-      if (deckState.zoom > 1) {
-        deckState.panX = deckState.originPanX + dx;
-        deckState.panY = deckState.originPanY + dy;
-        applySlideTransform();
-      } else if (deckState.cards.length > 1) {
-        const atEdge = (deckState.currentIndex === 0 && dx > 0) || (deckState.currentIndex === deckState.cards.length - 1 && dx < 0);
-        deckState.swipeOffsetX = atEdge ? dx * 0.25 : dx;
-        applySlideTransform();
+      const dx = e.clientX - deckState.startX, dy = e.clientY - deckState.startY;
+      if (deckState.zoom > 1) { deckState.panX = deckState.originPanX + dx; deckState.panY = deckState.originPanY + dy; applySlideTransform(); }
+      else if (deckState.cards.length > 1) {
+        const edge = (deckState.currentIndex === 0 && dx > 0) || (deckState.currentIndex === deckState.cards.length - 1 && dx < 0);
+        deckState.swipeOffsetX = edge ? dx * 0.25 : dx; applySlideTransform();
       }
     });
-
     function finishSlidePointer(e) {
       if (!deckState.pointers.has(e.pointerId)) return;
       deckState.pointers.delete(e.pointerId);
-
       if (deckState.pointers.size === 1) {
         const rem = deckState.pointers.values().next().value;
-        deckState.pinching = false;
-        deckState.dragging = true;
-        deckState.startX = rem.x;
-        deckState.startY = rem.y;
-        deckState.originPanX = deckState.panX;
-        deckState.originPanY = deckState.panY;
-        return;
+        deckState.pinching = false; deckState.dragging = true; deckState.startX = rem.x; deckState.startY = rem.y;
+        deckState.originPanX = deckState.panX; deckState.originPanY = deckState.panY; return;
       }
-
       if (deckState.pointers.size === 0) {
         const wasDragging = deckState.dragging;
-        deckState.dragging = false;
-        deckState.pinching = false;
-        slideStageWrap.classList.remove('is-dragging');
-
+        deckState.dragging = false; deckState.pinching = false; slideStageWrap.classList.remove('is-dragging');
         if (wasDragging && deckState.zoom === 1 && e && e.type === 'pointerup') {
-          const dx = e.clientX - deckState.startX;
-          const dy = Math.abs(e.clientY - deckState.startY);
+          const dx = e.clientX - deckState.startX, dy = Math.abs(e.clientY - deckState.startY);
           deckState.swipeOffsetX = 0;
-          if (Math.abs(dx) > 50 && Math.abs(dx) > dy) {
-            if (dx < 0) { goSlideAt(deckState.currentIndex + 1); return; }
-            else { goSlideAt(deckState.currentIndex - 1); return; }
-          }
+          if (Math.abs(dx) > 50 && Math.abs(dx) > dy) { if (dx < 0) goSlideAt(deckState.currentIndex + 1); else goSlideAt(deckState.currentIndex - 1); return; }
         }
-        deckState.swipeOffsetX = 0;
-        applySlideTransform();
+        deckState.swipeOffsetX = 0; applySlideTransform();
       }
     }
-
     slideStageWrap.addEventListener('pointerup', finishSlidePointer);
     slideStageWrap.addEventListener('pointercancel', finishSlidePointer);
 
-    /* =========================================================
-       연도별 페이지 렌더링
-       ========================================================= */
+    /* 연도별 본문 섹션 빌더 */
     function renderTabs(activeId) {
-      tabListEl.innerHTML = activeDataset.map(item => {
-        const isSelected = item.id === activeId;
-        return `
-          <button
-            type="button"
-            class="tab-btn"
-            role="tab"
-            data-id="${escapeHtml(item.id)}"
-            aria-selected="${isSelected}"
-          >${escapeHtml(item.tabLabel)}</button>
-        `;
-      }).join('');
-
+      tabListEl.innerHTML = activeDataset.map(item => `<button type="button" class="tab-btn" role="tab" data-id="${escapeHtml(item.id)}" aria-selected="${item.id === activeId}">${escapeHtml(item.tabLabel)}</button>`).join('');
       const activeBtn = tabListEl.querySelector('[aria-selected="true"]');
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-      }
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     }
 
     function buildMiniGamesHtml(miniGames, yearId) {
@@ -2996,16 +1118,8 @@
       const buttonsHtml = miniGames.map((game, idx) => {
         const label = game.buttonLabel || game.title || `미니게임 ${idx + 1}`;
         const badge = game.badge ? `<span class="mg-btn-badge">${escapeHtml(game.badge)}</span>` : '';
-        const targetHref = `./minigame.html#${encodeURIComponent(yearId)}/${idx}`;
-        return `
-          <a class="minigame-open-btn" href="${escapeHtml(targetHref)}">
-            ${badge}
-            <span>${escapeHtml(label)}</span>
-            <span aria-hidden="true">▶</span>
-          </a>
-        `;
+        return `<a class="minigame-open-btn" href="./minigame.html#${encodeURIComponent(yearId)}/${idx}">${badge}<span>${escapeHtml(label)}</span><span aria-hidden="true">▶</span></a>`;
       }).join('');
-
       return `
         <div class="minigame-launch-bar" role="region" aria-label="송년회 미니게임 실행">
           <div class="minigame-launch-info">
@@ -3016,496 +1130,205 @@
             </div>
           </div>
           <div class="minigame-btn-group">${buttonsHtml}</div>
-        </div>
-      `;
+        </div>`;
     }
-    
+
     function buildGameResultsHtml(gameResults) {
       if (!gameResults || !gameResults.length) return '';
-
       const cardsHtml = gameResults.map(game => {
-        const cols = game.columns || [];
-        const rows = game.rows || [];
-
-        const theadHtml = cols.length ? `
-          <thead>
-            <tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr>
-          </thead>
-        ` : '';
-
-        const tbodyHtml = rows.map(row => {
-          const isArray = Array.isArray(row);
-          const cells = isArray ? row : (row.cells || []);
-          const firstCell = String(cells[0] || '').trim();
-          const isHighlight = isArray
-            ? (firstCell === '1위' || firstCell.toUpperCase() === 'WINNER')
-            : Boolean(row.highlight);
-
-          return `
-            <tr class="${isHighlight ? 'is-highlight' : ''}">
-              ${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}
-            </tr>
-          `;
+        const cols = game.columns || [], rows = game.rows || [];
+        const thead = cols.length ? `<thead><tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead>` : '';
+        const tbody = rows.map(row => {
+          const isArr = Array.isArray(row), cells = isArr ? row : (row.cells || []), first = String(cells[0] || '').trim();
+          const hi = isArr ? (first === '1위' || first.toUpperCase() === 'WINNER') : Boolean(row.highlight);
+          return `<tr class="${hi ? 'is-highlight' : ''}">${cells.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`;
         }).join('');
-
         return `
           <div class="result-card">
             <div class="result-card-header">
-              <div>
-                <h3 class="result-title">${escapeHtml(game.title || 'Game Result')}</h3>
-                ${game.subtitle ? `<p class="result-subtitle">${escapeHtml(game.subtitle)}</p>` : ''}
-              </div>
+              <div><h3 class="result-title">${escapeHtml(game.title || 'Game Result')}</h3>${game.subtitle ? `<p class="result-subtitle">${escapeHtml(game.subtitle)}</p>` : ''}</div>
               <div class="result-actions">
                 ${game.winner ? `<span class="winner-pill">WINNER · ${escapeHtml(game.winner)}</span>` : ''}
-                ${game.actionLink && game.actionLink.url ? `
-                  <a class="mini-tool-link" href="${escapeHtml(game.actionLink.url)}" target="_blank" rel="noopener">
-                    <span>${escapeHtml(game.actionLink.label || '관련 도구 열기')}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ` : ''}
+                ${game.miniGameIndex !== undefined && game.miniGameIndex !== null ? `<a class="mini-tool-link" href="./minigame.html#${encodeURIComponent(currentActiveTabId)}/${encodeURIComponent(game.miniGameIndex)}"><span>🎮 ${escapeHtml(game.miniGameLabel || '미니게임 화면 열기')}</span><span aria-hidden="true">▶</span></a>` : ''}
+                ${game.actionLink && game.actionLink.url ? `<a class="mini-tool-link" href="${escapeHtml(game.actionLink.url)}" target="_blank" rel="noopener"><span>${escapeHtml(game.actionLink.label || '관련 도구 열기')}</span><span aria-hidden="true">↗</span></a>` : ''}
               </div>
             </div>
-            <div class="table-scroll-wrap">
-              <table class="result-table">
-                ${theadHtml}
-                <tbody>${tbodyHtml}</tbody>
-              </table>
-            </div>
-          </div>
-        `;
+            <div class="table-scroll-wrap"><table class="result-table">${thead}<tbody>${tbody}</tbody></table></div>
+          </div>`;
       }).join('');
-
-      return `
-        <section class="section-block">
-          <div class="section-head-row">
-            <h2 class="section-heading">Game &amp; Event Results</h2>
-          </div>
-          <div class="results-stack">${cardsHtml}</div>
-        </section>
-      `;
+      return `<section class="section-block"><div class="section-head-row"><h2 class="section-heading">Game &amp; Event Results</h2></div><div class="results-stack">${cardsHtml}</div></section>`;
     }
 
     function buildArtifactsHtml(artifacts) {
       if (!artifacts || !artifacts.length) return '';
-
       const categories = [...new Set(artifacts.map(a => a.category).filter(Boolean))];
-      const filterBarHtml = categories.length >= 2 ? `
-        <div class="filter-bar" id="artifactFilterBar" role="group" aria-label="제작물 카테고리 필터">
-          <button type="button" class="filter-chip" data-filter="ALL" aria-pressed="true">전체 (${artifacts.length})</button>
-          ${categories.map(cat => {
-            const count = artifacts.filter(a => a.category === cat).length;
-            return `<button type="button" class="filter-chip" data-filter="${escapeHtml(cat)}" aria-pressed="false">${escapeHtml(cat)} (${count})</button>`;
-          }).join('')}
-        </div>
-      ` : '';
-
+      const filterBar = categories.length >= 2 ? `<div class="filter-bar" id="artifactFilterBar" role="group"><button type="button" class="filter-chip" data-filter="ALL" aria-pressed="true">전체 (${artifacts.length})</button>${categories.map(cat => `<button type="button" class="filter-chip" data-filter="${escapeHtml(cat)}" aria-pressed="false">${escapeHtml(cat)} (${artifacts.filter(a => a.category === cat).length})</button>`).join('')}</div>` : '';
       const itemsHtml = artifacts.map((item, idx) => {
-        const ratio = normalizeRatio(item.ratio);
-        const fit = item.fit === 'cover' ? 'cover' : 'contain';
-        const specs = Array.isArray(item.specs)
-          ? item.specs
-          : (item.specs ? [item.specs] : []);
-
-        const resolvedSet = item.cardSet ? resolveCardSet(item.cardSet) : [];
-        const isCardSet = resolvedSet.length > 0;
+        const ratio = normalizeRatio(item.ratio), fit = item.fit === 'cover' ? 'cover' : 'contain';
+        const specs = Array.isArray(item.specs) ? item.specs : (item.specs ? [item.specs] : []);
+        const resolvedSet = item.cardSet ? resolveCardSet(item.cardSet) : [], isCardSet = resolvedSet.length > 0;
         const coverSrc = item.src || (isCardSet ? resolvedSet[0].src : '');
-
         return `
           <article class="artifact-card ${isCardSet ? 'is-cardset' : ''}" data-artifact-idx="${idx}" data-category="${escapeHtml(item.category || '')}">
             <div class="artifact-stage ${isCardSet ? 'is-cardset-stage' : ''}" data-side="front">
               <div class="artifact-frame ratio-${ratio}">
-                <img
-                  class="managed-img"
-                  src="${escapeHtml(coverSrc)}"
-                  alt="${escapeHtml(item.title || '')}"
-                  loading="lazy"
-                  style="object-fit: ${fit};"
-                >
-                <div class="media-placeholder">
-                  <strong class="ph-label">${isCardSet ? `CARD SET (${resolvedSet.length}장)` : `${escapeHtml(ratio.toUpperCase())} (FRONT)`}</strong>
-                  <span class="ph-path">${escapeHtml(coverSrc || '경로 미지정')}</span>
-                </div>
+                <img class="managed-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.title || '')}" loading="lazy" style="object-fit:${fit};">
+                <div class="media-placeholder"><strong class="ph-label">${isCardSet ? `CARD SET (${resolvedSet.length}장)` : `${escapeHtml(ratio.toUpperCase())} (FRONT)`}</strong><span class="ph-path">${escapeHtml(coverSrc || '경로 미지정')}</span></div>
               </div>
-              ${isCardSet
-                ? `<span class="deck-open-pill">⊞ 바인더 열기 (${resolvedSet.length}장)</span>`
-                : (item.backSrc ? `<button type="button" class="flip-btn" data-flip-btn>뒷면 보기 ⇄</button>` : '')
-              }
+              ${isCardSet ? `<span class="deck-open-pill">⊞ 바인더 열기 (${resolvedSet.length}장)</span>` : (item.backSrc ? `<button type="button" class="flip-btn" data-flip-btn>뒷면 보기 ⇄</button>` : '')}
             </div>
             <div class="artifact-body">
               <div class="artifact-meta-top">
-                <div class="artifact-cat-group">
-                  ${item.category ? `<span>${escapeHtml(item.category)}</span>` : ''}
-                  ${item.category && item.code ? `<span>·</span>` : ''}
-                  ${item.code ? `<span class="artifact-code">${escapeHtml(item.code)}</span>` : ''}
-                </div>
+                <div class="artifact-cat-group">${item.category ? `<span>${escapeHtml(item.category)}</span>` : ''}${item.category && item.code ? `<span>·</span>` : ''}${item.code ? `<span class="artifact-code">${escapeHtml(item.code)}</span>` : ''}</div>
                 ${item.badge ? `<span class="artifact-badge">${escapeHtml(item.badge)}</span>` : ''}
               </div>
               <h3 class="artifact-title">${escapeHtml(item.title || '제작물')}</h3>
               ${item.description ? `<p class="artifact-desc">${escapeHtml(item.description)}</p>` : ''}
-              ${(specs.length || item.downloadUrl) ? `
-                <div class="artifact-footer">
-                  <div class="spec-list">
-                    ${specs.map(s => `<span class="spec-tag">${escapeHtml(s)}</span>`).join('')}
-                  </div>
-                  ${item.downloadUrl ? `
-                    <a class="artifact-dl" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener">파일 받기 ↗</a>
-                  ` : ''}
-                </div>
-              ` : ''}
+              ${(specs.length || item.downloadUrl) ? `<div class="artifact-footer"><div class="spec-list">${specs.map(s => `<span class="spec-tag">${escapeHtml(s)}</span>`).join('')}</div>${item.downloadUrl ? `<a class="artifact-dl" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener">파일 받기 ↗</a>` : ''}</div>` : ''}
             </div>
-          </article>
-        `;
+          </article>`;
       }).join('');
+      return `<section class="section-block"><div class="section-head-row"><h2 class="section-heading">Distributed Artifacts &amp; Goods</h2>${filterBar}</div><div class="artifact-grid" id="artifactGrid">${itemsHtml}</div></section>`;
+    }
 
-      return `
-        <section class="section-block">
-          <div class="section-head-row">
-            <h2 class="section-heading">Distributed Artifacts &amp; Goods</h2>
-            ${filterBarHtml}
-          </div>
-          <div class="artifact-grid" id="artifactGrid">${itemsHtml}</div>
-        </section>
-      `;
+    function buildGalleryHtml(photosList, showPendingBox = false) {
+      if (!photosList.length && !showPendingBox) return '';
+      const vidCnt = photosList.filter(p => p.isVideo).length, imgCnt = photosList.length - vidCnt;
+      const summary = !photosList.length ? '동기화 대기 중' : (vidCnt > 0 && imgCnt > 0 ? `사진 ${imgCnt}장 · 영상 ${vidCnt}개` : (vidCnt > 0 ? `영상 ${vidCnt}개` : `총 ${imgCnt}장`));
+      const filterBar = (vidCnt > 0 && imgCnt > 0) ? `<div class="filter-bar" id="galleryFilterBar" role="group"><button type="button" class="filter-chip" data-media-filter="ALL" aria-pressed="true">전체 (${photosList.length})</button><button type="button" class="filter-chip" data-media-filter="image" aria-pressed="false">사진 (${imgCnt})</button><button type="button" class="filter-chip" data-media-filter="video" aria-pressed="false">동영상 (${vidCnt})</button></div>` : '';
+      const playSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>`;
+      const cardsHtml = photosList.map((p, idx) => {
+        const thumbUrl = p.thumb || (!p.isVideo ? p.src : ''), thumbFb = p.thumbFallback || p.fallbackSrc || '';
+        return `
+          <figure class="photo-card ${p.isVideo ? 'is-video-card' : ''}" data-photo-idx="${idx}" data-media-kind="${p.isVideo ? 'video' : 'image'}">
+            <div class="photo-thumb ${!thumbUrl ? 'is-missing' : ''}">
+              <span class="photo-index-badge">${String(idx + 1).padStart(2, '0')}</span>
+              ${p.isVideo ? `<span class="video-provider-badge">▶ ${escapeHtml(p.providerLabel)}</span><span class="video-play-circle">${playSvg}</span>` : ''}
+              ${thumbUrl ? `<img class="managed-img" src="${escapeHtml(thumbUrl)}" ${thumbFb ? `data-fallback-src="${escapeHtml(thumbFb)}"` : ''} alt="${escapeHtml(p.caption || '')}" loading="lazy">` : ''}
+              ${p.isVideo ? `<div class="video-cover-slate"><span>CLICK TO PLAY VIDEO</span></div>` : `<div class="media-placeholder"><strong>스냅샷 준비 중</strong><span>${escapeHtml(p.src)}</span></div>`}
+            </div>
+            ${p.caption ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>` : ''}
+          </figure>`;
+      }).join('');
+      return `<section class="section-block"><div class="section-head-row"><h2 class="section-heading">Gallery</h2><div class="gallery-head-right"><span class="section-count-hint">${summary}</span>${filterBar}</div></div><div class="gallery-sync-status" id="gallerySyncStatus" ${showPendingBox ? '' : 'hidden'}></div><div class="photo-grid" id="photoGrid">${cardsHtml}</div></section>`;
     }
 
     function renderPanel(activeId) {
       const data = activeDataset.find(item => item.id === activeId);
       if (!data) return;
-
+      currentActiveTabId = activeId;
       document.documentElement.style.setProperty('--accent', data.accentColor || '#ffffff');
-
       const theme = normalizeThemeImage(data.themeImage, data.title || data.tabLabel);
-      const layoutClass = theme ? `layout-${theme.layout}` : 'layout-none';
-      const photosList = resolvePhotos(data);
+      const photosList = resolvePhotos(data), pendingFolder = hasPendingDriveFolder(data);
 
-      const themeMediaHtml = theme ? `
-        <div class="theme-media" id="themeMediaBox">
-          <span class="theme-zoom-badge">클릭하여 확대 보기</span>
-          <img
-            class="managed-img"
-            src="${escapeHtml(theme.src)}"
-            alt="${escapeHtml(theme.alt)}"
-            style="object-fit: ${escapeHtml(theme.fit)}; object-position: ${escapeHtml(theme.position)};"
-          >
-          <div class="media-placeholder">
-            <strong>THEME VISUAL (${escapeHtml(theme.layout.toUpperCase())})</strong>
-            <span>${escapeHtml(theme.src)}</span>
-          </div>
-        </div>
-      ` : '';
-
-      const heroTextHtml = `
-        <div class="hero-text">
-          <div class="meta-row">
-            <span class="accent-dot" aria-hidden="true"></span>
-            ${data.date ? `<span>${escapeHtml(data.date)}</span>` : ''}
-            ${data.date && data.location ? `<span>·</span>` : ''}
-            ${data.location ? `<span>${escapeHtml(data.location)}</span>` : ''}
-          </div>
-          <h1 class="hero-title">${escapeHtml(data.title || data.tabLabel)}</h1>
-          ${data.summary ? `<p class="hero-summary">${escapeHtml(data.summary)}</p>` : ''}
-        </div>
-      `;
-
-      const highlightsHtml = (data.highlights && data.highlights.length) ? `
-        <section class="section-block">
-          <div class="section-head-row">
-            <h2 class="section-heading">Highlights &amp; Summary</h2>
-          </div>
-          <div class="highlight-grid">
-            ${data.highlights.map(h => `
-              <div class="highlight-card">
-                <div class="highlight-label">${escapeHtml(h.label)}</div>
-                <div class="highlight-value">${escapeHtml(h.value)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      // 기존 const gameResultsHtml = ... 바로 위에 1줄 추가
+      const themeMediaHtml = theme ? `<div class="theme-media" id="themeMediaBox"><span class="theme-zoom-badge">클릭하여 확대 보기</span><img class="managed-img" src="${escapeHtml(theme.src)}" alt="${escapeHtml(theme.alt)}" style="object-fit:${escapeHtml(theme.fit)};object-position:${escapeHtml(theme.position)};"><div class="media-placeholder"><strong>THEME VISUAL (${escapeHtml(theme.layout.toUpperCase())})</strong><span>${escapeHtml(theme.src)}</span></div></div>` : '';
+      const heroTextHtml = `<div class="hero-text"><div class="meta-row"><span class="accent-dot" aria-hidden="true"></span>${data.date ? `<span>${escapeHtml(data.date)}</span>` : ''}${data.date && data.location ? `<span>·</span>` : ''}${data.location ? `<span>${escapeHtml(data.location)}</span>` : ''}</div><h1 class="hero-title">${escapeHtml(data.title || data.tabLabel)}</h1>${data.summary ? `<p class="hero-summary">${escapeHtml(data.summary)}</p>` : ''}</div>`;
+      const highlightsHtml = (data.highlights && data.highlights.length) ? `<section class="section-block"><div class="section-head-row"><h2 class="section-heading">Highlights &amp; Summary</h2></div><div class="highlight-grid">${data.highlights.map(h => `<div class="highlight-card"><div class="highlight-label">${escapeHtml(h.label)}</div><div class="highlight-value">${escapeHtml(h.value)}</div></div>`).join('')}</div></section>` : '';
       const miniGamesHtml = buildMiniGamesHtml(data.miniGames, data.id);
       const gameResultsHtml = buildGameResultsHtml(data.gameResults);
       const artifactsHtml = buildArtifactsHtml(data.artifacts);
+      const photosHtml = buildGalleryHtml(photosList, pendingFolder);
+      const linksHtml = (data.links && data.links.length) ? `<section class="section-block"><div class="section-head-row"><h2 class="section-heading">Files &amp; Links</h2></div><div class="link-list">${data.links.map(l => `<a class="resource-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener"><span>${escapeHtml(l.label)}</span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>` : '';
 
-      const photosHtml = photosList.length ? `
-        <section class="section-block">
-          <div class="section-head-row">
-            <h2 class="section-heading">Gallery</h2>
-            <span class="section-count-hint">총 ${photosList.length}장 · 클릭하여 넘겨보기 및 확대</span>
-          </div>
-          <div class="photo-grid">
-            ${photosList.map((p, idx) => `
-              <figure class="photo-card" data-photo-idx="${idx}">
-                <div class="photo-thumb">
-                  <span class="photo-index-badge">${String(idx + 1).padStart(2, '0')}</span>
-                  <img
-                    class="managed-img"
-                    src="${escapeHtml(p.src)}"
-                    alt="${escapeHtml(p.caption || '')}"
-                    loading="lazy"
-                  >
-                  <div class="media-placeholder">
-                    <strong>스냅샷 준비 중</strong>
-                    <span>${escapeHtml(p.src)}</span>
-                  </div>
-                </div>
-                ${p.caption ? `<figcaption class="photo-caption">${escapeHtml(p.caption)}</figcaption>` : ''}
-              </figure>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      const linksHtml = (data.links && data.links.length) ? `
-        <section class="section-block">
-          <div class="section-head-row">
-            <h2 class="section-heading">Files &amp; Links</h2>
-          </div>
-          <div class="link-list">
-            ${data.links.map(l => `
-              <a class="resource-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
-                <span>${escapeHtml(l.label)}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      panelContainerEl.innerHTML = `
-        <article class="year-panel" role="tabpanel">
-          <div class="hero-box ${layoutClass}">
-            ${themeMediaHtml}
-            ${heroTextHtml}
-          </div>
-          ${highlightsHtml}
-          // panelContainerEl.innerHTML = ` ... ` 내부의 ${highlightsHtml} 바로 아래에 1줄 추가
-          ${miniGamesHtml}
-          ${gameResultsHtml}
-          ${artifactsHtml}
-          ${photosHtml}
-          ${linksHtml}
-        </article>
-      `;
+      panelContainerEl.innerHTML = `<article class="year-panel" role="tabpanel"><div class="hero-box ${theme ? `layout-${theme.layout}` : 'layout-none'}">${themeMediaHtml}${heroTextHtml}</div>${highlightsHtml}${miniGamesHtml}${gameResultsHtml}${artifactsHtml}${photosHtml}${linksHtml}</article>`;
 
       panelContainerEl.querySelectorAll('.managed-img').forEach(bindManagedImage);
-
       const themeMediaBox = document.getElementById('themeMediaBox');
-      if (themeMediaBox && theme) {
-        themeMediaBox.addEventListener('click', () => {
-          if (themeMediaBox.classList.contains('is-missing')) return;
-          openLightbox([{ src: theme.src, caption: theme.alt }], 0, `${data.tabLabel} · Theme Visual`);
-        });
-      }
+      if (themeMediaBox && theme) themeMediaBox.addEventListener('click', () => { if (!themeMediaBox.classList.contains('is-missing')) openLightbox([{ src: theme.src, caption: theme.alt }], 0, `${data.tabLabel} · Theme Visual`); });
 
       const filterBar = document.getElementById('artifactFilterBar');
-      if (filterBar) {
-        filterBar.addEventListener('click', (e) => {
-          const btn = e.target.closest('.filter-chip');
-          if (!btn) return;
-          const targetCat = btn.dataset.filter;
+      if (filterBar) filterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-chip'); if (!btn) return;
+        filterBar.querySelectorAll('.filter-chip').forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
+        panelContainerEl.querySelectorAll('.artifact-card').forEach(card => { card.hidden = btn.dataset.filter !== 'ALL' && card.dataset.category !== btn.dataset.filter; });
+      });
 
-          filterBar.querySelectorAll('.filter-chip').forEach(chip => {
-            chip.setAttribute('aria-pressed', String(chip === btn));
-          });
-
-          panelContainerEl.querySelectorAll('.artifact-card').forEach(card => {
-            card.hidden = targetCat !== 'ALL' && card.dataset.category !== targetCat;
-          });
-        });
-      }
+      const galleryFilterBar = document.getElementById('galleryFilterBar');
+      if (galleryFilterBar) galleryFilterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-chip'); if (!btn) return;
+        galleryFilterBar.querySelectorAll('.filter-chip').forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
+        panelContainerEl.querySelectorAll('.photo-card').forEach(card => { card.hidden = btn.dataset.mediaFilter !== 'ALL' && card.dataset.mediaKind !== btn.dataset.mediaFilter; });
+      });
 
       panelContainerEl.querySelectorAll('.artifact-card').forEach(card => {
         const item = (data.artifacts || [])[Number(card.dataset.artifactIdx)];
         if (!item) return;
-
-        const stage = card.querySelector('.artifact-stage');
-        const frame = card.querySelector('.artifact-frame');
-        const img = card.querySelector('img');
-        const phLabel = card.querySelector('.ph-label');
-        const phPath = card.querySelector('.ph-path');
-        const flipBtn = card.querySelector('[data-flip-btn]');
-        const ratio = normalizeRatio(item.ratio).toUpperCase();
-
-        if (item.cardSet && resolveCardSet(item.cardSet).length > 0) {
-          stage.addEventListener('click', () => openDeckModal(item));
-          return;
-        }
-
+        const stage = card.querySelector('.artifact-stage'), frame = card.querySelector('.artifact-frame'), img = card.querySelector('img');
+        const phLabel = card.querySelector('.ph-label'), phPath = card.querySelector('.ph-path'), flipBtn = card.querySelector('[data-flip-btn]'), ratio = normalizeRatio(item.ratio).toUpperCase();
+        if (item.cardSet && resolveCardSet(item.cardSet).length > 0) { stage.addEventListener('click', () => openDeckModal(item)); return; }
         if (flipBtn && item.backSrc) {
           flipBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const nextSide = stage.dataset.side === 'front' ? 'back' : 'front';
-            const nextSrc = nextSide === 'back' ? item.backSrc : item.src;
-
-            stage.dataset.side = nextSide;
-            flipBtn.textContent = nextSide === 'back' ? '앞면 보기 ⇄' : '뒷면 보기 ⇄';
+            const nextSide = stage.dataset.side === 'front' ? 'back' : 'front', nextSrc = nextSide === 'back' ? item.backSrc : item.src;
+            stage.dataset.side = nextSide; flipBtn.textContent = nextSide === 'back' ? '앞면 보기 ⇄' : '뒷면 보기 ⇄';
             if (phLabel) phLabel.textContent = `${ratio} (${nextSide.toUpperCase()})`;
             if (phPath) phPath.textContent = nextSrc;
-
-            frame.classList.remove('is-missing');
-            stage.classList.remove('is-stage-missing');
-            img.style.display = 'block';
-            img.src = nextSrc;
+            frame.classList.remove('is-missing'); stage.classList.remove('is-stage-missing'); img.style.display = 'block'; img.src = nextSrc;
           });
         }
-
         stage.addEventListener('click', () => {
           if (frame.classList.contains('is-missing')) return;
-          if (item.backSrc) {
-            const startIdx = stage.dataset.side === 'back' ? 1 : 0;
-            openLightbox([
-              { src: item.src, caption: `${item.title || '제작물'} — 앞면` },
-              { src: item.backSrc, caption: `${item.title || '제작물'} — 뒷면` }
-            ], startIdx, item.title || 'Artifact');
-          } else {
-            openLightbox([{ src: item.src, caption: item.title || '' }], 0, item.title || 'Artifact');
-          }
+          if (item.backSrc) openLightbox([{ src: item.src, caption: `${item.title || '제작물'} — 앞면` }, { src: item.backSrc, caption: `${item.title || '제작물'} — 뒷면` }], stage.dataset.side === 'back' ? 1 : 0, item.title || 'Artifact');
+          else openLightbox([{ src: item.src, caption: item.title || '' }], 0, item.title || 'Artifact');
         });
       });
 
-      // 스냅샷 갤러리 클릭 시 전체 스냅샷 리스트로 인터랙티브 라이트박스 열기 (미업로드 상태에서도 동작 테스트 가능)
       panelContainerEl.querySelectorAll('.photo-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const idx = Number(card.dataset.photoIdx) || 0;
-          openLightbox(photosList, idx, `${data.tabLabel} · Snapshots`);
-        });
+        card.addEventListener('click', () => openLightbox(photosList, Number(card.dataset.photoIdx) || 0, `${data.tabLabel} · Gallery`));
       });
+      if (pendingFolder) loadDriveFolderPhotoSets(data);
     }
 
     function selectTab(id, updateHash = true) {
-      if (!activeDataset.some(item => item.id === id)) return;
-      renderTabs(id);
-      renderPanel(id);
-      if (updateHash) {
-        history.replaceState(null, '', `#${id}`);
-      }
+      if (!activeDataset.some(it => it.id === id)) return;
+      renderTabs(id); renderPanel(id);
+      if (updateHash) history.replaceState(null, '', `#${id}`);
     }
-
-    function startApp(dataset, defaultTabSetting) {
-      activeDataset = dataset;
-      activeDefaultTab = defaultTabSetting || 'latest';
-      if (activeDataset.length > 0) {
-        selectTab(getInitialTabId(), false);
-      }
-    }
+    function startApp(ds, defTab) { activeDataset = ds; activeDefaultTab = defTab || 'latest'; if (activeDataset.length > 0) selectTab(getInitialTabId(), false); }
 
     function bootArchive() {
-      if (USE_INLINE_DATA_ONLY) {
-        startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB);
-        return;
-      }
-
+      if (USE_INLINE_DATA_ONLY) { startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB); return; }
       if (typeof ARCHIVE_DATA !== 'undefined' && Array.isArray(ARCHIVE_DATA) && ARCHIVE_DATA.length > 0) {
-        const defTab = typeof DEFAULT_TAB !== 'undefined' ? DEFAULT_TAB : 'latest';
-        startApp(ARCHIVE_DATA, defTab);
-        return;
+        startApp(ARCHIVE_DATA, typeof DEFAULT_TAB !== 'undefined' ? DEFAULT_TAB : 'latest'); return;
       }
-
       if (window.__dataDiag.primaryLoaded) {
-        const errMsg = window.__dataDiag.errors.length
-          ? '오류 내역: ' + window.__dataDiag.errors.join(' / ')
-          : '쉼표(,), 따옴표, 괄호가 빠지지 않았는지 확인해 주세요.';
-        showDiagnostic(
-          './data/archive-data.js 파일 내부에 문법 오류가 있어 임시 내장 데이터를 표시했습니다.',
-          errMsg,
-          true
-        );
-        startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB);
-        return;
+        showDiagnostic('./data/archive-data.js 파일 내부에 문법 오류가 있어 임시 데이터를 표시했습니다.', window.__dataDiag.errors.join(' / ') || '쉼표, 따옴표, 괄호를 확인해 주세요.', true);
+        startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB); return;
       }
-
-      const altScript = document.createElement('script');
-      altScript.src = './archive-data.js';
-      altScript.onload = () => {
-        if (typeof ARCHIVE_DATA !== 'undefined' && Array.isArray(ARCHIVE_DATA) && ARCHIVE_DATA.length > 0) {
-          const defTab = typeof DEFAULT_TAB !== 'undefined' ? DEFAULT_TAB : 'latest';
-          startApp(ARCHIVE_DATA, defTab);
-        } else {
-          const errMsg = window.__dataDiag.errors.length
-            ? '오류 내역: ' + window.__dataDiag.errors.join(' / ')
-            : '쉼표(,), 따옴표, 괄호가 빠지지 않았는지 확인해 주세요.';
-          showDiagnostic(
-            './archive-data.js 파일 내부에 문법 오류가 있어 임시 내장 데이터를 표시했습니다.',
-            errMsg,
-            true
-          );
-          startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB);
-        }
+      const alt = document.createElement('script'); alt.src = './archive-data.js';
+      alt.onload = () => {
+        if (typeof ARCHIVE_DATA !== 'undefined' && Array.isArray(ARCHIVE_DATA) && ARCHIVE_DATA.length > 0) startApp(ARCHIVE_DATA, typeof DEFAULT_TAB !== 'undefined' ? DEFAULT_TAB : 'latest');
+        else { showDiagnostic('./archive-data.js 문법 오류로 임시 데이터를 표시했습니다.', window.__dataDiag.errors.join(' / '), true); startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB); }
       };
-      altScript.onerror = () => {
-        showDiagnostic(
-          '외부 데이터 파일(./data/archive-data.js)을 찾지 못해 내장 기본 데이터를 표시 중입니다.',
-          'data 폴더 위치와 파일 확장자를 확인하거나 HTML 내부의 USE_INLINE_DATA_ONLY를 true로 바꾸어 단일 파일로 운영할 수 있습니다.',
-          false
-        );
+      alt.onerror = () => {
+        showDiagnostic('외부 데이터 파일(./data/archive-data.js)을 찾지 못해 기본 데이터를 표시 중입니다.', 'data 폴더 위치와 파일 확장자를 확인해 주세요.', false);
         startApp(FALLBACK_ARCHIVE_DATA, FALLBACK_DEFAULT_TAB);
       };
-      document.body.appendChild(altScript);
+      document.body.appendChild(alt);
     }
 
-    tabListEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab-btn');
-      if (!btn) return;
-      selectTab(btn.dataset.id);
-    });
+    tabListEl.addEventListener('click', (e) => { const btn = e.target.closest('.tab-btn'); if (btn) selectTab(btn.dataset.id); });
+    window.addEventListener('hashchange', () => { const id = window.location.hash.replace('#', ''); if (activeDataset.some(it => it.id === id)) selectTab(id, false); });
 
-    window.addEventListener('hashchange', () => {
-      const hashId = window.location.hash.replace('#', '');
-      if (activeDataset.some(item => item.id === hashId)) {
-        selectTab(hashId, false);
-      }
-    });
-
-    // 전역 키보드 단축키 (라이트박스 및 카드 바인더 모달)
     window.addEventListener('keydown', (e) => {
       if (lbState.isOpen) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          closeLightbox();
-        } else if (e.key === 'ArrowLeft' && lbState.items.length > 1) {
-          e.preventDefault();
-          goLbAt(lbState.index - 1);
-        } else if (e.key === 'ArrowRight' && lbState.items.length > 1) {
-          e.preventDefault();
-          goLbAt(lbState.index + 1);
-        } else if (e.key === '+' || e.key === '=') {
-          e.preventDefault();
-          setLbZoom(lbState.zoom + 0.5);
-        } else if (e.key === '-' || e.key === '_') {
-          e.preventDefault();
-          setLbZoom(lbState.zoom - 0.5);
-        } else if (e.key === '0') {
-          e.preventDefault();
-          resetLbZoom();
-        }
+        const cur = lbState.items[lbState.index], isVid = Boolean(cur && cur.isVideo);
+        if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+        else if (e.key === 'ArrowLeft' && lbState.items.length > 1) { e.preventDefault(); goLbAt(lbState.index - 1); }
+        else if (e.key === 'ArrowRight' && lbState.items.length > 1) { e.preventDefault(); goLbAt(lbState.index + 1); }
+        else if (!isVid && (e.key === '+' || e.key === '=')) { e.preventDefault(); setLbZoom(lbState.zoom + 0.5); }
+        else if (!isVid && (e.key === '-' || e.key === '_')) { e.preventDefault(); setLbZoom(lbState.zoom - 0.5); }
+        else if (!isVid && e.key === '0') { e.preventDefault(); resetLbZoom(); }
         return;
       }
-
       if (deckState.isOpen) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          closeDeckModal();
-          return;
-        }
+        if (e.key === 'Escape') { e.preventDefault(); closeDeckModal(); return; }
         if (deckState.mode === 'slide' && document.activeElement !== binderSearchInput) {
-          if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            goSlideAt(deckState.currentIndex - 1);
-          } else if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            goSlideAt(deckState.currentIndex + 1);
-          } else if (e.key === '+' || e.key === '=') {
-            e.preventDefault();
-            setSlideZoom(deckState.zoom + 0.5);
-          } else if (e.key === '-' || e.key === '_') {
-            e.preventDefault();
-            setSlideZoom(deckState.zoom - 0.5);
-          } else if (e.key === '0') {
-            e.preventDefault();
-            resetSlideZoom();
-          }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goSlideAt(deckState.currentIndex - 1); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); goSlideAt(deckState.currentIndex + 1); }
+          else if (e.key === '+' || e.key === '=') { e.preventDefault(); setSlideZoom(deckState.zoom + 0.5); }
+          else if (e.key === '-' || e.key === '_') { e.preventDefault(); setSlideZoom(deckState.zoom - 0.5); }
+          else if (e.key === '0') { e.preventDefault(); resetSlideZoom(); }
         }
       }
     });

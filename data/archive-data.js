@@ -187,6 +187,8 @@ const ARCHIVE_DATA = [
         buttonLabel: '미니게임 1 시작', // 송년회 페이지 버튼에 표시될 이름
         badge: 'GAME 1',              // 버튼 배지 및 게임 화면 상단 탭 이름
         timerSec: 0,                  // 제한시간 (게임마다 다르게 설정 가능, 0이면 OFF)
+        inputMode: true,   // 기본 시작 모드 (true: 정답 입력 모드 / false: 바로 공개 모드)
+        maxAttempts: 0,    // 오답 허용 횟수 (0 이면 무제한 재시도, 3 이면 3번 틀릴 시 자동 정답 공개)
         slideSet: {
           folder: './assets/2026/minigames/game1',
           totalSlides: 22,            // game1 폴더의 전체 이미지 장수
@@ -198,6 +200,23 @@ const ARCHIVE_DATA = [
           prefix: '슬라이드',          // '001.webp' 형태면 prefix: '', pad: 3
           pad: 0,
           ext: 'webp'                 // 원본 PNG 그대로 넣었다면 'PNG'
+          // 1번 문제부터 순서대로 정답 입력 ('|' 로 복수 인정 답안 구분)
+          answers: [
+            '메이플스토리 | 메이플',
+            '슬램덩크 | 강백호',
+            '팬텀',
+            '4번 문제 정답',
+            '5번 문제 정답',
+            '6번 문제 정답',
+            '7번 문제 정답',
+            '8번 문제 정답',
+            '9번 문제 정답',
+            '10번 문제 정답'
+          ],
+          // 선택 사항: 특정 문항에만 힌트나 코멘트를 추가하고 싶을 때 사용
+//          metaByQuestion: {
+//            1: { hint: '2D 횡스크롤 RPG', note: '현장에서 1초 만에 나온 문제' }
+//          }
         }
       },
       {
@@ -205,6 +224,8 @@ const ARCHIVE_DATA = [
         buttonLabel: '미니게임 2 시작',
         badge: 'GAME 2',
         timerSec: 0,
+        inputMode: true,
+        maxAttempts: 0,    // 오답 허용 횟수 (0 이면 무제한 재시도, 3 이면 3번 틀릴 시 자동 정답 공개)
         slideSet: {
           folder: './assets/2026/minigames/game2',
           totalSlides: 18,
@@ -214,8 +235,18 @@ const ARCHIVE_DATA = [
           mode: 'qa-pair',
           start: 1,
           prefix: '슬라이드',
-      pad: 0,
+          pad: 0,
           ext: 'webp'
+          answers: [
+            '1번 정답 | 동의어',
+            '2번 정답',
+            '3번 정답',
+            '4번 정답',
+            '5번 정답',
+            '6번 정답',
+            '7번 정답',
+            '8번 정답'
+          ]
         }
       },
       {
@@ -223,6 +254,8 @@ const ARCHIVE_DATA = [
         buttonLabel: '미니게임 3 시작',
         badge: 'GAME 3',
         timerSec: 0,                  // 예: 3번째 게임은 타이머 없이 진행할 경우 0
+        inputMode: true,
+        maxAttempts: 0,    // 오답 허용 횟수 (0 이면 무제한 재시도, 3 이면 3번 틀릴 시 자동 정답 공개)
         slideSet: {
           folder: './assets/2026/minigames/game3',
           totalSlides: 26,
@@ -234,6 +267,17 @@ const ARCHIVE_DATA = [
           prefix: '슬라이드',
           pad: 0,
           ext: 'webp'
+          // answers 배열을 채우면 입력 모드로 열리고, 비워두면([]) 기존 클릭/Space 공개 모드로 열립니다.
+          answers: [
+            '1번 정답 | 동의어',
+            '2번 정답',
+            '3번 정답',
+            '4번 정답',
+            '5번 정답',
+            '6번 정답',
+            '7번 정답',
+            '8번 정답'
+          ]
         }
       }
     ],

@@ -349,18 +349,7 @@ const ARCHIVE_DATA = [
 
     photos: [
 //      { src: './assets/2026/photo-01.webp', caption: '캡션' },
-      { src: './assets/2026/photo-01.webp'},
-      { src: './assets/2026/photo-02.webp'},
-      { src: './assets/2026/photo-03.webp'},
-      { src: './assets/2026/photo-04.webp'},
-      { src: './assets/2026/photo-05.webp'},
-      { src: './assets/2026/photo-06.webp'},
-      { src: './assets/2026/photo-07.webp'},
-      { src: './assets/2026/photo-08.webp'},
-      { src: './assets/2026/photo-09.webp'},
-      { src: './assets/2026/photo-10.webp'},
-      { src: './assets/2026/photo-11.webp'},
-      { src: './assets/2026/photo-12.webp'},
+//      { src: './assets/2026/photo-02.webp', caption: '캡션' },      
     ],
 
     // data/archive-data.js 내 원하는 연도 객체 안에 선택적으로 추가

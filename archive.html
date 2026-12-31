@@ -1609,6 +1609,37 @@
         padding: 10px 14px;
       }
     }
+
+    /* 송년회 미니게임 실행 버튼 바 */
+    .minigame-launch-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 16px 20px; margin-bottom: 36px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(19, 19, 24, 0.95) 100%);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+    }
+    .minigame-launch-info { display: flex; align-items: center; gap: 12px; }
+    .minigame-launch-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0;
+    }
+    .minigame-launch-label { font-size: 0.92rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .minigame-launch-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .minigame-btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .minigame-open-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--accent); color: #ffffff;
+      text-decoration: none; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .minigame-open-btn:hover {
+      background: rgba(255, 255, 255, 0.1); transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .minigame-open-btn .mg-btn-badge {
+      padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.12);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+    }
   </style>
 </head>
 <body>
@@ -2960,6 +2991,35 @@
       }
     }
 
+    function buildMiniGamesHtml(miniGames, yearId) {
+      if (!miniGames || !miniGames.length) return '';
+      const buttonsHtml = miniGames.map((game, idx) => {
+        const label = game.buttonLabel || game.title || `미니게임 ${idx + 1}`;
+        const badge = game.badge ? `<span class="mg-btn-badge">${escapeHtml(game.badge)}</span>` : '';
+        const targetHref = `./minigame.html#${encodeURIComponent(yearId)}/${idx}`;
+        return `
+          <a class="minigame-open-btn" href="${escapeHtml(targetHref)}">
+            ${badge}
+            <span>${escapeHtml(label)}</span>
+            <span aria-hidden="true">▶</span>
+          </a>
+        `;
+      }).join('');
+
+      return `
+        <div class="minigame-launch-bar" role="region" aria-label="송년회 미니게임 실행">
+          <div class="minigame-launch-info">
+            <div class="minigame-launch-icon" aria-hidden="true">🎮</div>
+            <div>
+              <div class="minigame-launch-label">송년회 슬라이드 미니게임</div>
+              <div class="minigame-launch-sub">버튼을 누르면 전용 게임 화면으로 전환됩니다</div>
+            </div>
+          </div>
+          <div class="minigame-btn-group">${buttonsHtml}</div>
+        </div>
+      `;
+    }
+    
     function buildGameResultsHtml(gameResults) {
       if (!gameResults || !gameResults.length) return '';
 
@@ -3163,6 +3223,8 @@
         </section>
       ` : '';
 
+      // 기존 const gameResultsHtml = ... 바로 위에 1줄 추가
+      const miniGamesHtml = buildMiniGamesHtml(data.miniGames, data.id);
       const gameResultsHtml = buildGameResultsHtml(data.gameResults);
       const artifactsHtml = buildArtifactsHtml(data.artifacts);
 
@@ -3218,6 +3280,8 @@
             ${heroTextHtml}
           </div>
           ${highlightsHtml}
+          // panelContainerEl.innerHTML = ` ... ` 내부의 ${highlightsHtml} 바로 아래에 1줄 추가
+          ${miniGamesHtml}
           ${gameResultsHtml}
           ${artifactsHtml}
           ${photosHtml}
